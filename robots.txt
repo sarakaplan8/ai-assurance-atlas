@@ -1,1 +1,1 @@
-Sitemap: https://sarakaplan8.github.io/ai-assurance-atlas/sitemap.xml
+Sitemap: https://aiassuranceatlas.org/sitemap.xml

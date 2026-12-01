@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fd2fd7e748e663d17face2f98f6e89e8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d66957f31a2c9fd2ddb7e48ac29ccfa0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -151,33 +151,42 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="lede">
-<p>AI governance is moving from promises to proof. This is a directory of the certification schemes, auditor-accreditation routes and public registries behind that proof. It also shows where the same organization writes the standard, approves the auditors and issues the certificate.</p>
+<p>AI governance aims to move from promises to proof and to keep up with the constantly changing technology and its applications. This is a directory of AI governance paths including certification schemes, auditor-accreditation, and public registries. It is not exhaustive at this point. There may be schemes and other bodies that are not captured, and we welcome your recommendations.</p>
 </div>
-<p><span class="byline">Curated by Sara Kaplan · Snapshot as of 30 Nov 2026 · Every entry links to its source</span></p>
+<p><span class="byline">Snapshot as of 1 Dec 2026 · Every entry links to its source</span></p>
 <div class="cell">
 <div class="cell-output-display">
 <div class="chain" role="img" aria-label="The assurance chain: write the standard, approve the auditors, assess, issue the certificate, make it checkable.">
-<div class="pill ">
+<div class="pill">
 <b>1</b>
 <span>Writes the standard</span>
 </div>
-<div class="pill weak">
+<div class="pill">
 <b>2</b>
 <span>Approves the auditors</span>
 </div>
-<div class="pill ">
+<div class="pill">
 <b>3</b>
 <span>Assesses</span>
 </div>
-<div class="pill ">
+<div class="pill">
 <b>4</b>
 <span>Issues the certificate</span>
 </div>
-<div class="pill ">
+<div class="pill">
 <b>5</b>
 <span>Makes it checkable</span>
 </div>
 </div>
+</div>
+</div>
+<section id="who-fills-each-link-scheme-by-scheme" class="level2">
+<h2 class="anchored" data-anchor-id="who-fills-each-link-scheme-by-scheme">Who fills each link, scheme by scheme</h2>
+<div class="lede">
+<p>In the most-established model (ISO/IEC 42001), separate bodies fill each link. Newer schemes often run several links themselves. US state laws require or encourage audits but mostly leave the auditor-approval link empty, at least until California’s registry starts in 2029.</p>
+</div>
+<div class="cell">
+<div class="cell-output-display">
 <div class="key">
 <span>
 <span class="dot" style="background:var(--aia-sky)"></span>
@@ -193,14 +202,32 @@ No one, or not yet
 </span>
 </div>
 </div>
-</div>
-<section id="who-fills-each-link-scheme-by-scheme" class="level2">
-<h2 class="anchored" data-anchor-id="who-fills-each-link-scheme-by-scheme">Who fills each link, scheme by scheme</h2>
-<div class="lede">
-<p>In the most-established model (ISO/IEC 42001), separate bodies fill each link. Newer schemes often run several links themselves. US state laws require or encourage audits but mostly leave the auditor-approval link empty, at least until California’s registry starts in 2029.</p>
-</div>
-<div class="cell">
 <div class="cell-output-display">
+<div class="crow chead" aria-hidden="true">
+<div class="cname">Scheme</div>
+<div class="links">
+<div class="lkh">
+<b>1</b>
+Writes the standard
+</div>
+<div class="lkh">
+<b>2</b>
+Approves the auditors
+</div>
+<div class="lkh">
+<b>3</b>
+Assesses
+</div>
+<div class="lkh">
+<b>4</b>
+Issues the certificate
+</div>
+<div class="lkh">
+<b>5</b>
+Makes it checkable
+</div>
+</div>
+</div>
 <div class="crow">
 <div class="cname">
 ISO/IEC 42001
@@ -246,6 +273,34 @@ Accreditation bodies + CSA rules
 <div class="lk ">
 <b>Assesses</b>
 Accredited certification body
+</div>
+<div class="lk self">
+<b>Issues the certificate</b>
+CSA designation via registry
+</div>
+<div class="lk self">
+<b>Makes it checkable</b>
+CSA STAR Registry
+</div>
+</div>
+</div>
+<div class="crow">
+<div class="cname">
+CSA STAR for AI
+<small>Level 1 (self-assessment)</small>
+</div>
+<div class="links">
+<div class="lk self">
+<b>Writes the standard</b>
+CSA (AICM)
+</div>
+<div class="lk none">
+<b>Approves the auditors</b>
+None: no third-party audit
+</div>
+<div class="lk none">
+<b>Assesses</b>
+Provider self-assesses (optional CSA automated scoring)
 </div>
 <div class="lk self">
 <b>Issues the certificate</b>
@@ -343,13 +398,41 @@ Not confirmed
 </div>
 <div class="crow">
 <div class="cname">
-BSI AI schemes
-<small>Launched Oct 2026</small>
+HITRUST AI Risk Management
+<small>Non-certifying assessment</small>
 </div>
 <div class="links">
 <div class="lk self">
 <b>Writes the standard</b>
-BSI (+ ISO/IEC 23894, NIST)
+HITRUST (51 controls; ISO/IEC 23894, NIST AI RMF)
+</div>
+<div class="lk none">
+<b>Approves the auditors</b>
+Not required
+</div>
+<div class="lk none">
+<b>Assesses</b>
+Self-directed or assessor-led
+</div>
+<div class="lk none">
+<b>Issues the certificate</b>
+No certificate (Insights Report)
+</div>
+<div class="lk none">
+<b>Makes it checkable</b>
+None
+</div>
+</div>
+</div>
+<div class="crow">
+<div class="cname">
+BSI AI risk management
+<small>Product level, Oct 2026</small>
+</div>
+<div class="links">
+<div class="lk ">
+<b>Writes the standard</b>
+ISO/IEC 23894 + NIST AI RMF
 </div>
 <div class="lk none">
 <b>Approves the auditors</b>
@@ -361,7 +444,63 @@ BSI
 </div>
 <div class="lk self">
 <b>Issues the certificate</b>
+BSI (output form not specified)
+</div>
+<div class="lk none">
+<b>Makes it checkable</b>
+Not confirmed
+</div>
+</div>
+</div>
+<div class="crow">
+<div class="cname">
+BSI AI performance
+<small>GenAI / LLM testing</small>
+</div>
+<div class="links">
+<div class="lk self">
+<b>Writes the standard</b>
+BSI criteria
+</div>
+<div class="lk none">
+<b>Approves the auditors</b>
+No separate accreditor
+</div>
+<div class="lk self">
+<b>Assesses</b>
 BSI
+</div>
+<div class="lk self">
+<b>Issues the certificate</b>
+BSI (output form not specified)
+</div>
+<div class="lk none">
+<b>Makes it checkable</b>
+Not confirmed
+</div>
+</div>
+</div>
+<div class="crow">
+<div class="cname">
+BSI biometric AI readiness
+<small>EU AI Act pilot</small>
+</div>
+<div class="links">
+<div class="lk ">
+<b>Writes the standard</b>
+EU AI Act requirements
+</div>
+<div class="lk none">
+<b>Approves the auditors</b>
+No separate accreditor for the pilot
+</div>
+<div class="lk self">
+<b>Assesses</b>
+BSI
+</div>
+<div class="lk self">
+<b>Issues the certificate</b>
+BSI (output form not specified)
 </div>
 <div class="lk none">
 <b>Makes it checkable</b>
@@ -455,8 +594,64 @@ None
 </div>
 <div class="crow">
 <div class="cname">
-TÜV SÜD AI programs
-<small>Marks and assurance</small>
+TÜV SÜD low-risk AI mark
+<small>Product test mark</small>
+</div>
+<div class="links">
+<div class="lk self">
+<b>Writes the standard</b>
+TÜV SÜD test programs
+</div>
+<div class="lk none">
+<b>Approves the auditors</b>
+No separate accreditor
+</div>
+<div class="lk self">
+<b>Assesses</b>
+TÜV SÜD
+</div>
+<div class="lk self">
+<b>Issues the certificate</b>
+TÜV SÜD mark
+</div>
+<div class="lk none">
+<b>Makes it checkable</b>
+Not confirmed
+</div>
+</div>
+</div>
+<div class="crow">
+<div class="cname">
+TÜV SÜD EU AI Act attestation
+<small>Voluntary conformity</small>
+</div>
+<div class="links">
+<div class="lk ">
+<b>Writes the standard</b>
+EU AI Act requirements
+</div>
+<div class="lk none">
+<b>Approves the auditors</b>
+No accreditor (voluntary, not notified body)
+</div>
+<div class="lk self">
+<b>Assesses</b>
+TÜV SÜD
+</div>
+<div class="lk self">
+<b>Issues the certificate</b>
+TÜV SÜD certificate
+</div>
+<div class="lk none">
+<b>Makes it checkable</b>
+Not confirmed
+</div>
+</div>
+</div>
+<div class="crow">
+<div class="cname">
+TÜV SÜD AI Essentials
+<small>Organizational governance</small>
 </div>
 <div class="links">
 <div class="lk self">
@@ -469,11 +664,11 @@ No separate accreditor
 </div>
 <div class="lk self">
 <b>Assesses</b>
-TÜV SÜD
+Organization self-assesses; TÜV SÜD verifies (Plus: TÜV SÜD audits)
 </div>
 <div class="lk self">
 <b>Issues the certificate</b>
-TÜV SÜD
+TÜV SÜD verification
 </div>
 <div class="lk none">
 <b>Makes it checkable</b>
@@ -611,7 +806,7 @@ document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/sarakaplan8\.github\.io\/ai-assurance-atlas\/");
+        var filterRegex = new RegExp("https:\/\/aiassuranceatlas\.org");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
