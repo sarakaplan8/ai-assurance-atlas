@@ -2,7 +2,11 @@ project:
   type: website
   output-dir: _site
 
+  resources:
+    - CNAME
+
 website:
+  site-url: https://aiassuranceatlas.org
   title: "AI Assurance Atlas"
   description: "A directory of AI governance certification schemes, auditor-accreditation routes and registries, curated by Sara Kaplan."
   navbar:
@@ -30,7 +34,12 @@ format:
     include-after-body: assets/filter.html
     link-external-newwindow: true
 
+
+
+
+
 execute:
   echo: false
   warning: false
   message: false
+

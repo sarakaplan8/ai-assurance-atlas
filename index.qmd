@@ -8,10 +8,10 @@ source("R/site.R")
 ```
 
 ::: {.lede}
-AI governance is moving from promises to proof. This is a directory of the certification schemes, auditor-accreditation routes and public registries behind that proof. It also shows where the same organization writes the standard, approves the auditors and issues the certificate.
+AI governance aims to move from promises to proof and to keep up with the constantly changing technology and its applications. This is a directory of AI governance paths including certification schemes, auditor-accreditation, and public registries. It is not exhaustive at this point. There may be schemes and other bodies that are not captured, and we welcome your recommendations. 
 :::
 
-[Curated by Sara Kaplan · Snapshot as of `r fmt_date(ASOF)` · Every entry links to its source]{.byline}
+[Snapshot as of `r fmt_date(ASOF)` · Every entry links to its source]{.byline}
 
 ```{r}
 hero_chain()
@@ -24,6 +24,7 @@ In the most-established model (ISO/IEC 42001), separate bodies fill each link. N
 :::
 
 ```{r}
+chain_key()
 scheme_chains()
 ```
 

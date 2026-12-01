@@ -4,11 +4,21 @@ aiuc-1,AIUC-1,AI agents,3,2,Approves the auditors,AIUC accredits its own auditor
 aiuc-1,AIUC-1,AI agents,3,3,Assesses,Accredited firm + AIUC tests,self
 aiuc-1,AIUC-1,AI agents,3,4,Issues the certificate,AIUC signs the certificate,self
 aiuc-1,AIUC-1,AI agents,3,5,Makes it checkable,AIUC registry,self
-bsi-ai-schemes,BSI AI schemes,Launched Oct 2026,6,1,Writes the standard,"BSI (+ ISO/IEC 23894, NIST)",self
-bsi-ai-schemes,BSI AI schemes,Launched Oct 2026,6,2,Approves the auditors,No separate accreditor,none
-bsi-ai-schemes,BSI AI schemes,Launched Oct 2026,6,3,Assesses,BSI,self
-bsi-ai-schemes,BSI AI schemes,Launched Oct 2026,6,4,Issues the certificate,BSI,self
-bsi-ai-schemes,BSI AI schemes,Launched Oct 2026,6,5,Makes it checkable,Not confirmed,none
+bsi-ai-biometric,BSI biometric AI readiness,EU AI Act pilot,6.2,1,Writes the standard,EU AI Act requirements,separate
+bsi-ai-biometric,BSI biometric AI readiness,EU AI Act pilot,6.2,2,Approves the auditors,No separate accreditor for the pilot,none
+bsi-ai-biometric,BSI biometric AI readiness,EU AI Act pilot,6.2,3,Assesses,BSI,self
+bsi-ai-biometric,BSI biometric AI readiness,EU AI Act pilot,6.2,4,Issues the certificate,BSI (output form not specified),self
+bsi-ai-biometric,BSI biometric AI readiness,EU AI Act pilot,6.2,5,Makes it checkable,Not confirmed,none
+bsi-ai-performance,BSI AI performance,GenAI / LLM testing,6.1,1,Writes the standard,BSI criteria,self
+bsi-ai-performance,BSI AI performance,GenAI / LLM testing,6.1,2,Approves the auditors,No separate accreditor,none
+bsi-ai-performance,BSI AI performance,GenAI / LLM testing,6.1,3,Assesses,BSI,self
+bsi-ai-performance,BSI AI performance,GenAI / LLM testing,6.1,4,Issues the certificate,BSI (output form not specified),self
+bsi-ai-performance,BSI AI performance,GenAI / LLM testing,6.1,5,Makes it checkable,Not confirmed,none
+bsi-ai-risk-mgmt,BSI AI risk management,"Product level, Oct 2026",6,1,Writes the standard,ISO/IEC 23894 + NIST AI RMF,separate
+bsi-ai-risk-mgmt,BSI AI risk management,"Product level, Oct 2026",6,2,Approves the auditors,No separate accreditor,none
+bsi-ai-risk-mgmt,BSI AI risk management,"Product level, Oct 2026",6,3,Assesses,BSI,self
+bsi-ai-risk-mgmt,BSI AI risk management,"Product level, Oct 2026",6,4,Issues the certificate,BSI (output form not specified),self
+bsi-ai-risk-mgmt,BSI AI risk management,"Product level, Oct 2026",6,5,Makes it checkable,Not confirmed,none
 ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,1,Writes the standard,California law & standards,separate
 ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,2,Approves the auditors,"State registry, from 2029",none
 ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,3,Assesses,Registered verifier,separate
@@ -19,6 +29,11 @@ csa-star-ai,CSA STAR for AI,Level 2,2,2,Approves the auditors,Accreditation bodi
 csa-star-ai,CSA STAR for AI,Level 2,2,3,Assesses,Accredited certification body,separate
 csa-star-ai,CSA STAR for AI,Level 2,2,4,Issues the certificate,CSA designation via registry,self
 csa-star-ai,CSA STAR for AI,Level 2,2,5,Makes it checkable,CSA STAR Registry,self
+csa-star-ai-l1,CSA STAR for AI,Level 1 (self-assessment),2.5,1,Writes the standard,CSA (AICM),self
+csa-star-ai-l1,CSA STAR for AI,Level 1 (self-assessment),2.5,2,Approves the auditors,None: no third-party audit,none
+csa-star-ai-l1,CSA STAR for AI,Level 1 (self-assessment),2.5,3,Assesses,Provider self-assesses (optional CSA automated scoring),none
+csa-star-ai-l1,CSA STAR for AI,Level 1 (self-assessment),2.5,4,Issues the certificate,CSA designation via registry,self
+csa-star-ai-l1,CSA STAR for AI,Level 1 (self-assessment),2.5,5,Makes it checkable,CSA STAR Registry,self
 eu-ai-act-nb,EU AI Act,High-risk conformity,7,1,Writes the standard,EU law + harmonised standards,separate
 eu-ai-act-nb,EU AI Act,High-risk conformity,7,2,Approves the auditors,National notifying authorities,separate
 eu-ai-act-nb,EU AI Act,High-risk conformity,7,3,Assesses,Notified body,separate
@@ -29,6 +44,11 @@ hitrust-ai,HITRUST AI Security,Deployed AI systems,5,2,Approves the auditors,HIT
 hitrust-ai,HITRUST AI Security,Deployed AI systems,5,3,Assesses,Assessor firm,separate
 hitrust-ai,HITRUST AI Security,Deployed AI systems,5,4,Issues the certificate,"HITRUST, after QA",self
 hitrust-ai,HITRUST AI Security,Deployed AI systems,5,5,Makes it checkable,Not confirmed,none
+hitrust-ai-rm,HITRUST AI Risk Management,Non-certifying assessment,5.5,1,Writes the standard,"HITRUST (51 controls; ISO/IEC 23894, NIST AI RMF)",self
+hitrust-ai-rm,HITRUST AI Risk Management,Non-certifying assessment,5.5,2,Approves the auditors,Not required,none
+hitrust-ai-rm,HITRUST AI Risk Management,Non-certifying assessment,5.5,3,Assesses,Self-directed or assessor-led,none
+hitrust-ai-rm,HITRUST AI Risk Management,Non-certifying assessment,5.5,4,Issues the certificate,No certificate (Insights Report),none
+hitrust-ai-rm,HITRUST AI Risk Management,Non-certifying assessment,5.5,5,Makes it checkable,None,none
 ieee-certifaied,IEEE CertifAIEd,Product ethics,4,1,Writes the standard,IEEE,self
 ieee-certifaied,IEEE CertifAIEd,Product ethics,4,2,Approves the auditors,IEEE authorizes assessors,self
 ieee-certifaied,IEEE CertifAIEd,Product ethics,4,3,Assesses,Authorized assessor,separate
@@ -49,8 +69,18 @@ nyc-ll144,NYC Local Law 144,Hiring-tool bias audits,11,2,Approves the auditors,N
 nyc-ll144,NYC Local Law 144,Hiring-tool bias audits,11,3,Assesses,Independent auditor,separate
 nyc-ll144,NYC Local Law 144,Hiring-tool bias audits,11,4,Issues the certificate,No certificate,none
 nyc-ll144,NYC Local Law 144,Hiring-tool bias audits,11,5,Makes it checkable,Employers' own websites,none
-tuv-sud-ai,TÜV SÜD AI programs,Marks and assurance,10,1,Writes the standard,TÜV SÜD,self
-tuv-sud-ai,TÜV SÜD AI programs,Marks and assurance,10,2,Approves the auditors,No separate accreditor,none
-tuv-sud-ai,TÜV SÜD AI programs,Marks and assurance,10,3,Assesses,TÜV SÜD,self
-tuv-sud-ai,TÜV SÜD AI programs,Marks and assurance,10,4,Issues the certificate,TÜV SÜD,self
-tuv-sud-ai,TÜV SÜD AI programs,Marks and assurance,10,5,Makes it checkable,Not confirmed,none
+tuv-sud-ai-act-aoc,TÜV SÜD EU AI Act attestation,Voluntary conformity,10.1,1,Writes the standard,EU AI Act requirements,separate
+tuv-sud-ai-act-aoc,TÜV SÜD EU AI Act attestation,Voluntary conformity,10.1,2,Approves the auditors,"No accreditor (voluntary, not notified body)",none
+tuv-sud-ai-act-aoc,TÜV SÜD EU AI Act attestation,Voluntary conformity,10.1,3,Assesses,TÜV SÜD,self
+tuv-sud-ai-act-aoc,TÜV SÜD EU AI Act attestation,Voluntary conformity,10.1,4,Issues the certificate,TÜV SÜD certificate,self
+tuv-sud-ai-act-aoc,TÜV SÜD EU AI Act attestation,Voluntary conformity,10.1,5,Makes it checkable,Not confirmed,none
+tuv-sud-ai-essentials,TÜV SÜD AI Essentials,Organizational governance,10.2,1,Writes the standard,TÜV SÜD,self
+tuv-sud-ai-essentials,TÜV SÜD AI Essentials,Organizational governance,10.2,2,Approves the auditors,No separate accreditor,none
+tuv-sud-ai-essentials,TÜV SÜD AI Essentials,Organizational governance,10.2,3,Assesses,Organization self-assesses; TÜV SÜD verifies (Plus: TÜV SÜD audits),self
+tuv-sud-ai-essentials,TÜV SÜD AI Essentials,Organizational governance,10.2,4,Issues the certificate,TÜV SÜD verification,self
+tuv-sud-ai-essentials,TÜV SÜD AI Essentials,Organizational governance,10.2,5,Makes it checkable,Not confirmed,none
+tuv-sud-lowrisk-mark,TÜV SÜD low-risk AI mark,Product test mark,10,1,Writes the standard,TÜV SÜD test programs,self
+tuv-sud-lowrisk-mark,TÜV SÜD low-risk AI mark,Product test mark,10,2,Approves the auditors,No separate accreditor,none
+tuv-sud-lowrisk-mark,TÜV SÜD low-risk AI mark,Product test mark,10,3,Assesses,TÜV SÜD,self
+tuv-sud-lowrisk-mark,TÜV SÜD low-risk AI mark,Product test mark,10,4,Issues the certificate,TÜV SÜD mark,self
+tuv-sud-lowrisk-mark,TÜV SÜD low-risk AI mark,Product test mark,10,5,Makes it checkable,Not confirmed,none

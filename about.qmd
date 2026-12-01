@@ -10,19 +10,19 @@ source("R/site.R")
 
 An entry is included if it does at least one of the following for AI systems, AI models or organizations that build or use them:
 
-- **Certifies, attests or verifies** against published criteria (certification schemes and labels);
-- **Requires or structures third-party checks** by law or government program (regulatory regimes);
-- **Sets requirements for the auditors themselves** (auditor standards, audit frameworks, accreditation);
-- **Credentials the individuals** who perform AI audits;
-- **Makes certificates checkable** (public registries and verification databases).
+- **Certifies, attests or verifies** against published criteria (certification schemes and labels)
+- **Requires or structures third-party checks** by law or government program (regulatory regimes)
+- **Sets requirements for the auditors themselves** (auditor standards, audit frameworks, accreditation)
+- **Credentials the individuals** who perform AI audits
+- **Makes certificates checkable** (public registries and verification databases)
 
-## What it leaves out, on purpose
+## Pursposeful exclusions
 
-- Governance software platforms and consultancies, unless they are themselves accredited certifiers or scheme owners.
-- Frameworks with no certification or verification route (for example, the NIST AI Risk Management Framework), except as reference points.
-- Companies' internal policies, such as responsible-scaling policies, unless an outside party verifies them.
+- Governance software platforms and consultancies (unless they are themselves accredited certifiers or scheme owners)
+- Frameworks with no certification or verification route (for example, the NIST AI Risk Management Framework), except as reference points
+- Companies' internal policies, such as responsible-scaling policies, unless an outside party verifies them
 
-The directory aims to be useful, not exhaustive. Omissions are more likely than errors, and both are welcome corrections.
+This directory aims to be useful, not exhaustive.
 
 ## How entries are verified
 

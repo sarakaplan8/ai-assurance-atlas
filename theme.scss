@@ -60,15 +60,13 @@ a { text-underline-offset: 3px; }
 .muted { color: $aia-muted; }
 
 // hero chain: five circles joined by a line
-.chain { display: flex; justify-content: space-between; gap: 12px; margin: 44px 0 10px; position: relative; }
+.chain { display: flex; justify-content: space-between; gap: 12px; margin: 24px 0 32px; position: relative; }
 .chain::before { content: ""; position: absolute; left: 6%; right: 6%; top: 50%; border-top: 2px solid $aia-dblue; z-index: 0; }
-.chain .pill { position: relative; z-index: 1; flex: 0 0 auto; width: clamp(112px, 15vw, 168px); aspect-ratio: 1; border-radius: 50%;
-  border: 2px solid $aia-dblue; background: $aia-card; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; }
-.chain .pill b { display: block; color: $aia-dblue; font-weight: 700; font-size: 13px; margin-bottom: 2px; }
-.chain .pill span { font-weight: 600; font-size: clamp(13px, 1.25vw, 16px); line-height: 1.2; }
-.chain .pill.weak { background: $aia-lblue; border-width: 3px; }
-.chain .pill.weak::before { content: "the link most often missing"; position: absolute; top: -28px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 13px; color: $aia-dblue; font-weight: 600; }
-.key { display: flex; flex-wrap: wrap; gap: 8px 22px; color: $aia-muted; font-size: 14px; margin: 14px 0 40px; }
+.chain .pill { position: relative; z-index: 1; flex: 0 0 auto; width: clamp(96px, 10.5vw, 128px); aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid $aia-dblue; background: $aia-card; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+.chain .pill b { display: block; color: $aia-dblue; font-weight: 700; font-size: 12px; margin-bottom: 1px; }
+.chain .pill span { font-weight: 600; font-size: clamp(12.5px, 1.05vw, 14.5px); line-height: 1.15; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 22px; color: $aia-muted; font-size: 14px; margin: 4px 0 18px; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
 
 // scheme-by-scheme chains
@@ -79,6 +77,12 @@ a { text-underline-offset: 3px; }
 .lk b { display: block; font-weight: 500; color: $aia-muted; font-size: 12.5px; margin-bottom: 2px; }
 .lk.self { border-color: $aia-self; background: #f4e4e6; box-shadow: inset 3px 0 0 $aia-self; }
 .lk.none { border: 1px dashed $aia-muted; background: transparent; color: $aia-muted; }
+// column headings shown once; per-cell role labels only return on narrow screens where columns wrap
+.crow.chead { border-top: 0; border-bottom: 2px solid $aia-dblue; padding: 8px 0; align-items: end; }
+.chead .cname { color: $aia-muted; font-size: 13px; font-weight: 500; }
+.lkh { font-size: 13px; font-weight: 600; line-height: 1.25; color: $aia-ink; padding: 0 9px; }
+.lkh b { color: $aia-dblue; font-weight: 700; margin-right: 5px; }
+.lk b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  // hidden visually, still read by screen readers
 
 // filters
 .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
@@ -95,6 +99,10 @@ a { text-underline-offset: 3px; }
 .sechead h3 { color: $aia-ink; flex: none; margin: 0; font-size: 23px; font-weight: 600; }
 .sechead p { margin: 0; color: $aia-muted; font-size: 14px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 16px; margin-top: 16px; }
+// owner groups in the directory: children join the parent grid; label spans the full row
+.ogroup { display: contents; }
+.ohead { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; margin: 10px 0 -4px; font-weight: 600; font-size: 16px; color: $aia-ink; border-bottom: 1px solid $aia-line; padding-bottom: 4px; }
+.ohead span { font-weight: 400; font-size: 13px; color: $aia-muted; }
 .card.aia { background: $aia-card; border: 1px solid $aia-line; border-radius: 4px; padding: 18px 20px; color: $aia-ink; box-shadow: none; }
 .card.aia h4 { margin: 0 0 4px; font-size: 20px; font-weight: 600; line-height: 1.25; }
 .card.aia h4 a { color: $aia-ink; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
@@ -130,6 +138,6 @@ ul.ev .d { color: $aia-muted; font-size: 13px; font-weight: 600; white-space: no
 .nav-footer { border-top: 3px solid $aia-dblue; }
 
 [hidden] { display: none !important; }
-@media (max-width: 900px) { .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } .crow { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 700px) { .chain { flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 52px; } .chain::before { display: none; } .chain .pill { width: 132px; } }
+@media (max-width: 900px) { .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } .crow { grid-template-columns: minmax(0, 1fr); } .crow.chead { display: none; } .lk b { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; display: block; } }
+@media (max-width: 700px) { .chain { flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 24px; } .chain::before { display: none; } .chain .pill { width: 108px; } }
 @media (max-width: 600px) { dl.facts { grid-template-columns: minmax(0, 1fr); } dl.facts dt { margin-top: 6px; } }

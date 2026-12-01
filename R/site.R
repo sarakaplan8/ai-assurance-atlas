@@ -40,6 +40,9 @@ section_of <- function(cat) Filter(function(s) cat %in% s$cats, SECTIONS)[[1]]
 scope_group <- function(s) ifelse(grepl("^EU", s), "EU", ifelse(grepl("^US", s), "US",
                          ifelse(grepl("^UK", s), "UK", ifelse(grepl("^South Korea|^Germany", s), "Other national", "Global"))))
 
+# Short owner label for group headings: drop parenthetical asides ("BSI (also a certification body)" -> "BSI")
+owner_name <- function(x) trimws(sub("\\s*\\(.*$", "", sub("\\s*/.*$", "", x)))
+
 link_or_text <- function(txt, url) if (nzchar(url)) tags$a(href = url, txt) else txt
 
 entry_card <- function(e) {
@@ -74,10 +77,17 @@ directory_sections <- function() {
   tagList(lapply(SECTIONS, function(s) {
     rows <- entries[entries$category %in% s$cats, ]
     if (!nrow(rows)) return(NULL)
-    rows <- rows[order(rows$name), ]
+    # Group by owner: owners with several entries in a section get a full-width label above their cards
+    rows <- rows[order(tolower(rows$owner), rows$name), ]
+    groups <- split(rows, factor(rows$owner, levels = unique(rows$owner)))
+    cards <- lapply(groups, function(g) {
+      cs <- lapply(split(g, seq_len(nrow(g))), entry_card)
+      if (nrow(g) < 2) return(cs)
+      tags$div(class = "ogroup f-group", tags$div(class = "ohead", owner_name(g$owner[1]), tags$span(paste(nrow(g), "entries"))), cs)
+    })
     tags$section(class = "sec f-group", id = paste0("sec-", s$key), style = paste0("--c:", s$col),
       tags$div(class = "sechead", tags$h3(s$title), tags$p(paste0(nrow(rows), " \u00b7 ", s$blurb))),
-      tags$div(class = "grid", lapply(split(rows, seq_len(nrow(rows))), entry_card)))
+      tags$div(class = "grid", cards))
   }))
 }
 
@@ -100,16 +110,24 @@ hero_chain <- function() {
   tagList(
     tags$div(class = "chain", role = "img",
              `aria-label` = "The assurance chain: write the standard, approve the auditors, assess, issue the certificate, make it checkable.",
-      lapply(seq_along(roles), function(i) tags$div(class = paste("pill", if (i == 2) "weak"), tags$b(i), tags$span(roles[i])))),
-    tags$div(class = "key",
+      lapply(seq_along(roles), function(i) tags$div(class = "pill", tags$b(i), tags$span(roles[i])))))
+}
+
+chain_key <- function() {
+  tags$div(class = "key",
       tags$span(tags$span(class = "dot", style = "background:var(--aia-sky)"), "Separate party fills the link"),
       tags$span(tags$span(class = "dot", style = "background:var(--aia-pink)"), "Scheme owner fills the link itself"),
-      tags$span(tags$span(class = "dot", style = "border:1px dashed var(--aia-muted)"), "No one, or not yet")))
+      tags$span(tags$span(class = "dot", style = "border:1px dashed var(--aia-muted)"), "No one, or not yet"))
 }
 
 scheme_chains <- function() {
-  ch <- chains |> mutate(order = as.integer(order), link = as.integer(link)) |> arrange(order, link)
-  tagList(lapply(split(ch, ch$order), function(d) {
+  ch <- chains |> mutate(order = as.numeric(order), link = as.integer(link)) |> arrange(order, link)  # fractional orders slot siblings together
+  roles <- ch |> distinct(link, role) |> arrange(link)
+  head_row <- tags$div(class = "crow chead", `aria-hidden` = "true",
+    tags$div(class = "cname", "Scheme"),
+    tags$div(class = "links", lapply(seq_len(nrow(roles)), function(i)
+      tags$div(class = "lkh", tags$b(roles$link[i]), roles$role[i]))))
+  tagList(head_row, lapply(split(ch, ch$order), function(d) {
     tags$div(class = "crow",
       tags$div(class = "cname", d$label[1], tags$small(d$subtitle[1])),
       tags$div(class = "links", lapply(seq_len(nrow(d)), function(i)
