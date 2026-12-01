@@ -32,7 +32,7 @@ The directory is updated roughly quarterly. This snapshot is dated `r fmt_date(A
 
 ## Citing this directory
 
-Kaplan, S. (`r substr(ASOF, 1, 4)`). *Who assures the AI assurers? A directory of AI governance certification schemes, auditor-accreditation routes and registries* (snapshot `r ASOF`).
+Kaplan, S. (`r substr(ASOF, 1, 4)`). *AI Assurance Atlas: A directory of AI governance certification schemes, auditor-accreditation routes and registries* (snapshot `r ASOF`).
 
 ## Disclaimer
 

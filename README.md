@@ -1,4 +1,4 @@
-# Who Assures the AI Assurers (public site)
+# AI Assurance Atlas (public site)
 
 A Quarto website listing AI governance certification schemes, auditor-accreditation routes, registries,
 regulatory regimes and individual credentials. Curated by Sara Kaplan.

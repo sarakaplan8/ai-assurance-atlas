@@ -1,5 +1,6 @@
 ---
-title: "Who assures the AI assurers?"
+title: "AI Assurance Atlas"
+subtitle: "Who assures the AI assurers?"
 ---
 
 ```{r setup}

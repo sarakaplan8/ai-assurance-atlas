@@ -3,7 +3,7 @@ project:
   output-dir: _site
 
 website:
-  title: "Who Assures the AI Assurers"
+  title: "AI Assurance Atlas"
   description: "A directory of AI governance certification schemes, auditor-accreditation routes and registries, curated by Sara Kaplan."
   navbar:
     left:
