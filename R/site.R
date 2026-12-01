@@ -60,16 +60,18 @@ entry_card <- function(e) {
       tags$span(class = "tg", e$owner_type),
       tags$span(class = "tg", paste("HQ:", e$hq)),
       tags$span(class = "tg", paste("Applies:", e$scope)),
-      tags$span(class = paste("tg", if (live) "live" else if (e$status == "Proposed") "proposed" else ""), e$status)),
-    tags$dl(class = "facts",
-      fact("Covers", e$certifies), fact("How", e$assurance), fact("Who checks", e$auditor_gatekeeper),
-      if (nzchar(e$registry)) tagList(tags$dt("Registry"), tags$dd(link_or_text(e$registry, e$registry_url))),
-      fact("Key dates", e$key_dates)),
-    if (s$key %in% c("scheme", "people")) tags$div(class = "used", tags$b(if (s$key == "people") "Held by" else "Used by"),
-      if (nrow(ads)) lapply(seq_len(nrow(ads)), function(i) tags$a(class = "chip", href = ads$source_url[i], title = ads$detail[i],
-                                                                     ads$org[i], " ", tags$small(fmt_date(ads$date[i]))))
-      else tags$span(class = "muted", "No named examples confirmed yet")),
-    if (nzchar(e$notes)) tags$p(class = "note", e$notes)
+      tags$span(class = paste("tg", if (live) "live" else if (e$status == "Proposed") "proposed" else "other"), e$status)),
+    tags$dl(class = "facts lead", fact("Covers", e$certifies)),
+    tags$details(class = "more", tags$summary("Details"),
+      tags$dl(class = "facts",
+        fact("How", e$assurance), fact("Who checks", e$auditor_gatekeeper),
+        if (nzchar(e$registry)) tagList(tags$dt("Registry"), tags$dd(link_or_text(e$registry, e$registry_url))),
+        fact("Key dates", e$key_dates)),
+      if (s$key %in% c("scheme", "people")) tags$div(class = "used", tags$b(if (s$key == "people") "Held by" else "Used by"),
+        if (nrow(ads)) lapply(seq_len(nrow(ads)), function(i) tags$a(class = "chip", href = ads$source_url[i], title = ads$detail[i],
+                                                                       ads$org[i], " ", tags$small(fmt_date(ads$date[i]))))
+        else tags$span(class = "muted", "No named examples confirmed yet")),
+      if (nzchar(e$notes)) tags$p(class = "note", e$notes))
   )
 }
 
@@ -80,6 +82,8 @@ directory_sections <- function() {
     # Group by owner: owners with several entries in a section get a full-width label above their cards
     rows <- rows[order(tolower(rows$owner), rows$name), ]
     groups <- split(rows, factor(rows$owner, levels = unique(rows$owner)))
+    # single-entry owners first (they flow together), then labelled owner groups
+    groups <- groups[order(sapply(groups, nrow) > 1)]
     cards <- lapply(groups, function(g) {
       cs <- lapply(split(g, seq_len(nrow(g))), entry_card)
       if (nrow(g) < 2) return(cs)
@@ -115,8 +119,8 @@ hero_chain <- function() {
 
 chain_key <- function() {
   tags$div(class = "key",
-      tags$span(tags$span(class = "dot", style = "background:var(--aia-sky)"), "Separate party fills the link"),
-      tags$span(tags$span(class = "dot", style = "background:var(--aia-pink)"), "Scheme owner fills the link itself"),
+      tags$span(tags$span(class = "dot", style = "background:#e7f0fa; box-shadow: inset 0 0 0 1px #14365c"), "Separate party fills the link"),
+      tags$span(tags$span(class = "dot", style = "background:#f7e4e7; box-shadow: inset 0 0 0 1px #7a1f2b"), "Scheme owner fills the link itself"),
       tags$span(tags$span(class = "dot", style = "border:1px dashed var(--aia-muted)"), "No one, or not yet"))
 }
 

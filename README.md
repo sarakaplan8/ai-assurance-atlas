@@ -1,7 +1,7 @@
 # AI Assurance Atlas (public site)
 
 A Quarto website listing AI governance certification schemes, auditor-accreditation routes, registries,
-regulatory regimes and individual credentials. Curated by Sara Kaplan.
+regulatory regimes and individual credentials. Curated by Sara M. Kaplan, PhD.
 
 **Content** lives in `data/*.csv` (the current public snapshot, exported from the private panel repo).
 **Look and feel** lives in `theme.scss` (colours and fonts at the top).

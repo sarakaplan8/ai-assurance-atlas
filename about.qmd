@@ -30,10 +30,19 @@ Each entry links to the source it was checked against: a scheme owner, regulator
 
 The directory is updated roughly quarterly. This snapshot is dated `r fmt_date(ASOF)`.
 
+## About the curator
+
+Sara M. Kaplan, PhD, is Assistant Professor of Management at Fairfield University's Dolan School of Business. Her research examines organizational structure, evaluation processes and certification markets.
+
 ## Citing this directory
 
-Kaplan, S. (`r substr(ASOF, 1, 4)`). *AI Assurance Atlas: A directory of AI governance certification schemes, auditor-accreditation routes and registries* (snapshot `r ASOF`).
+Kaplan, S. M. (`r substr(ASOF, 1, 4)`). *AI Assurance Atlas: A directory of AI governance certification schemes, auditor-accreditation routes and registries* (snapshot `r ASOF`).
 
-## Disclaimer
+## Disclaimer {#disclaimer}
 
-This is a research reference, not legal advice and not an endorsement of any scheme, auditor or provider.
+The AI Assurance Atlas is an independent research reference, provided for general information only.
+
+- **Not advice.** Nothing here is legal, regulatory, compliance, audit, procurement or investment advice. Do not use it to decide whether a law applies to you, which scheme to adopt, or which auditor to hire; consult a qualified professional.
+- **Not an endorsement.** Listing a scheme, auditor, credential or organization does not mean it is endorsed, recommended, accredited or approved by the curator. Leaving one out says nothing about its quality.
+- **Accuracy.** Entries are compiled from public sources as of the snapshot date and may be incomplete, out of date or wrong. "Who fills each link" is the curator's reading of public documentation. Always confirm details with the original source, which every entry links to.
+- **Corrections.** If an entry about your organization is inaccurate, please get in touch so it can be corrected.
