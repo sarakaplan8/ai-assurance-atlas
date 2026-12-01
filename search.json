@@ -49,11 +49,11 @@
     "text": "An entry is included if it does at least one of the following for AI systems, AI models or organizations that build or use them:\n\nCertifies, attests or verifies against published criteria (certification schemes and labels)\nRequires or structures third-party checks by law or government program (regulatory regimes)\nSets requirements for the auditors themselves (auditor standards, audit frameworks, accreditation)\nCredentials the individuals who perform AI audits\nMakes certificates checkable (public registries and verification databases)"
   },
   {
-    "objectID": "about.html#pursposeful-exclusions",
-    "href": "about.html#pursposeful-exclusions",
+    "objectID": "about.html#purposeful-exclusions",
+    "href": "about.html#purposeful-exclusions",
     "title": "Scope & method",
-    "section": "Pursposeful exclusions",
-    "text": "Pursposeful exclusions\n\nGovernance software platforms and consultancies (unless they are themselves accredited certifiers or scheme owners)\nFrameworks with no certification or verification route (for example, the NIST AI Risk Management Framework), except as reference points\nCompanies’ internal policies, such as responsible-scaling policies, unless an outside party verifies them\n\nThis directory aims to be useful, not exhaustive."
+    "section": "Purposeful exclusions",
+    "text": "Purposeful exclusions\n\nGovernance software platforms and consultancies (unless they are themselves accredited certifiers or scheme owners)\nFrameworks with no certification or verification route (for example, the NIST AI Risk Management Framework), except as reference points\nCompanies’ internal policies, such as responsible-scaling policies, unless an outside party verifies them\n\nThis directory aims to be useful, not exhaustive."
   },
   {
     "objectID": "about.html#how-entries-are-verified",
