@@ -7,7 +7,7 @@ source("R/site.R")
 ```
 
 ::: {.lede}
-Grouped by what each entry is. Filter by who runs it or where it applies. Unfamiliar names are explained in the [glossary](glossary.qmd); what is and isn't included is explained under [scope & method](about.qmd).
+Grouped by what each entry is. Filter by who runs it or where it applies. See the [glossary](glossary.qmd) for more information on each entity, and see the [scope & method](about.qmd) for what is and isn't included.
 :::
 
 [Snapshot as of `r fmt_date(ASOF)`]{.byline}
