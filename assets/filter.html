@@ -1,0 +1,21 @@
+<script>
+// Generic client-side filter. Any element with [data-filter-scope] gets live filtering of its .f-item children
+// using an optional search box (.f-q) and selects (.f-otype, .f-scope). Groups (.f-group) hide when empty.
+document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
+  var q = scope.querySelector('.f-q'), ot = scope.querySelector('.f-otype'), sc = scope.querySelector('.f-scope');
+  var cnt = scope.querySelector('.f-count'), items = Array.prototype.slice.call(scope.querySelectorAll('.f-item'));
+  function run() {
+    var t = q ? q.value.trim().toLowerCase() : '', n = 0;
+    items.forEach(function (el) {
+      var ok = (!t || (el.dataset.text || '').indexOf(t) > -1) &&
+               (!ot || !ot.value || el.dataset.otype === ot.value) &&
+               (!sc || !sc.value || el.dataset.scope === sc.value);
+      el.hidden = !ok; if (ok) n++;
+    });
+    scope.querySelectorAll('.f-group').forEach(function (g) { g.hidden = !g.querySelector('.f-item:not([hidden])'); });
+    if (cnt) cnt.textContent = n + ' of ' + items.length + (cnt.dataset.noun ? ' ' + cnt.dataset.noun : ' entries');
+  }
+  [q, ot, sc].forEach(function (el) { if (el) el.addEventListener(el === q ? 'input' : 'change', run); });
+  run();
+});
+</script>

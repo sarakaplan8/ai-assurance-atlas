@@ -1,0 +1,15 @@
+---
+title: "Milestones"
+---
+
+```{r setup}
+source("R/site.R")
+```
+
+::: {.lede}
+Firsts and milestones the trade press has reported. It doesn't cover every certificate issued.
+:::
+
+```{r}
+milestone_list()
+```

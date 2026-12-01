@@ -1,0 +1,56 @@
+entry,label,subtitle,order,link,role,filled_by,coding
+aiuc-1,AIUC-1,AI agents,3,1,Writes the standard,AIUC,self
+aiuc-1,AIUC-1,AI agents,3,2,Approves the auditors,AIUC accredits its own auditors,self
+aiuc-1,AIUC-1,AI agents,3,3,Assesses,Accredited firm + AIUC tests,self
+aiuc-1,AIUC-1,AI agents,3,4,Issues the certificate,AIUC signs the certificate,self
+aiuc-1,AIUC-1,AI agents,3,5,Makes it checkable,AIUC registry,self
+bsi-ai-schemes,BSI AI schemes,Launched Oct 2026,6,1,Writes the standard,"BSI (+ ISO/IEC 23894, NIST)",self
+bsi-ai-schemes,BSI AI schemes,Launched Oct 2026,6,2,Approves the auditors,No separate accreditor,none
+bsi-ai-schemes,BSI AI schemes,Launched Oct 2026,6,3,Assesses,BSI,self
+bsi-ai-schemes,BSI AI schemes,Launched Oct 2026,6,4,Issues the certificate,BSI,self
+bsi-ai-schemes,BSI AI schemes,Launched Oct 2026,6,5,Makes it checkable,Not confirmed,none
+ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,1,Writes the standard,California law & standards,separate
+ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,2,Approves the auditors,"State registry, from 2029",none
+ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,3,Assesses,Registered verifier,separate
+ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,4,Issues the certificate,No certificate (voluntary),none
+ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,5,Makes it checkable,State registry (forthcoming),none
+csa-star-ai,CSA STAR for AI,Level 2,2,1,Writes the standard,CSA (AICM) + ISO/IEC 42001,self
+csa-star-ai,CSA STAR for AI,Level 2,2,2,Approves the auditors,Accreditation bodies + CSA rules,self
+csa-star-ai,CSA STAR for AI,Level 2,2,3,Assesses,Accredited certification body,separate
+csa-star-ai,CSA STAR for AI,Level 2,2,4,Issues the certificate,CSA designation via registry,self
+csa-star-ai,CSA STAR for AI,Level 2,2,5,Makes it checkable,CSA STAR Registry,self
+eu-ai-act-nb,EU AI Act,High-risk conformity,7,1,Writes the standard,EU law + harmonised standards,separate
+eu-ai-act-nb,EU AI Act,High-risk conformity,7,2,Approves the auditors,National notifying authorities,separate
+eu-ai-act-nb,EU AI Act,High-risk conformity,7,3,Assesses,Notified body,separate
+eu-ai-act-nb,EU AI Act,High-risk conformity,7,4,Issues the certificate,Notified body,separate
+eu-ai-act-nb,EU AI Act,High-risk conformity,7,5,Makes it checkable,NANDO,separate
+hitrust-ai,HITRUST AI Security,Deployed AI systems,5,1,Writes the standard,HITRUST,self
+hitrust-ai,HITRUST AI Security,Deployed AI systems,5,2,Approves the auditors,HITRUST authorizes assessor firms,self
+hitrust-ai,HITRUST AI Security,Deployed AI systems,5,3,Assesses,Assessor firm,separate
+hitrust-ai,HITRUST AI Security,Deployed AI systems,5,4,Issues the certificate,"HITRUST, after QA",self
+hitrust-ai,HITRUST AI Security,Deployed AI systems,5,5,Makes it checkable,Not confirmed,none
+ieee-certifaied,IEEE CertifAIEd,Product ethics,4,1,Writes the standard,IEEE,self
+ieee-certifaied,IEEE CertifAIEd,Product ethics,4,2,Approves the auditors,IEEE authorizes assessors,self
+ieee-certifaied,IEEE CertifAIEd,Product ethics,4,3,Assesses,Authorized assessor,separate
+ieee-certifaied,IEEE CertifAIEd,Product ethics,4,4,Issues the certificate,IEEE (ICAP),self
+ieee-certifaied,IEEE CertifAIEd,Product ethics,4,5,Makes it checkable,IEEE registries,self
+il-aisma,Illinois SB 315,Frontier developers,9,1,Writes the standard,Act’s framework requirements,separate
+il-aisma,Illinois SB 315,Frontier developers,9,2,Approves the auditors,None: expertise test only,none
+il-aisma,Illinois SB 315,Frontier developers,9,3,Assesses,Independent third party,separate
+il-aisma,Illinois SB 315,Frontier developers,9,4,Issues the certificate,No certificate,none
+il-aisma,Illinois SB 315,Frontier developers,9,5,Makes it checkable,None,none
+iso42001,ISO/IEC 42001,Management-system certification,1,1,Writes the standard,ISO/IEC,separate
+iso42001,ISO/IEC 42001,Management-system certification,1,2,Approves the auditors,"National accreditation bodies (ANAB, UKAS, RvA…) using ISO/IEC 42006",separate
+iso42001,ISO/IEC 42001,Management-system certification,1,3,Assesses,Accredited certification body,separate
+iso42001,ISO/IEC 42001,Management-system certification,1,4,Issues the certificate,Certification body,separate
+iso42001,ISO/IEC 42001,Management-system certification,1,5,Makes it checkable,IAF CertSearch,separate
+nyc-ll144,NYC Local Law 144,Hiring-tool bias audits,11,1,Writes the standard,City rules (DCWP),separate
+nyc-ll144,NYC Local Law 144,Hiring-tool bias audits,11,2,Approves the auditors,None: independence test only,none
+nyc-ll144,NYC Local Law 144,Hiring-tool bias audits,11,3,Assesses,Independent auditor,separate
+nyc-ll144,NYC Local Law 144,Hiring-tool bias audits,11,4,Issues the certificate,No certificate,none
+nyc-ll144,NYC Local Law 144,Hiring-tool bias audits,11,5,Makes it checkable,Employers' own websites,none
+tuv-sud-ai,TÜV SÜD AI programs,Marks and assurance,10,1,Writes the standard,TÜV SÜD,self
+tuv-sud-ai,TÜV SÜD AI programs,Marks and assurance,10,2,Approves the auditors,No separate accreditor,none
+tuv-sud-ai,TÜV SÜD AI programs,Marks and assurance,10,3,Assesses,TÜV SÜD,self
+tuv-sud-ai,TÜV SÜD AI programs,Marks and assurance,10,4,Issues the certificate,TÜV SÜD,self
+tuv-sud-ai,TÜV SÜD AI programs,Marks and assurance,10,5,Makes it checkable,Not confirmed,none

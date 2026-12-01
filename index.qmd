@@ -1,0 +1,29 @@
+---
+title: "Who assures the AI assurers?"
+---
+
+```{r setup}
+source("R/site.R")
+```
+
+::: {.lede}
+AI governance is moving from promises to proof. This is a directory of the certification schemes, auditor-accreditation routes and public registries behind that proof. It also shows where the same organization writes the standard, approves the auditors and issues the certificate.
+:::
+
+[Curated by Sara Kaplan · Snapshot as of `r fmt_date(ASOF)` · Every entry links to its source]{.byline}
+
+```{r}
+hero_chain()
+```
+
+## Who fills each link, scheme by scheme
+
+::: {.lede}
+In the most-established model (ISO/IEC 42001), separate bodies fill each link. Newer schemes often run several links themselves. US state laws require or encourage audits but mostly leave the auditor-approval link empty, at least until California's registry starts in 2029.
+:::
+
+```{r}
+scheme_chains()
+```
+
+[Browse the full directory →](directory.qmd)

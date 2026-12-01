@@ -1,0 +1,22 @@
+---
+title: "Glossary"
+---
+
+```{r setup}
+source("R/site.R")
+```
+
+::: {.lede}
+The organizations and terms referenced in the directory: what each one is, what kind of body it is, and where it's based. Link to any item with `glossary.html#g-` plus its id, for example [#g-anab](#g-anab).
+:::
+
+::: {data-filter-scope=""}
+::: {.controls}
+<input class="form-control f-q" type="search" placeholder="Search the glossary" aria-label="Search the glossary">
+:::
+<p class="muted f-count" data-noun="items"></p>
+
+```{r}
+glossary_sections()
+```
+:::

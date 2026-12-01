@@ -1,0 +1,38 @@
+id,term,kind,hq,desc
+accreditation-body,Accreditation body,Term,,An organization that checks and approves certification bodies (it certifies the certifiers). Usually one per country.
+admt,Automated decision-making technology (ADMT),Term,,A system that processes personal data to make or materially influence decisions about people; the regulatory object of Colorado's 2026 law and California's privacy regulations.
+aicpa,AICPA,Professional association,US,American Institute of CPAs. Owns the SOC 2 attestation framework; partnered with AIUC on a combined SOC 2 + AIUC-1 offering in October 2026.
+anab,ANAB,Accreditation body,"Washington, DC, US","ANSI National Accreditation Board, a subsidiary of the American National Standards Institute. The largest accreditor of ISO/IEC 42001 certification bodies; granted its first 42001 accreditation in September 2024."
+artificial-intelligence-underwriting-company-aiuc,Artificial Intelligence Underwriting Company (AIUC),Company,"San Francisco, CA, US","Venture-backed startup founded in 2024 that writes the AIUC-1 standard, accredits its auditors, runs technical tests and insures AI agents."
+attestation-soc-2,Attestation (SOC 2),Term,,"A CPA firm's report on whether controls are designed and operating effectively. A report, not a pass/fail certificate."
+babl-ai,BABL AI,Audit firm,"Iowa City, IA, US",Algorithmic audit firm that conducts NYC Local Law 144 bias audits; its lead auditors hold the ForHumanity Certified Auditor credential.
+bias-audit,Bias audit (NYC),Term,,"Under NYC Local Law 144, an impartial evaluation by an independent auditor of an automated hiring tool's selection rates and impact ratios by sex and race/ethnicity."
+bsi,BSI (British Standards Institution),Standards body,"London, UK","The UK's national standards body, which also operates commercially as a certification body and EU notified body. Holds ISO/IEC 42001 accreditation from UKAS, RvA and ANAB, and launched three AI schemes in October 2026. Not to be confused with Germany's federal cybersecurity agency, also abbreviated BSI."
+bsi-germany,BSI (Germany's Federal Office for Information Security),Government,"Bonn, Germany","Bundesamt für Sicherheit in der Informationstechnik, Germany's federal cybersecurity agency. Published the draft A5 audit framework for trustworthy AI in 2026. Not related to the British Standards Institution."
+california-government-operations-agency,California Government Operations Agency,Government,"Sacramento, CA, US",State agency charged under SB 813 with building the independent-verification framework for AI.
+certification-body-cb,Certification body (CB),Term,,"A firm that audits an organization against a standard and issues the certificate, e.g., Schellman or BSI."
+cloud-security-alliance-csa,Cloud Security Alliance (CSA),Industry nonprofit,"Seattle area, WA, US",Nonprofit known for cloud-security standards and the STAR Registry. Its AI Controls Matrix (AICM) underpins STAR for AI.
+dsit,DSIT,Government,"London, UK","UK Department for Science, Innovation and Technology. Leads the UK's AI assurance roadmap."
+european-commission-ai-office,European Commission / AI Office,Government,"Brussels, Belgium",EU executive. Publishes the list of notified bodies (NANDO); the AI Office supervises general-purpose AI models.
+forhumanity,ForHumanity,Industry nonprofit,US; ForHumanity Europe in France,"Nonprofit that crowdsources audit criteria and certification schemes for AI ethics, bias, privacy, trust and cybersecurity."
+high-impact-ai,High-impact AI (South Korea),Term,,"Under Korea's AI Basic Act, AI used in sensitive areas such as healthcare, energy, transport, hiring and biometric analysis, subject to extra duties."
+hitrust,HITRUST,Company,"Frisco, TX, US","Privately held company, with a not-for-profit arm, best known for the HITRUST CSF security framework used heavily in US healthcare. Offers an AI Security Assessment and Certification."
+iaf-global-accreditation-cooperation,IAF / Global Accreditation Cooperation,Accreditation network,International,The International Accreditation Forum ran the mutual-recognition arrangement that lets a certificate from one country count in others. It ceased operations on 1 Jan 2026 and merged with ILAC into the Global Accreditation Cooperation.
+iapp,IAPP,Industry nonprofit,"Portsmouth, NH, US",International Association of Privacy Professionals. Runs the AIGP certification for individuals and an AI governance vendor directory.
+iec,IEC,Standards body,"Geneva, Switzerland",International Electrotechnical Commission. Co-publishes AI standards with ISO through their joint technical committee.
+ieee-standards-association-ieee-sa,IEEE Standards Association (IEEE SA),Standards body,"Piscataway, NJ, US","Standards arm of IEEE, the engineering professional association. Runs the CertifAIEd AI ethics certification through its Conformity Assessment Program (ICAP)."
+independent-verification-organization-ivo,Independent verification organization (IVO),Term,,California's term for third parties that assess AI systems for compliance with state law under SB 813.
+isaca,ISACA,Professional association,"Schaumburg, IL, US","Professional association for IT audit, risk and governance; issues the CISA credential and the AI-specific AAIA."
+iso,ISO,Standards body,"Geneva, Switzerland",International Organization for Standardization. Publishes management-system standards such as ISO/IEC 42001 jointly with the IEC. It does not audit or certify anyone itself.
+management-system-certification,Management-system certification,Term,,"Certifies that an organization has processes to govern something (here, AI). It does not certify that a specific AI product is safe."
+msit,Ministry of Science and ICT (MSIT),Government,South Korea,South Korean ministry responsible for implementing the AI Basic Act.
+nando,NANDO,Term,,"New Approach Notified and Designated Organisations, the European Commission's public database of notified bodies."
+notified-body,Notified body,Term,,"Under EU product law, a conformity-assessment body designated by a member state and notified to the Commission, allowed to perform mandatory third-party assessments."
+nyc-dcwp,NYC Department of Consumer and Worker Protection (DCWP),Government,"New York, NY, US",City agency that enforces Local Law 144 on automated employment decision tools.
+rva,RvA,Accreditation body,"Utrecht, Netherlands","Raad voor Accreditatie, the Dutch national accreditation body."
+schellman,Schellman,Audit firm,"Tampa, FL, US",CPA firm and ISO certification body. Was the first ANAB-accredited ISO/IEC 42001 certification body and the first accredited AIUC-1 auditor.
+self-assessment,Self-assessment,Term,,"An organization's own published answers to a questionnaire (e.g., CSA's AI-CAIQ), with no independent check."
+self-regulatory-organization,Self-regulatory organization (SRO),Term,,"An industry body that sets and enforces rules for its members, like FINRA in US finance. The proposed SAFA would be one for frontier AI."
+sensiba,Sensiba,Audit firm,US,Accounting and assurance firm; ANAB-accredited for ISO/IEC 42001 in May 2025 and provisionally accredited for AIUC-1.
+tuv-sud,TÜV SÜD,Company,"Munich, Germany","German testing, inspection and certification company. Certifies ISO/IEC 42001 and runs its own AI marks and assurance programs."
+ukas,UKAS,Accreditation body,"Staines-upon-Thames, UK","United Kingdom Accreditation Service, the UK's national accreditation body."

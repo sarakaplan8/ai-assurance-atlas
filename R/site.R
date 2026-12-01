@@ -1,0 +1,147 @@
+# Helpers that turn the public snapshot (data/*.csv) into page components.
+# Content lives in the CSVs; look and feel lives in theme.scss. Edit section definitions here.
+if (!isTRUE(l10n_info()[["UTF-8"]])) invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))  # keep accented names intact
+suppressPackageStartupMessages({ library(readr); library(dplyr); library(htmltools) })
+
+rd <- function(name) read_csv(file.path("data", paste0(name, ".csv")),
+                              col_types = cols(.default = col_character()), na = character())
+entries  <- rd("entries");  adopters <- rd("adopters"); events <- rd("events")
+glossary <- rd("glossary"); chains   <- rd("chains")
+ASOF <- readLines("data/asof.txt", warn = FALSE)[1]
+
+fmt_date <- function(x) {
+  vapply(x, function(s) {
+    if (is.na(s) || s == "") return("")
+    p <- strsplit(s, "-")[[1]]; m <- month.abb
+    paste0(if (length(p) >= 3) paste0(as.integer(p[3]), " ") else "",
+           if (length(p) >= 2) paste0(m[as.integer(p[2])], " ") else "", p[1])
+  }, character(1), USE.NAMES = FALSE)
+}
+
+# Directory sections: which categories go where, and their colour variable (defined in theme.scss)
+SECTIONS <- list(
+  list(key = "scheme", title = "Certification schemes", col = "var(--c-scheme)",
+       blurb = "Voluntary programs an organization or product can be certified or listed under.",
+       cats = "Certification scheme"),
+  list(key = "people", title = "Credentials for individuals", col = "var(--c-credential)",
+       blurb = "Certifications held by people, not organizations: one signal of who is qualified to audit or govern AI.",
+       cats = "Individual credential"),
+  list(key = "reg", title = "Regulatory regimes", col = "var(--c-reg)",
+       blurb = "Laws and government programs that require, reward or structure third-party checks.",
+       cats = "Regulatory regime"),
+  list(key = "infra", title = "Standards, frameworks and infrastructure", col = "var(--c-infra)",
+       blurb = "Standards for auditors, audit frameworks, standard-setting bodies and verification databases.",
+       cats = c("Auditor standard", "Audit framework", "Standard-setting body", "Registry / database")),
+  list(key = "dir", title = "Market directories", col = "var(--c-dir)",
+       blurb = "Other lists of providers; useful but mostly self-reported.", cats = "Market directory")
+)
+section_of <- function(cat) Filter(function(s) cat %in% s$cats, SECTIONS)[[1]]
+
+scope_group <- function(s) ifelse(grepl("^EU", s), "EU", ifelse(grepl("^US", s), "US",
+                         ifelse(grepl("^UK", s), "UK", ifelse(grepl("^South Korea|^Germany", s), "Other national", "Global"))))
+
+link_or_text <- function(txt, url) if (nzchar(url)) tags$a(href = url, txt) else txt
+
+entry_card <- function(e) {
+  s <- section_of(e$category)
+  ads <- adopters[adopters$entry == e$id, ]
+  live <- grepl("^(Active|Published|Enacted|In force)", e$status)
+  fact <- function(label, val) if (nzchar(val)) tagList(tags$dt(label), tags$dd(val))
+  text <- tolower(paste(c(unlist(e), ads$org), collapse = " "))
+  tags$article(
+    class = "card aia f-item", style = paste0("--c:", s$col),
+    `data-otype` = e$owner_type, `data-scope` = scope_group(e$scope), `data-text` = text,
+    tags$h4(tags$a(href = e$source_url, e$name)),
+    tags$p(class = "sub", paste("Run by", e$owner)),
+    tags$div(class = "tags",
+      tags$span(class = "tg", e$owner_type),
+      tags$span(class = "tg", paste("HQ:", e$hq)),
+      tags$span(class = "tg", paste("Applies:", e$scope)),
+      tags$span(class = paste("tg", if (live) "live" else if (e$status == "Proposed") "proposed" else ""), e$status)),
+    tags$dl(class = "facts",
+      fact("Covers", e$certifies), fact("How", e$assurance), fact("Who checks", e$auditor_gatekeeper),
+      if (nzchar(e$registry)) tagList(tags$dt("Registry"), tags$dd(link_or_text(e$registry, e$registry_url))),
+      fact("Key dates", e$key_dates)),
+    if (s$key %in% c("scheme", "people")) tags$div(class = "used", tags$b(if (s$key == "people") "Held by" else "Used by"),
+      if (nrow(ads)) lapply(seq_len(nrow(ads)), function(i) tags$a(class = "chip", href = ads$source_url[i], title = ads$detail[i],
+                                                                     ads$org[i], " ", tags$small(fmt_date(ads$date[i]))))
+      else tags$span(class = "muted", "No named examples confirmed yet")),
+    if (nzchar(e$notes)) tags$p(class = "note", e$notes)
+  )
+}
+
+directory_sections <- function() {
+  tagList(lapply(SECTIONS, function(s) {
+    rows <- entries[entries$category %in% s$cats, ]
+    if (!nrow(rows)) return(NULL)
+    rows <- rows[order(rows$name), ]
+    tags$section(class = "sec f-group", id = paste0("sec-", s$key), style = paste0("--c:", s$col),
+      tags$div(class = "sechead", tags$h3(s$title), tags$p(paste0(nrow(rows), " \u00b7 ", s$blurb))),
+      tags$div(class = "grid", lapply(split(rows, seq_len(nrow(rows))), entry_card)))
+  }))
+}
+
+filter_controls <- function() {
+  ot <- sort(unique(entries$owner_type)); sc <- c("Global", "EU", "US", "UK", "Other national")
+  tagList(
+    tags$div(class = "controls",
+      tags$input(class = "form-control f-q", type = "search", placeholder = "Search names, owners, adopters", `aria-label` = "Search the directory"),
+      tags$select(class = "form-select f-otype", `aria-label` = "Filter by who runs it", style = "max-width:260px",
+                  tags$option(value = "", "Run by: anyone"), lapply(ot, tags$option)),
+      tags$select(class = "form-select f-scope", `aria-label` = "Filter by geographic scope", style = "max-width:260px",
+                  tags$option(value = "", "Applies: anywhere"), lapply(sc, tags$option))),
+    tags$div(class = "legend", lapply(SECTIONS, function(s)
+      if (any(entries$category %in% s$cats)) tags$a(href = paste0("#sec-", s$key), tags$span(class = "sw", style = paste0("background:", s$col)), s$title))),
+    tags$p(class = "muted f-count"))
+}
+
+hero_chain <- function() {
+  roles <- c("Writes the standard", "Approves the auditors", "Assesses", "Issues the certificate", "Makes it checkable")
+  tagList(
+    tags$div(class = "chain", role = "img",
+             `aria-label` = "The assurance chain: write the standard, approve the auditors, assess, issue the certificate, make it checkable.",
+      lapply(seq_along(roles), function(i) tags$div(class = paste("pill", if (i == 2) "weak"), tags$b(i), tags$span(roles[i])))),
+    tags$div(class = "key",
+      tags$span(tags$span(class = "dot", style = "background:var(--aia-sky)"), "Separate party fills the link"),
+      tags$span(tags$span(class = "dot", style = "background:var(--aia-pink)"), "Scheme owner fills the link itself"),
+      tags$span(tags$span(class = "dot", style = "border:1px dashed var(--aia-muted)"), "No one, or not yet")))
+}
+
+scheme_chains <- function() {
+  ch <- chains |> mutate(order = as.integer(order), link = as.integer(link)) |> arrange(order, link)
+  tagList(lapply(split(ch, ch$order), function(d) {
+    tags$div(class = "crow",
+      tags$div(class = "cname", d$label[1], tags$small(d$subtitle[1])),
+      tags$div(class = "links", lapply(seq_len(nrow(d)), function(i)
+        tags$div(class = paste("lk", switch(d$coding[i], self = "self", none = "none", "")), tags$b(d$role[i]), d$filled_by[i]))))
+  }))
+}
+
+milestone_list <- function() {
+  ev <- events[order(events$event_date, decreasing = TRUE), ]
+  tags$ul(class = "ev", lapply(seq_len(nrow(ev)), function(i) tags$li(
+    tags$span(class = "d", if (nzchar(ev$event_date[i])) fmt_date(ev$event_date[i]) else "Date n/a"),
+    tags$a(href = ev$source_url[i], ev$org[i]), ": ", ev$event[i], " ", tags$span(class = "muted", paste0("(", ev$scheme[i], ")")))))
+}
+
+GLOSS_GROUPS <- list(
+  "Standards bodies" = "Standards body",
+  "Accreditation" = c("Accreditation body", "Accreditation network"),
+  "Nonprofits, associations and consortia" = c("Industry nonprofit", "Professional association", "Industry consortium"),
+  "Companies and audit firms" = c("Company", "Audit firm"),
+  "Government" = "Government",
+  "Terms" = "Term")
+
+glossary_sections <- function() {
+  tagList(lapply(names(GLOSS_GROUPS), function(h) {
+    g <- glossary[glossary$kind %in% GLOSS_GROUPS[[h]], ]
+    if (!nrow(g)) return(NULL)
+    g <- g[order(g$term), ]
+    tags$section(class = "sec f-group", style = "--c:var(--aia-sky)",
+      tags$div(class = "sechead", tags$h3(h), tags$p(nrow(g))),
+      tags$div(class = "gl", lapply(seq_len(nrow(g)), function(i) tags$div(
+        class = "gi f-item", id = paste0("g-", g$id[i]), `data-text` = tolower(paste(g$term[i], g$kind[i], g$desc[i])),
+        tags$h4(g$term[i]), tags$p(class = "k", paste0(g$kind[i], if (nzchar(g$hq[i])) paste0(" \u00b7 ", g$hq[i]) else "")),
+        tags$p(g$desc[i])))))
+  }))
+}

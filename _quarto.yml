@@ -1,0 +1,36 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Who Assures the AI Assurers"
+  description: "A directory of AI governance certification schemes, auditor-accreditation routes and registries, curated by Sara Kaplan."
+  navbar:
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: directory.qmd
+        text: Directory
+      - href: milestones.qmd
+        text: Milestones
+      - href: glossary.qmd
+        text: Glossary
+      - href: about.qmd
+        text: Scope & method
+  page-footer:
+    left: "Curated by Sara Kaplan · A research reference, not legal advice or an endorsement"
+    right: "[Scope & method](about.qmd)"
+
+format:
+  html:
+    theme: [cosmo, theme.scss]
+    toc: false
+    page-layout: full
+    title-block-banner: false
+    include-after-body: assets/filter.html
+    link-external-newwindow: true
+
+execute:
+  echo: false
+  warning: false
+  message: false

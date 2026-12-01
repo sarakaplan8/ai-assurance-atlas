@@ -1,0 +1,39 @@
+---
+title: "Scope & method"
+---
+
+```{r setup}
+source("R/site.R")
+```
+
+## What this directory covers
+
+An entry is included if it does at least one of the following for AI systems, AI models or organizations that build or use them:
+
+- **Certifies, attests or verifies** against published criteria (certification schemes and labels);
+- **Requires or structures third-party checks** by law or government program (regulatory regimes);
+- **Sets requirements for the auditors themselves** (auditor standards, audit frameworks, accreditation);
+- **Credentials the individuals** who perform AI audits;
+- **Makes certificates checkable** (public registries and verification databases).
+
+## What it leaves out, on purpose
+
+- Governance software platforms and consultancies, unless they are themselves accredited certifiers or scheme owners.
+- Frameworks with no certification or verification route (for example, the NIST AI Risk Management Framework), except as reference points.
+- Companies' internal policies, such as responsible-scaling policies, unless an outside party verifies them.
+
+The directory aims to be useful, not exhaustive. Omissions are more likely than errors, and both are welcome corrections.
+
+## How entries are verified
+
+Each entry links to the source it was checked against: a scheme owner, regulator, standards body, or a law-firm or trade-press analysis. "Not confirmed" means no public registry or detail was found as of the snapshot date, not that none exists. Adopters are examples named in their own announcements or the trade press, not complete lists. The "who fills each link" coding is the curator's reading of each scheme's public documentation.
+
+The directory is updated roughly quarterly. This snapshot is dated `r fmt_date(ASOF)`.
+
+## Citing this directory
+
+Kaplan, S. (`r substr(ASOF, 1, 4)`). *Who assures the AI assurers? A directory of AI governance certification schemes, auditor-accreditation routes and registries* (snapshot `r ASOF`).
+
+## Disclaimer
+
+This is a research reference, not legal advice and not an endorsement of any scheme, auditor or provider.

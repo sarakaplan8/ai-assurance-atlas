@@ -1,0 +1,20 @@
+---
+title: "Directory"
+---
+
+```{r setup}
+source("R/site.R")
+```
+
+::: {.lede}
+Grouped by what each entry is. Filter by who runs it or where it applies. Unfamiliar names are explained in the [glossary](glossary.qmd); what is and isn't included is explained under [scope & method](about.qmd).
+:::
+
+[Snapshot as of `r fmt_date(ASOF)`]{.byline}
+
+::: {data-filter-scope=""}
+```{r}
+filter_controls()
+directory_sections()
+```
+:::
