@@ -16,7 +16,7 @@ An entry is included if it does at least one of the following for AI systems, AI
 - **Credentials the individuals** who perform AI audits
 - **Makes certificates checkable** (public registries and verification databases)
 
-## Pursposeful exclusions
+## Purposeful exclusions
 
 - Governance software platforms and consultancies (unless they are themselves accredited certifiers or scheme owners)
 - Frameworks with no certification or verification route (for example, the NIST AI Risk Management Framework), except as reference points
