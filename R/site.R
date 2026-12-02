@@ -43,6 +43,10 @@ scope_group <- function(s) ifelse(grepl("^EU", s), "EU", ifelse(grepl("^US", s),
 # Short owner label for group headings: drop parenthetical asides ("BSI (also a certification body)" -> "BSI")
 owner_name <- function(x) trimws(sub("\\s*\\(.*$", "", sub("\\s*/.*$", "", x)))
 
+# Main link for an entry: the owner's or regulator's own page; falls back to the source it was checked against
+main_url <- function(e) if (!is.null(e$official_url) && nzchar(e$official_url)) e$official_url else e$source_url
+domain_of <- function(u) sub("^www\\.", "", sub("^https?://([^/]+).*$", "\\1", u))
+
 link_or_text <- function(txt, url) if (nzchar(url)) tags$a(href = url, txt) else txt
 
 entry_card <- function(e) {
@@ -54,7 +58,7 @@ entry_card <- function(e) {
   tags$article(
     class = "card aia f-item", style = paste0("--c:", s$col),
     `data-otype` = e$owner_type, `data-scope` = scope_group(e$scope), `data-text` = text,
-    tags$h4(tags$a(href = e$source_url, e$name)),
+    tags$h4(tags$a(href = main_url(e), e$name)),
     tags$p(class = "sub", paste("Run by", e$owner)),
     tags$div(class = "tags",
       tags$span(class = "tg", e$owner_type),
@@ -66,7 +70,9 @@ entry_card <- function(e) {
       tags$dl(class = "facts",
         fact("How", e$assurance), fact("Who checks", e$auditor_gatekeeper),
         if (nzchar(e$registry)) tagList(tags$dt("Registry"), tags$dd(link_or_text(e$registry, e$registry_url))),
-        fact("Key dates", e$key_dates)),
+        fact("Key dates", e$key_dates),
+        if (nzchar(e$source_url) && e$source_url != main_url(e))
+          tagList(tags$dt("Checked against"), tags$dd(tags$a(href = e$source_url, domain_of(e$source_url))))),
       if (s$key %in% c("scheme", "people")) tags$div(class = "used", tags$b(if (s$key == "people") "Held by" else "Used by"),
         if (nrow(ads)) lapply(seq_len(nrow(ads)), function(i) tags$a(class = "chip", href = ads$source_url[i], title = ads$detail[i],
                                                                        ads$org[i], " ", tags$small(fmt_date(ads$date[i]))))
