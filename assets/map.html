@@ -1,0 +1,111 @@
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script>
+(function () {
+  var root = document.getElementById('jmap');
+  if (!root || !window.d3 || !window.topojson) return;
+  var rows = d3.csvParse(document.getElementById('jur-data').textContent.trim());
+  var byCountry = {}, byState = {}, byArea = {};
+  rows.forEach(function (r) { (r.level === 'us_state' ? byState : r.level === 'area' ? byArea : byCountry)[r.map_id] = r; });
+  var STATUS = [
+    ['Comprehensive AI law', '#14365c'],
+    ['Narrower or framework AI law', '#5b84ad'],
+    ['AI bill proposed', '#d9a441'],
+    ['No AI-specific law', '#b9c6d3'],
+    ['Not tracked yet', '#e9edf1'],
+    ['International area', '#8a7fb8']
+  ];
+  var OCEAN = '#e6e3f3', SPACE = '#cfc9e6';
+  var color = {}; STATUS.forEach(function (s) { color[s[0]] = s[1]; });
+  var W = 960, H = 500;
+  var svg = d3.select(root).select('.jmap-canvas').append('svg')
+    .attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img')
+    .attr('aria-label', 'Map of AI laws and assurance bodies by country and US state');
+  var g = svg.append('g');
+  var tip = d3.select(root).select('.jmap-tip');
+  var legend = d3.select(root).select('.jmap-legend');
+  STATUS.forEach(function (s) {
+    legend.append('span').html('<span class="sw" style="background:' + s[1] + '"></span>' + s[0]);
+  });
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'source'; } }
+  function links(src) {
+    return String(src || '').split(' ; ').filter(Boolean).map(function (u) {
+      u = u.trim(); return /^https?:\/\//.test(u) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(host(u)) + '</a>' : '';
+    }).filter(Boolean).join(' · ');
+  }
+  var pinned = false;
+  function small() { return window.matchMedia('(max-width: 700px)').matches; }
+  function row(label, val, src) {
+    if (!val) return '';
+    var s = links(src);
+    return '<dt>' + label + '</dt><dd>' + esc(val) + (s ? '<span class="src">Source: ' + s + '</span>' : '') + '</dd>';
+  }
+  function show(ev, r, fallbackName, pin) {
+    if (pinned && !pin) return;
+    var html = '<h5>' + esc(r ? r.name : fallbackName) + '</h5>';
+    if (!r) html += '<p class="muted">No data yet.</p>';
+    else {
+      html += '<p class="st"><span class="sw" style="background:' + (color[r.ai_status] || '#e9edf1') + '"></span>' + esc(r.ai_status) + '</p><dl>' +
+        row('AI laws', r.ai_laws, r.ai_laws_source) + row('Regulators', r.regulators, r.regulators_source) +
+        row('Notifying authority', r.notifying_authority, r.notifying_authority_source) +
+        row('Standards body', r.standards_body, r.standards_body_source) + row('Accreditation bodies', r.accreditors, r.accreditors_source) + '</dl>' +
+        '<p class="muted small">Checked ' + esc(r.observed_date) + (pin ? '' : ' · Click for sources') + '</p>';
+    }
+    if (pin) html = '<button type="button" class="jmap-close" aria-label="Close">×</button>' + html;
+    pinned = !!pin;
+    tip.html(html).style('display', 'block').classed('pinned', pinned);
+    tip.select('.jmap-close').on('click', function () { pinned = false; hide(); });
+    if (small()) return;  // small screens: panel sits below the map
+    var box = root.getBoundingClientRect(), x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
+    var tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
+    if (x + tw > box.width) x = Math.max(4, ev.clientX - box.left - tw - 14);
+    if (y + th > box.height) y = Math.max(4, box.height - th - 4);
+    tip.style('left', x + 'px').style('top', y + 'px');
+  }
+  function hide() { if (pinned) return; tip.style('display', 'none').classed('pinned', false); }
+  var world, states;
+  function draw(view) {
+    g.selectAll('*').remove(); pinned = false; hide();
+    var cf = topojson.feature(world, world.objects.countries);
+    var sf = topojson.feature(states, states.objects.states);
+    var proj, path;
+    if (view === 'us') {
+      proj = d3.geoAlbersUsa().fitSize([W, H], sf); path = d3.geoPath(proj);
+    } else {
+      proj = d3.geoNaturalEarth1().fitExtent([[4, 4], [W - 4, H - 4]], {type: 'Sphere'}); path = d3.geoPath(proj);
+      g.append('rect').attr('class', 'space').attr('width', W).attr('height', H).attr('fill', SPACE)
+        .on('mousemove', function (ev) { show(ev, byArea.space, 'Outer space'); })
+        .on('click', function (ev) { show(ev, byArea.space, 'Outer space', true); })
+        .on('mouseleave', function () { if (!small()) hide(); });
+      g.append('text').attr('class', 'area-label').attr('x', 12).attr('y', 22).text('Outer space');
+      g.append('path').attr('d', path({type: 'Sphere'})).attr('class', 'sphere').attr('fill', OCEAN)
+        .on('mousemove', function (ev) { show(ev, byArea.ocean, 'High seas'); })
+        .on('click', function (ev) { show(ev, byArea.ocean, 'High seas', true); })
+        .on('mouseleave', function () { if (!small()) hide(); });
+      g.selectAll('path.c').data(cf.features.filter(function (f) { return f.id !== '840'; }))
+        .enter().append('path').attr('class', 'c').attr('d', path)
+        .attr('fill', function (f) { var r = byCountry[f.id] || byArea[f.id]; return r ? color[r.ai_status] : '#e9edf1'; })
+        .on('mousemove', function (ev, f) { show(ev, byCountry[f.id] || byArea[f.id], f.properties.name); })
+        .on('click', function (ev, f) { show(ev, byCountry[f.id] || byArea[f.id], f.properties.name, true); })
+        .on('mouseleave', function () { if (!small()) hide(); });
+    }
+    g.selectAll('path.s').data(sf.features).enter().append('path').attr('class', 's').attr('d', path)
+      .attr('fill', function (f) { var r = byState[f.id]; return r ? color[r.ai_status] : '#e9edf1'; })
+      .on('mousemove', function (ev, f) { show(ev, byState[f.id], f.properties.name); })
+      .on('click', function (ev, f) { show(ev, byState[f.id], f.properties.name, true); })
+      .on('mouseleave', function () { if (!small()) hide(); });
+  }
+  Promise.all([
+    d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'),
+    d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json')
+  ]).then(function (d) {
+    world = d[0]; states = d[1]; draw('world');
+    d3.select(root).selectAll('.jmap-view button').on('click', function () {
+      d3.select(root).selectAll('.jmap-view button').classed('on', false).attr('aria-pressed', 'false');
+      d3.select(this).classed('on', true).attr('aria-pressed', 'true');
+      draw(this.dataset.view);
+    });
+  }).catch(function () { d3.select(root).select('.jmap-canvas').html('<p class="muted">The map could not load.</p>'); });
+})();
+</script>

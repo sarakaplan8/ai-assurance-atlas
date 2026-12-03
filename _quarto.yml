@@ -18,6 +18,8 @@ website:
         text: Overview
       - href: directory.qmd
         text: Directory
+      - href: schemes.qmd
+        text: Schemes
       - href: milestones.qmd
         text: Milestones
       - href: glossary.qmd

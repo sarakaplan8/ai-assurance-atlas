@@ -11,21 +11,24 @@ source("R/site.R")
 AI governance aims to move from promises to proof and to keep up with the constantly changing technology and its applications. This is a directory of AI governance paths including certification schemes, auditor-accreditation, and public registries. It is not exhaustive at this point. There may be schemes and other bodies that are not captured, and we welcome your recommendations. 
 :::
 
-[Snapshot as of `r fmt_date(ASOF)` · Every entry links to its source]{.byline}
+## Who does what
 
+::: {.column-page}
 ```{r}
-hero_chain()
+roles_diagram()
 ```
-
-## Who fills each link, scheme by scheme
-
-::: {.lede}
-In the most-established model (ISO/IEC 42001), separate bodies fill each link. Newer schemes often run several links themselves. US state laws require or encourage audits but mostly leave the auditor-approval link empty, at least until California's registry starts in 2029.
 :::
 
-```{r}
-chain_key()
-scheme_chains()
-```
+## Where AI rules stand
 
-[Browse the full directory →](directory.qmd)
+::: {.lede}
+Hover over a country or US state to see its AI laws, regulators, EU AI Act notifying authority, national standards body and accreditation bodies; click (or tap) it to see the primary source behind each item. "Not tracked yet" means no AI law entry has been researched for that place. The high seas, Antarctica and outer space are shown too: no state is sovereign there, and none has an AI-specific law, though national rules can still follow a ship's flag or a space operator's licence. A field is left blank when it could not be confirmed from an official source.
+:::
+
+::: {.column-page}
+```{r}
+jurisdiction_map()
+```
+:::
+
+[See how each scheme fills these roles →](schemes.qmd) · [Browse the full directory →](directory.qmd)

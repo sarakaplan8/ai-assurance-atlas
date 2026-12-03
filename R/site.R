@@ -7,6 +7,8 @@ rd <- function(name) read_csv(file.path("data", paste0(name, ".csv")),
                               col_types = cols(.default = col_character()), na = character())
 entries  <- rd("entries");  adopters <- rd("adopters"); events <- rd("events")
 glossary <- rd("glossary"); chains   <- rd("chains")
+firms    <- if (file.exists("data/firms.csv")) rd("firms") else NULL
+jurisdictions <- if (file.exists("data/jurisdictions.csv")) rd("jurisdictions") else NULL
 ASOF <- readLines("data/asof.txt", warn = FALSE)[1]
 
 fmt_date <- function(x) {
@@ -178,4 +180,121 @@ glossary_sections <- function() {
         tags$h4(g$term[i]), tags$p(class = "k", paste0(g$kind[i], if (nzchar(g$hq[i])) paste0(" \u00b7 ", g$hq[i]) else "")),
         tags$p(g$desc[i])))))
   }))
+}
+
+
+# ---- Firms (assurance providers) -------------------------------------------------
+ROLE_LABELS <- c(auditor = "Auditor", certifier = "Certifier", consulting = "Consulting", tooling = "Software",
+                 scheme_owner = "Scheme owner", insurer = "Insurer", other = "Other")
+IAPP_LABELS <- c(AA = "Assurance and auditing", CA = "Consulting and advisory", PC = "Policy and compliance",
+                 TE = "Technical assessments and evaluations")
+FIRM_GROUPS <- list(
+  list(key = "assess", title = "Audit or certify clients",
+       blurb = "Independently assess clients' AI and report findings, or issue a certificate or mark.",
+       test = function(r) any(r %in% c("auditor", "certifier"))),
+  list(key = "insure", title = "Insure or warrant AI performance",
+       blurb = "Price AI risk from their own technical review and back it with insurance.",
+       test = function(r) "insurer" %in% r),
+  list(key = "criteria", title = "Write the criteria",
+       blurb = "Publish audit criteria or frameworks that others assess against.",
+       test = function(r) "scheme_owner" %in% r),
+  list(key = "prepare", title = "Prepare clients (software and consulting)",
+       blurb = "Help organizations get ready for assessment; they do not assess clients themselves.",
+       test = function(r) TRUE))
+
+split_list <- function(x) { t <- trimws(unlist(strsplit(x, ";"))); t[nzchar(t)] }
+
+# Turn bare URLs inside a sentence into short links (shown as their domain)
+linkify <- function(txt) {
+  m <- gregexpr("https?://[^ ;,]+[^ ;,.)'\"]", txt)[[1]]
+  if (m[1] == -1) return(txt)
+  urls <- regmatches(txt, list(m))[[1]]; rest <- regmatches(txt, list(m), invert = TRUE)[[1]]
+  out <- list(rest[1])
+  for (i in seq_along(urls)) out <- c(out, list(tags$a(href = urls[i], domain_of(urls[i])), rest[i + 1]))
+  tagList(out)
+}
+
+# Does every scheme this firm is linked to lack an auditor-approval step (chain link 2 coded "none")?
+no_route <- function(ids) {
+  if (!length(ids)) return(FALSE)
+  l2 <- chains[chains$entry %in% ids & chains$link == "2", ]
+  nrow(l2) == length(ids) && all(l2$coding == "none")
+}
+
+accreditation_tag <- function(f, ids) {
+  if (f$accredited == "yes") return(tags$span(class = "tg live", "Accredited"))
+  if (f$accredited == "none found") {
+    if (no_route(ids)) return(tags$span(class = "tg other", "No accreditation route for this work"))
+    return(tags$span(class = "tg other", paste0("No accreditation found (checked ", fmt_date(f$observed_date), ")")))
+  }
+  NULL
+}
+
+firm_card <- function(f) {
+  roles <- split_list(f$roles); ids <- split_list(f$linked_entries)
+  iapp <- split_list(f$iapp_categories)
+  linked <- entries[match(ids, entries$id), ]
+  fact <- function(label, val) if (length(val) && !identical(val, "")) tagList(tags$dt(label), tags$dd(val))
+  tags$article(
+    class = "card aia f-item", style = "--c:var(--aia-sky)",
+    `data-roles` = paste(roles, collapse = "|"), `data-text` = tolower(paste(c(unlist(f), linked$name), collapse = " ")),
+    tags$h4(tags$a(href = f$official_url, f$firm)),
+    tags$p(class = "sub", f$country),
+    tags$div(class = "tags",
+      lapply(roles, function(r) tags$span(class = "tg", ROLE_LABELS[[r]])),
+      accreditation_tag(f, ids)),
+    tags$details(class = "more", tags$summary("Details"),
+      tags$dl(class = "facts",
+        fact("What we found", linkify(f$link_basis)),
+        if (nrow(linked)) fact("Linked to", tagList(lapply(seq_len(nrow(linked)), function(i)
+          tags$span(if (i > 1) "; ", tags$a(href = main_url(linked[i, ]), linked$name[i]))))),
+        if (f$accredited == "yes") fact("Accreditation",
+          tagList(f$accreditation_detail, if (nzchar(f$accreditation_source)) tagList(" ", tags$a(href = f$accreditation_source, "Source")))),
+        fact("IAPP lists it as", paste(IAPP_LABELS[iapp], collapse = "; ")),
+        fact("Checked", fmt_date(f$observed_date))))
+  )
+}
+
+firm_controls <- function() {
+  tagList(
+    tags$div(class = "controls",
+      tags$input(class = "form-control f-q", type = "search", placeholder = "Search firms", `aria-label` = "Search firms"),
+      tags$select(class = "form-select f-role", `aria-label` = "Filter by role", style = "max-width:260px",
+                  tags$option(value = "", "Role: any"),
+                  lapply(names(ROLE_LABELS), function(r) tags$option(value = r, ROLE_LABELS[[r]])))),
+    tags$p(class = "muted f-count", `data-noun` = "firms"))
+}
+
+firm_sections <- function() {
+  if (is.null(firms) || !nrow(firms)) return(NULL)
+  rl <- lapply(firms$roles, split_list)
+  grp <- vapply(rl, function(r) Position(function(g) g$test(r), FIRM_GROUPS), integer(1))
+  tagList(lapply(seq_along(FIRM_GROUPS), function(k) {
+    g <- FIRM_GROUPS[[k]]; rows <- firms[grp == k, ]
+    if (!nrow(rows)) return(NULL)
+    rows <- rows[order(tolower(rows$firm)), ]
+    # Collapsed by default to keep the page short; the filter script opens groups with matches while searching
+    tags$details(class = "sec f-group fgroup", id = paste0("firms-", g$key), style = "--c:var(--aia-sky)",
+      tags$summary(class = "sechead", tags$h3(g$title), tags$p(paste0(nrow(rows), " \u00b7 ", g$blurb))),
+      tags$div(class = "grid", lapply(split(rows, seq_len(nrow(rows))), firm_card)))
+  }))
+}
+
+
+# ---- Jurisdiction map (Overview) ---------------------------------------------------
+# Data is embedded as CSV; drawing and hover live in assets/map.html (d3 + topojson from jsDelivr)
+jurisdiction_map <- function() {
+  if (is.null(jurisdictions) || !nrow(jurisdictions)) return(NULL)
+  csv <- paste(readLines("data/jurisdictions.csv", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  tagList(
+    tags$div(id = "jmap", class = "jmap",
+      tags$div(class = "jmap-bar",
+        tags$div(class = "jmap-view", role = "group", `aria-label` = "Map view",
+          tags$button(type = "button", class = "on", `data-view` = "world", `aria-pressed` = "true", "World"),
+          tags$button(type = "button", `data-view` = "us", `aria-pressed` = "false", "United States")),
+        tags$div(class = "jmap-legend")),
+      tags$div(class = "jmap-canvas"),
+      tags$div(class = "jmap-tip", role = "status")),
+    tags$script(id = "jur-data", type = "text/csv", HTML(csv)),
+    HTML(paste(readLines("assets/map.html", warn = FALSE, encoding = "UTF-8"), collapse = "\n")))
 }

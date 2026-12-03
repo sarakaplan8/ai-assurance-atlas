@@ -161,3 +161,45 @@ details.more[open] > summary { margin-bottom: 8px; }
 dl.facts.lead { display: block; margin-top: 4px; }
 dl.facts.lead dt { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
 details.more { margin-bottom: -4px; }
+
+// collapsible firm groups on the Directory page
+details.fgroup > summary.sechead { cursor: pointer; list-style: none; }
+details.fgroup > summary.sechead::-webkit-details-marker { display: none; }
+details.fgroup > summary.sechead h3::after { content: "+"; display: inline-block; margin-left: 10px; font-weight: 400; color: $aia-muted; }
+details.fgroup[open] > summary.sechead h3::after { content: "\2212"; }
+details.fgroup > summary.sechead:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+details.fgroup:not([open]) { margin-bottom: 6px; }
+
+// who-does-what diagram: boxes are links but should not look underlined
+figure.roles a, figure.roles a text, figure.roles a tspan { text-decoration: none; }
+figure.roles a:hover rect { filter: brightness(0.97); stroke-width: 2.2; }
+
+// jurisdiction map on the Overview page
+.jmap { position: relative; margin: 8px 0 24px; }
+.jmap-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-bottom: 8px; }
+.jmap-view button { font: inherit; font-size: 14px; border: 1px solid $aia-line; background: $aia-card; color: $aia-ink; padding: 4px 12px; cursor: pointer; }
+.jmap-view button:first-child { border-radius: 999px 0 0 999px; }
+.jmap-view button:last-child { border-radius: 0 999px 999px 0; border-left: 0; }
+.jmap-view button.on { background: $aia-dblue; color: #fff; border-color: $aia-dblue; }
+.jmap-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: $aia-muted; }
+.jmap-legend .sw, .jmap-tip .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.08); }
+.jmap-canvas svg { width: 100%; height: auto; display: block; }
+.jmap-canvas .sphere { stroke: $aia-line; cursor: pointer; }
+.jmap-canvas rect.space { cursor: pointer; }
+.jmap-canvas .area-label { font-size: 13px; fill: #4b4470; pointer-events: none; letter-spacing: .02em; }
+.jmap-canvas path.c, .jmap-canvas path.s { stroke: #fff; stroke-width: 0.5; cursor: pointer; }
+.jmap-canvas path.c:hover, .jmap-canvas path.s:hover { stroke: $aia-ink; stroke-width: 1.2; }
+.jmap-tip { display: none; position: absolute; z-index: 5; max-width: 360px; background: $aia-card; border: 1px solid $aia-line; border-radius: 10px; box-shadow: 0 6px 20px rgba(16,24,40,.12); padding: 12px 14px; font-size: 13px; pointer-events: none; }
+.jmap-tip.pinned { pointer-events: auto; max-height: 70%; overflow-y: auto; }
+.jmap-tip .src { display: none; font-size: 11.5px; color: $aia-muted; margin-top: 2px; }
+.jmap-tip.pinned .src { display: block; }
+.jmap-tip .src a { color: $aia-dblue; }
+.jmap-close { position: absolute; top: 6px; right: 8px; z-index: 2; border: 0; background: none; font-size: 18px; line-height: 1; cursor: pointer; color: $aia-muted; padding: 0 0 0 8px; }
+.jmap-tip h5 { margin: 0 0 4px; font-size: 15px; }
+.jmap-tip.pinned h5 { padding-right: 22px; }
+.jmap-tip .st { margin: 0 0 6px; font-weight: 500; }
+.jmap-tip dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 3px 10px; }
+.jmap-tip dt { color: $aia-muted; font-weight: 400; }
+.jmap-tip dd { margin: 0; }
+.jmap-tip .small { font-size: 12px; margin: 6px 0 0; }
+@media (max-width: 700px) { .jmap-tip .src { display: block; } .jmap-tip.pinned { max-height: none; } .jmap-tip { position: relative; left: auto !important; top: auto !important; max-width: none; margin-top: 10px; box-shadow: none; } .jmap-tip dl { grid-template-columns: 100px 1fr; } }

@@ -1,0 +1,20 @@
+---
+title: "Schemes"
+subtitle: "Who fills each link, scheme by scheme"
+---
+
+```{r setup}
+source("R/site.R")
+```
+
+::: {.lede}
+Every assurance scheme needs someone to write the standard, approve the auditors, assess, issue the certificate and make the result checkable. In the most-established model (ISO/IEC 42001), separate bodies fill each link. Newer schemes often run several links themselves. US state laws require or encourage audits but mostly leave the auditor-approval link empty, at least until California's registry starts in 2029.
+:::
+
+```{r}
+hero_chain()
+chain_key()
+scheme_chains()
+```
+
+[Browse the full directory →](directory.qmd)

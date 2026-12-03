@@ -18,3 +18,16 @@ filter_controls()
 directory_sections()
 ```
 :::
+
+## Firms {#firms}
+
+::: {.lede}
+Firms that IAPP's [AI Governance Vendor Directory](https://iapp.org/resources/ai-governance-vendor-directory) tags as "Assurance and auditing", grouped by what each one actually does, based on its own website. A firm can have several roles. "No accreditation found" means none was found in the sources checked on that date; it is not proof that none exists. Listing is not an endorsement.
+:::
+
+::: {data-filter-scope=""}
+```{r}
+firm_controls()
+firm_sections()
+```
+:::

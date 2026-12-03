@@ -7,14 +7,8 @@ source("R/site.R")
 ```
 
 ::: {.lede}
-The organizations and terms referenced in the directory: what each one is, what kind of body it is, and where it's based.
+The organizations and terms referenced in the directory: what each one is, what kind of body it is, and where it's based. The [overview](index.qmd) shows how these roles fit together.
 :::
-
-## Who does what
-
-```{r}
-roles_diagram()
-```
 
 ::: {data-filter-scope=""}
 ::: {.controls}
