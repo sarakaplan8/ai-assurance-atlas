@@ -21,7 +21,12 @@ jobs:
           # failed on `fs` (needs the system library libuv), so every publish run failed.
           use-public-rspm: true
       - name: Install R packages
-        run: Rscript -e 'install.packages(c("readr","dplyr","htmltools","knitr","rmarkdown"), repos = "https://cloud.r-project.org")'
+        # No `repos =` here: it would override the binary repository set by setup-r.
+        # libuv is a backstop in case `fs` still has to build from source.
+        # install.packages() only warns on failure, so check every package loads.
+        run: |
+          sudo apt-get install -y libuv1-dev
+          Rscript -e 'pk <- c("readr","dplyr","htmltools","knitr","rmarkdown"); install.packages(pk); for (p in pk) library(p, character.only = TRUE)'
       - uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages
