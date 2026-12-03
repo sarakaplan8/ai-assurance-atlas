@@ -153,12 +153,18 @@ milestone_list <- function() {
 }
 
 GLOSS_GROUPS <- list(
+  "Key terms" = "Term",
   "Standards bodies" = "Standards body",
   "Accreditation" = c("Accreditation body", "Accreditation network"),
   "Nonprofits, associations and consortia" = c("Industry nonprofit", "Professional association", "Industry consortium"),
   "Companies and audit firms" = c("Company", "Audit firm"),
-  "Government" = "Government",
-  "Terms" = "Term")
+  "Government" = "Government")
+
+# Who-does-what diagram (assets/roles.svg); boxes link to glossary anchors
+roles_diagram <- function() {
+  tags$figure(class = "roles", style = "overflow-x:auto; margin: 8px 0 28px",
+    HTML(paste(readLines("assets/roles.svg", warn = FALSE, encoding = "UTF-8"), collapse = "\n")))
+}
 
 glossary_sections <- function() {
   tagList(lapply(names(GLOSS_GROUPS), function(h) {

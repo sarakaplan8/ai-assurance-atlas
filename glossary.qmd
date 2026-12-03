@@ -7,8 +7,14 @@ source("R/site.R")
 ```
 
 ::: {.lede}
-The organizations and terms referenced in the directory: what each one is, what kind of body it is, and where it's based. Link to any item with `glossary.html#g-` plus its id, for example [#g-anab](#g-anab).
+The organizations and terms referenced in the directory: what each one is, what kind of body it is, and where it's based.
 :::
+
+## Who does what
+
+```{r}
+roles_diagram()
+```
 
 ::: {data-filter-scope=""}
 ::: {.controls}
