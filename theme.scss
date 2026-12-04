@@ -126,8 +126,9 @@ a { text-underline-offset: 3px; }
 .card.aia { background: $aia-card; border: 1px solid rgba(16, 24, 40, 0.06); border-radius: 12px; padding: 18px 20px; color: $aia-ink; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 2px 8px rgba(16, 24, 40, 0.05); transition: box-shadow .15s ease; }
 .card.aia:hover { box-shadow: 0 2px 4px rgba(16, 24, 40, 0.06), 0 8px 20px rgba(16, 24, 40, 0.08); }
 .card.aia h4 { margin: 0 0 4px; font-size: 20px; font-weight: 600; line-height: 1.25; }
-.card.aia h4 a { color: $aia-ink; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
-.card.aia h4 a:hover { color: $aia-dblue; }
+// Linked titles: blue and bold instead of underlined; underline returns on hover/focus so it still reads as a link
+h4 a, h5 a, h6 a { color: $aia-link; font-weight: 700; text-decoration: none; }
+h4 a:hover, h4 a:focus-visible, h5 a:hover, h5 a:focus-visible, h6 a:hover, h6 a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
 .sub { color: $aia-muted; font-size: 14px; margin: 0 0 10px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .tg { font-size: 12.5px; border: 0; border-radius: 999px; padding: 2px 10px; color: #3b4250; background: $aia-bg2; }
