@@ -27,7 +27,7 @@ AI governance aims to move from promises to proof and to keep up with the consta
 | **Examples in this directory** | [ISO/IEC 42001](directory.html?find=42001&type=scheme), [NYC Local Law 144 bias audits](directory.html?find=local+law+144&type=reg), [ForHumanity](directory.html?find=forhumanity), [IAPP AIGP](directory.html?find=aigp) | [HITRUST AI Security](directory.html?find=hitrust+security), [ISACA AAISM](directory.html?find=aaism) |
 :::
 
-Some sit across both: [CSA STAR for AI](directory.html?find=star+for+ai) combines security and governance controls, [AIUC-1](directory.html?find=aiuc-1) covers security alongside other domains, and [EU AI Act conformity assessment](directory.html?find=notified+bodies) includes robustness and cybersecurity requirements for high-risk systems.
+Some sit across both: [CSA STAR for AI](directory.html?find=star+for+ai) combines security and governance controls and [AIUC-1](directory.html?find=aiuc-1) covers security alongside other domains. Others are mainly governance but include security requirements: [EU AI Act conformity assessment](directory.html?find=notified+bodies), for example, includes robustness and cybersecurity requirements for high-risk systems. Directory cards are tagged where security is the main focus or an equal one; this coding is the curator's reading of each entry.
 
 ## Who does what
 

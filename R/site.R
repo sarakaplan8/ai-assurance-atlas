@@ -52,6 +52,16 @@ domain_of <- function(u) sub("^www\\.", "", sub("^https?://([^/]+).*$", "\\1", u
 
 link_or_text <- function(txt, url) if (nzchar(url)) tags$a(href = url, txt) else txt
 
+# Assurance focus tag (entries$focus, curator-coded). Only security and both are tagged, since most entries
+# are governance; the tag links to the Overview comparison. No tag if the column is not exported yet.
+FOCUS_LABELS <- c(security = "Security focus", both = "Governance and security")
+focus_tag <- function(e) {
+  f <- if (is.null(e$focus)) "" else e$focus
+  if (!f %in% names(FOCUS_LABELS)) return(NULL)
+  tags$a(class = "tg focus", href = "index.html#governance-vs-security", title = "How governance and security assurance differ",
+         FOCUS_LABELS[[f]])
+}
+
 entry_card <- function(e) {
   s <- section_of(e$category)
   ads <- adopters[adopters$entry == e$id, ]
@@ -61,13 +71,15 @@ entry_card <- function(e) {
   tags$article(
     class = "card aia f-item", style = paste0("--c:", s$col),
     `data-type` = s$key, `data-otype` = e$owner_type, `data-scope` = scope_group(e$scope), `data-text` = text,
+    `data-focus` = if (is.null(e$focus)) NULL else e$focus,
     tags$h4(tags$a(href = main_url(e), e$name)),
     tags$p(class = "sub", paste("Run by", e$owner)),
     tags$div(class = "tags",
       tags$span(class = "tg", e$owner_type),
       tags$span(class = "tg", paste("HQ:", e$hq)),
       tags$span(class = "tg", paste("Applies:", e$scope)),
-      tags$span(class = paste("tg", if (live) "live" else if (e$status == "Proposed") "proposed" else "other"), e$status)),
+      tags$span(class = paste("tg", if (live) "live" else if (e$status == "Proposed") "proposed" else "other"), e$status),
+      focus_tag(e)),
     tags$dl(class = "facts lead", fact("Covers", e$certifies)),
     tags$details(class = "more", tags$summary("Details"),
       tags$dl(class = "facts",
