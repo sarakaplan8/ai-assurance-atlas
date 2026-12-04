@@ -28,6 +28,8 @@ This directory aims to be useful, not exhaustive.
 
 Each entry links to the source it was checked against: a scheme owner, regulator, standards body, or a law-firm or trade-press analysis. "Not confirmed" means no public registry or detail was found as of the snapshot date, not that none exists. Adopters are examples named in their own announcements or the trade press, not complete lists. The "who fills each link" coding is the curator's reading of each scheme's public documentation.
 
+The list of certification bodies on the [Directory](directory.qmd) is drawn from accreditation bodies' published registers and applicant lists (such as ANAB, UKAS and RvA) and from certifiers' own announcements. Only bodies checked against a primary source are shown; "Applicant" means publicly listed as having applied for accreditation, not accredited, and the list is not exhaustive.
+
 The directory is updated roughly quarterly. This snapshot is dated `r fmt_date(ASOF)`.
 
 ## About the curator

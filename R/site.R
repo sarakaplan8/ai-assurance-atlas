@@ -8,6 +8,7 @@ rd <- function(name) read_csv(file.path("data", paste0(name, ".csv")),
 entries  <- rd("entries");  adopters <- rd("adopters"); events <- rd("events")
 glossary <- rd("glossary"); chains   <- rd("chains")
 firms    <- if (file.exists("data/firms.csv")) rd("firms") else NULL
+certifiers <- if (file.exists("data/certifiers.csv")) rd("certifiers") else NULL
 jurisdictions <- if (file.exists("data/jurisdictions.csv")) rd("jurisdictions") else NULL
 ASOF <- readLines("data/asof.txt", warn = FALSE)[1]
 
@@ -59,7 +60,7 @@ entry_card <- function(e) {
   text <- tolower(paste(c(unlist(e), ads$org), collapse = " "))
   tags$article(
     class = "card aia f-item", style = paste0("--c:", s$col),
-    `data-otype` = e$owner_type, `data-scope` = scope_group(e$scope), `data-text` = text,
+    `data-type` = s$key, `data-otype` = e$owner_type, `data-scope` = scope_group(e$scope), `data-text` = text,
     tags$h4(tags$a(href = main_url(e), e$name)),
     tags$p(class = "sub", paste("Run by", e$owner)),
     tags$div(class = "tags",
@@ -103,18 +104,44 @@ directory_sections <- function() {
   }))
 }
 
-filter_controls <- function() {
+# Search-first Directory: with no search or filter the page shows only this bar and a category menu;
+# cards appear once the visitor searches, filters or picks a category (assets/filter.html).
+directory_search <- function() {
   ot <- sort(unique(entries$owner_type)); sc <- c("Global", "EU", "US", "UK", "Other national")
+  secs <- Filter(function(s) any(entries$category %in% s$cats), SECTIONS)
+  fg <- firm_groups()
+  n_cb <- if (is.null(certifiers)) 0 else nrow(certifiers)
+  n_sec <- function(s) sum(entries$category %in% s$cats)
+  tile <- function(value, title, n, blurb, col) tags$button(type = "button", class = "tile", `data-pick` = value,
+    style = paste0("--c:", col), tags$b(title), tags$span(class = "n", n), tags$small(blurb))
   tagList(
     tags$div(class = "controls",
-      tags$input(class = "form-control f-q", type = "search", placeholder = "Search names, owners, adopters", `aria-label` = "Search the directory"),
-      tags$select(class = "form-select f-otype", `aria-label` = "Filter by who runs it", style = "max-width:260px",
+      tags$input(class = "form-control f-q", type = "search", placeholder = "Search the directory",
+                 `aria-label` = "Search the directory"),
+      tags$select(class = "form-select f-type", `aria-label` = "Filter by category",
+        tags$option(value = "", "Category: any"),
+        tags$optgroup(label = "Schemes, credentials and rules", lapply(secs, function(s) tags$option(value = s$key, s$title))),
+        if (n_cb) tags$optgroup(label = "Certification bodies", tags$option(value = CERT_GROUP$key, CERT_GROUP$title)),
+        if (length(fg)) tags$optgroup(label = "Firms", lapply(fg, function(g) tags$option(value = paste0("firms-", g$key), g$title)))),
+      tags$select(class = "form-select f-otype", `aria-label` = "Filter by who runs it",
                   tags$option(value = "", "Run by: anyone"), lapply(ot, tags$option)),
-      tags$select(class = "form-select f-scope", `aria-label` = "Filter by geographic scope", style = "max-width:260px",
-                  tags$option(value = "", "Applies: anywhere"), lapply(sc, tags$option))),
-    tags$div(class = "legend", lapply(SECTIONS, function(s)
-      if (any(entries$category %in% s$cats)) tags$a(href = paste0("#sec-", s$key), tags$span(class = "sw", style = paste0("background:", s$col)), s$title))),
-    tags$p(class = "muted f-count"))
+      tags$select(class = "form-select f-scope", `aria-label` = "Filter by geographic scope",
+                  tags$option(value = "", "Applies: anywhere"), lapply(sc, tags$option)),
+      if (length(fg)) tags$select(class = "form-select f-role", `aria-label` = "Filter firms by role",
+                  tags$option(value = "", "Firm role: any"),
+                  lapply(names(ROLE_LABELS), function(r) tags$option(value = r, ROLE_LABELS[[r]])))),
+    tags$p(class = "muted f-status",
+      tags$span(class = "f-count", role = "status"),
+      tags$button(type = "button", class = "f-clear", hidden = NA, "Clear and show categories")),
+    tags$div(class = "f-menu",
+      tags$h3("Schemes, credentials and rules"),
+      tags$div(class = "tiles", lapply(secs, function(s) tile(s$key, s$title, n_sec(s), s$blurb, s$col))),
+      if (n_cb) tagList(
+        tags$h3("Certification bodies"),
+        tags$div(class = "tiles", tile(CERT_GROUP$key, CERT_GROUP$title, n_cb, CERT_GROUP$blurb, CERT_GROUP$col))),
+      if (length(fg)) tagList(
+        tags$h3("Firms"),
+        tags$div(class = "tiles", lapply(fg, function(g) tile(paste0("firms-", g$key), g$title, g$n, g$blurb, "var(--aia-sky)"))))))
 }
 
 hero_chain <- function() {
@@ -255,31 +282,76 @@ firm_card <- function(f) {
   )
 }
 
-firm_controls <- function() {
-  tagList(
-    tags$div(class = "controls",
-      tags$input(class = "form-control f-q", type = "search", placeholder = "Search firms", `aria-label` = "Search firms"),
-      tags$select(class = "form-select f-role", `aria-label` = "Filter by role", style = "max-width:260px",
-                  tags$option(value = "", "Role: any"),
-                  lapply(names(ROLE_LABELS), function(r) tags$option(value = r, ROLE_LABELS[[r]])))),
-    tags$p(class = "muted f-count", `data-noun` = "firms"))
-}
-
-firm_sections <- function() {
-  if (is.null(firms) || !nrow(firms)) return(NULL)
+# Each firm goes in the first FIRM_GROUPS entry whose test it passes; empty groups are dropped
+firm_groups <- function() {
+  if (is.null(firms) || !nrow(firms)) return(list())
   rl <- lapply(firms$roles, split_list)
   grp <- vapply(rl, function(r) Position(function(g) g$test(r), FIRM_GROUPS), integer(1))
-  tagList(lapply(seq_along(FIRM_GROUPS), function(k) {
-    g <- FIRM_GROUPS[[k]]; rows <- firms[grp == k, ]
-    if (!nrow(rows)) return(NULL)
-    rows <- rows[order(tolower(rows$firm)), ]
-    # Collapsed by default to keep the page short; the filter script opens groups with matches while searching
-    tags$details(class = "sec f-group fgroup", id = paste0("firms-", g$key), style = "--c:var(--aia-sky)",
-      tags$summary(class = "sechead", tags$h3(g$title), tags$p(paste0(nrow(rows), " \u00b7 ", g$blurb))),
-      tags$div(class = "grid", lapply(split(rows, seq_len(nrow(rows))), firm_card)))
-  }))
+  out <- lapply(seq_along(FIRM_GROUPS), function(k) {
+    rows <- firms[grp == k, ]
+    c(FIRM_GROUPS[[k]], list(rows = rows[order(tolower(rows$firm)), ], n = nrow(rows)))
+  })
+  Filter(function(g) g$n > 0, out)
 }
 
+# `lede` is the page's note on where the firm list comes from; it shows whenever firm results show
+firm_sections <- function(lede = NULL) {
+  fg <- firm_groups()
+  if (!length(fg)) return(NULL)
+  tags$div(class = "f-group firms", id = "firms",
+    tags$h2("Firms"), if (!is.null(lede)) tags$p(class = "lede", lede),
+    lapply(fg, function(g) {
+      # Collapsed by default; the filter script opens groups with matches while a search or filter is active
+      tags$details(class = "sec f-group fgroup", id = paste0("firms-", g$key), style = "--c:var(--aia-sky)",
+        tags$summary(class = "sechead", tags$h3(g$title), tags$p(paste0(g$n, " \u00b7 ", g$blurb))),
+        tags$div(class = "grid", lapply(split(g$rows, seq_len(g$n)), function(f)
+          tagAppendAttributes(firm_card(f), `data-type` = paste0("firms-", g$key)))))
+    }))
+}
+
+
+# ---- Certification bodies -----------------------------------------------------------
+# Bodies that issue certificates under a listed scheme. Only rows the curator verified are exported.
+CERT_GROUP <- list(key = "certifiers", title = "Certification bodies", col = "var(--aia-sky)",
+  blurb = "Organizations that issue certificates under a listed scheme, with their accreditation status.")
+
+# "Applicant" gets its own amber tag so it never reads as accredited
+cert_tag <- function(cb) switch(cb$accredited,
+  yes = tags$span(class = "tg live", "Accredited"),
+  applicant = tags$span(class = "tg proposed", "Applicant"),
+  `none found` = tags$span(class = "tg other", paste0("No accreditation found (checked ", fmt_date(cb$observed_date), ")")),
+  NULL)
+
+cert_card <- function(cb) {
+  ids <- split_list(cb$schemes)
+  sch <- entries[entries$id %in% ids, ]
+  fact <- function(label, val) if (length(val) && !identical(val, "")) tagList(tags$dt(label), tags$dd(val))
+  tags$article(
+    class = "card aia f-item", style = paste0("--c:", CERT_GROUP$col), `data-type` = CERT_GROUP$key,
+    `data-text` = tolower(paste(c(unlist(cb), sch$name), collapse = " ")),
+    tags$h4(link_or_text(cb$certifier, cb$official_url)),
+    tags$p(class = "sub", cb$country),
+    tags$div(class = "tags", cert_tag(cb)),
+    tags$details(class = "more", tags$summary("Details"),
+      tags$dl(class = "facts",
+        if (nrow(sch)) fact("Schemes", tagList(lapply(seq_len(nrow(sch)), function(i)
+          tags$span(if (i > 1) "; ", tags$a(href = main_url(sch[i, ]), sch$name[i]))))),
+        fact(if (cb$accredited == "applicant") "Applied to" else "Accreditation body", cb$accreditation_body),
+        fact(if (cb$accredited == "applicant") "Application" else "Accreditation",
+          tagList(cb$accreditation_detail, if (nzchar(cb$accreditation_source)) tagList(" ", tags$a(href = cb$accreditation_source, "Source")))),
+        fact("Checked", fmt_date(cb$observed_date))))
+  )
+}
+
+# `lede` is the page's note on where the list comes from; it shows whenever certifier results show
+cert_sections <- function(lede = NULL) {
+  if (is.null(certifiers) || !nrow(certifiers)) return(NULL)
+  rows <- certifiers[order(tolower(certifiers$certifier)), ]
+  tags$section(class = "sec f-group", id = CERT_GROUP$key, style = paste0("--c:", CERT_GROUP$col),
+    tags$div(class = "sechead", tags$h3(CERT_GROUP$title), tags$p(paste0(nrow(rows), " \u00b7 ", CERT_GROUP$blurb))),
+    if (!is.null(lede)) tags$p(class = "lede", lede),
+    tags$div(class = "grid", lapply(split(rows, seq_len(nrow(rows))), cert_card)))
+}
 
 # ---- Jurisdiction map (Overview) ---------------------------------------------------
 # Data is embedded as CSV; drawing and hover live in assets/map.html (d3 + topojson from jsDelivr)

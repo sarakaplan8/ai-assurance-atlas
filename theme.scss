@@ -91,6 +91,21 @@ a { text-underline-offset: 3px; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
 .controls input { flex: 1 1 260px; }
 .controls input, .controls select { min-height: 44px; font-size: 16px; border-radius: 10px; }
+.controls select { flex: 1 1 160px; max-width: 260px; }
+.f-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 6px 0 4px; font-size: 14px; }
+.f-clear { border: 0; background: none; padding: 0; color: $aia-link; font-size: 14px; text-decoration: underline; cursor: pointer; }
+// category menu shown on the Directory page until a search or filter is active
+.f-menu h3 { margin: 28px 0 0; font-size: 18px; font-weight: 600; color: $aia-ink; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; margin-top: 12px; }
+.tile { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; text-align: left; padding: 14px 16px; min-height: 44px; background: $aia-card; color: $aia-ink; border: 1px solid rgba(16, 24, 40, 0.06); border-top: 4px solid var(--c); border-radius: 12px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 2px 8px rgba(16, 24, 40, 0.05); cursor: pointer; transition: box-shadow .15s ease; }
+.tile:hover, .tile:focus-visible { box-shadow: 0 2px 4px rgba(16, 24, 40, 0.06), 0 8px 20px rgba(16, 24, 40, 0.08); }
+.tile b { font-size: 17px; font-weight: 600; line-height: 1.25; }
+.tile .n { font-size: 15px; font-weight: 600; color: $aia-muted; font-variant-numeric: tabular-nums; }
+.tile small { grid-column: 1 / -1; font-size: 13.5px; line-height: 1.4; color: $aia-muted; }
+.firms { margin-top: 40px; }
+.firms > h2 { margin-bottom: 6px; }
+.f-none { display: block; margin-top: 24px; }
+.f-none[hidden], .f-clear[hidden] { display: none; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: $aia-muted; margin: 6px 0 4px; }
 .legend a { color: #2b2620; text-decoration: none; }
 .legend a:hover { text-decoration: underline; }

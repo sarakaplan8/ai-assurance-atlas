@@ -7,27 +7,28 @@ source("R/site.R")
 ```
 
 ::: {.lede}
-Grouped by what each entry is. Filter by who runs it or where it applies. See the [glossary](glossary.qmd) for more information on each entity, and see the [scope & method](about.qmd) for what is and isn't included.
+Search by name, or pick a category to browse. See the [glossary](glossary.qmd) for more information on each entity, and see the [scope & method](about.qmd) for what is and isn't included.
 :::
 
 [Snapshot as of `r fmt_date(ASOF)`]{.byline}
 
-::: {data-filter-scope=""}
+::: {data-filter-scope="" data-idle="menu"}
 ```{r}
-filter_controls()
+directory_search()
+```
+
+::: {.f-results}
+```{r}
 directory_sections()
+cert_sections(lede = paste(
+  "Certification bodies drawn from accreditation bodies' published lists and the certifiers' own announcements.",
+  "\"Applicant\" means the body is publicly listed as having applied for accreditation; it is not accredited.",
+  "The list is not exhaustive, and listing is not an endorsement."))
+firm_sections(lede = tagList(
+  "Firms that IAPP's ", tags$a(href = "https://iapp.org/resources/ai-governance-vendor-directory", "AI Governance Vendor Directory"),
+  " tags as \"Assurance and auditing\", grouped by what each one actually does, based on its own website. A firm can have several roles. \"No accreditation found\" means none was found in the sources checked on that date; it is not proof that none exists. Listing is not an endorsement."))
 ```
+
+[No entries match. Try a shorter search or clear a filter.]{.f-none .muted}
 :::
-
-## Firms {#firms}
-
-::: {.lede}
-Firms that IAPP's [AI Governance Vendor Directory](https://iapp.org/resources/ai-governance-vendor-directory) tags as "Assurance and auditing", grouped by what each one actually does, based on its own website. A firm can have several roles. "No accreditation found" means none was found in the sources checked on that date; it is not proof that none exists. Listing is not an endorsement.
-:::
-
-::: {data-filter-scope=""}
-```{r}
-firm_controls()
-firm_sections()
-```
 :::
