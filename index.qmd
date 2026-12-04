@@ -1,6 +1,5 @@
 ---
 title: "AI Assurance Atlas"
-subtitle: "Who assures the AI assurers?"
 ---
 
 ```{r setup}
@@ -8,7 +7,7 @@ source("R/site.R")
 ```
 
 ::: {.lede}
-AI governance aims to move from promises to proof and to keep up with the constantly changing technology and its applications. This is a directory of AI governance paths including certification schemes, auditor-accreditation, and public registries. It is not exhaustive at this point. There may be schemes and other bodies that are not captured, and we welcome your recommendations. 
+AI governance aims to move from promises to proof and keep pace with constantly changing technology and its applications. This directory covers AI governance paths, including certification schemes, auditor accreditation, and public registries. It is not exhaustive at this point. Some schemes and other bodies may not be captured, and we welcome your recommendations.
 :::
 
 ## Governance assurance and security assurance {#governance-vs-security}

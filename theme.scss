@@ -206,14 +206,33 @@ figure.roles a:hover rect { filter: brightness(0.97); stroke-width: 2.2; }
 .jmap-view button:first-child { border-radius: 999px 0 0 999px; }
 .jmap-view button:last-child { border-radius: 0 999px 999px 0; border-left: 0; }
 .jmap-view button.on { background: $aia-dblue; color: #fff; border-color: $aia-dblue; }
-.jmap-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: $aia-muted; }
-.jmap-legend .sw, .jmap-tip .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.08); }
-.jmap-canvas svg { width: 100%; height: auto; display: block; }
-.jmap-canvas .sphere { stroke: $aia-line; cursor: pointer; }
-.jmap-canvas rect.space { cursor: pointer; }
-.jmap-canvas .area-label { font-size: 13px; fill: #4b4470; pointer-events: none; letter-spacing: .02em; }
-.jmap-canvas path.c, .jmap-canvas path.s { stroke: #fff; stroke-width: 0.5; cursor: pointer; }
-.jmap-canvas path.c:hover, .jmap-canvas path.s:hover { stroke: $aia-ink; stroke-width: 1.2; }
+.jmap-areas { display: flex; gap: 6px; }
+.jmap-areas button { font: inherit; font-size: 13px; border: 1px solid #d9d5ea; background: #f3f1f9; color: #4b4470; border-radius: 999px; padding: 3px 11px; cursor: pointer; transition: background .15s; }
+.jmap-areas button:hover { background: #e7e3f4; }
+.jmap-legend { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 13px; color: $aia-muted; flex-basis: 100%; }
+.jmap-legend .lg { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 999px; padding: 2px 10px 2px 8px; cursor: pointer; transition: background .15s, border-color .15s; }
+.jmap-legend .lg:hover { background: $aia-card; border-color: $aia-line; }
+.jmap-legend .lg.on { background: $aia-card; border-color: $aia-ink; color: $aia-ink; }
+.jmap-legend .n { color: #8a919c; font-variant-numeric: tabular-nums; margin-left: 2px; }
+.jmap-legend .sw, .jmap-tip .sw { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.08); }
+.jmap-canvas { position: relative; background: $aia-card; border: 1px solid $aia-line; border-radius: 12px; overflow: hidden; }
+.jmap-canvas svg { width: 100%; height: auto; display: block; cursor: default; }
+.jmap-canvas svg.zoomed { cursor: grab; }
+.jmap-canvas svg.zoomed:active { cursor: grabbing; }
+// Strokes stay hairline at any zoom level
+.jmap-canvas path { vector-effect: non-scaling-stroke; }
+.jmap-canvas .sphere { fill: #f4f7fa; stroke: none; cursor: pointer; }
+.jmap-canvas path.c, .jmap-canvas path.s { stroke: #fff; stroke-width: 0.6; cursor: pointer; transition: opacity .2s, fill .2s; }
+.jmap-canvas svg.hovering path.c, .jmap-canvas svg.hovering path.s { opacity: .55; }
+.jmap-canvas svg.hovering path.hl { opacity: 1; stroke: $aia-ink; stroke-width: 1; }
+// Filtered-out places go plain grey, so faded colours can't be mistaken for the selected one
+.jmap-canvas svg.filtering path.c:not(.match), .jmap-canvas svg.filtering path.s:not(.match) { fill: #e6e9ed; opacity: 1; }
+.jmap-canvas svg.filtering.hovering path.match:not(.hl) { opacity: .7; }
+.jmap-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+.jmap-zoom button { font: inherit; font-size: 16px; line-height: 1; width: 30px; height: 30px; border: 1px solid $aia-line; background: rgba(255,255,255,.92); color: $aia-ink; border-radius: 8px; cursor: pointer; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+.jmap-zoom button.reset { font-size: 10.5px; letter-spacing: .02em; color: $aia-muted; }
+.jmap-zoom button:hover { background: #fff; border-color: #c9ced6; }
+@media (max-width: 700px) { .jmap-zoom { right: 6px; bottom: 6px; gap: 3px; } .jmap-zoom button { width: 24px; height: 24px; font-size: 14px; border-radius: 6px; } .jmap-zoom button.reset { font-size: 8px; } }
 .jmap-tip { display: none; position: absolute; z-index: 5; max-width: 360px; background: $aia-card; border: 1px solid $aia-line; border-radius: 10px; box-shadow: 0 6px 20px rgba(16,24,40,.12); padding: 12px 14px; font-size: 13px; pointer-events: none; }
 .jmap-tip.pinned { pointer-events: auto; max-height: 70%; overflow-y: auto; }
 .jmap-tip .src { display: none; font-size: 11.5px; color: $aia-muted; margin-top: 2px; }
