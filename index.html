@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3f8162f17219dbda645ba964e4da7b79.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-12f877131c50160b3b422dd4abccd93a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -142,7 +142,6 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">AI Assurance Atlas</h1>
-<p class="subtitle lead">Who assures the AI assurers?</p>
 </div>
 
 
@@ -160,7 +159,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="lede">
-<p>AI governance aims to move from promises to proof and to keep up with the constantly changing technology and its applications. This is a directory of AI governance paths including certification schemes, auditor-accreditation, and public registries. It is not exhaustive at this point. There may be schemes and other bodies that are not captured, and we welcome your recommendations.</p>
+<p>AI governance aims to move from promises to proof and keep pace with constantly changing technology and its applications. This directory covers AI governance paths, including certification schemes, auditor accreditation, and public registries. It is not exhaustive at this point. Some schemes and other bodies may not be captured, and we welcome your recommendations.</p>
 </div>
 <section id="governance-vs-security" class="level2">
 <h2 class="anchored" data-anchor-id="governance-vs-security">Governance assurance and security assurance</h2>
@@ -489,8 +488,9 @@ YEM,country,887,Yemen,Not tracked yet,,,,,,,YSMO (ISO member),https://www.iso.or
 ZAF,country,710,South Africa,No AI-specific law,No AI law; draft National AI Policy withdrawn by Government Notice 3978 (12 Jun 2026) for rework,https://www.gov.za/sites/default/files/gcis_document/202606/54840gen3978.pdf,Department of Communications and Digital Technologies (policy lead),https://www.gov.za/news/cabinet-statements/statement-cabinet-meeting-3-june-2026-and-special-cabinet-meeting-13-may,,,SABS (ISO member),https://www.iso.org/about/members,SANAS,https://www.intra-afrac.com/PublishingImages/Pages/About-AFRAC_Original/AFRAC%20Membership%20Map.pdf,2026-12-02
 ZMB,country,894,Zambia,Not tracked yet,,,,,,,ZABS (ISO member),https://www.iso.org/about/members,SADCAS (multi-country),https://www.intra-afrac.com/PublishingImages/Pages/About-AFRAC_Original/AFRAC%20Membership%20Map.pdf,2026-12-02
 ZWE,country,716,Zimbabwe,Not tracked yet,,,,,,,SAZ (ISO member),https://www.iso.org/about/members,SADCAS (multi-country),https://www.intra-afrac.com/PublishingImages/Pages/About-AFRAC_Original/AFRAC%20Membership%20Map.pdf,2026-12-02</script>
-<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<!-- Exact versions so a library release can't change the map unannounced -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
 (function () {
   var root = document.getElementById('jmap');
@@ -498,26 +498,57 @@ ZWE,country,716,Zimbabwe,Not tracked yet,,,,,,,SAZ (ISO member),https://www.iso.
   var rows = d3.csvParse(document.getElementById('jur-data').textContent.trim());
   var byCountry = {}, byState = {}, byArea = {};
   rows.forEach(function (r) { (r.level === 'us_state' ? byState : r.level === 'area' ? byArea : byCountry)[r.map_id] = r; });
+  var UNTRACKED = 'Not tracked yet';
   var STATUS = [
     ['Comprehensive AI law', '#14365c'],
     ['Narrower or framework AI law', '#5b84ad'],
     ['AI bill proposed', '#d9a441'],
     ['No AI-specific law', '#b9c6d3'],
-    ['Not tracked yet', '#e9edf1'],
-    ['International area', '#8a7fb8']
+    [UNTRACKED, '#e1e5ea'],
+    ['International area', '#b7b0d6']
   ];
-  var OCEAN = '#e6e3f3', SPACE = '#cfc9e6';
   var color = {}; STATUS.forEach(function (s) { color[s[0]] = s[1]; });
-  var W = 960, H = 500;
-  var svg = d3.select(root).select('.jmap-canvas').append('svg')
+  function statusOf(r) { return r && color[r.ai_status] ? r.ai_status : UNTRACKED; }
+  var W = 960, H = 480;
+  var canvas = d3.select(root).select('.jmap-canvas');
+  var svg = canvas.append('svg')
     .attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img')
     .attr('aria-label', 'Map of AI laws and assurance bodies by country and US state');
   var g = svg.append('g');
   var tip = d3.select(root).select('.jmap-tip');
+  var bar = d3.select(root).select('.jmap-bar');
   var legend = d3.select(root).select('.jmap-legend');
-  STATUS.forEach(function (s) {
-    legend.append('span').html('<span class="sw" style="background:' + s[1] + '"></span>' + s[0]);
+
+  // International areas get buttons: as map shapes they were a large purple frame
+  var areas = bar.insert('div', '.jmap-legend').attr('class', 'jmap-areas')
+    .attr('role', 'group').attr('aria-label', 'International areas');
+  [['ocean', 'High seas'], ['space', 'Outer space']].forEach(function (a) {
+    areas.append('button').attr('type', 'button').text(a[1])
+      .on('click', function () {
+        // Anchor under the button (keyboard clicks carry no pointer position)
+        var b = this.getBoundingClientRect();
+        show({clientX: b.left - 14, clientY: b.bottom - 6}, byArea[a[0]], a[1], true);
+      });
   });
+
+  // Legend doubles as a filter; counts are of places drawn in the current view
+  var filter = null;
+  STATUS.forEach(function (s) {
+    legend.append('button').attr('type', 'button').attr('class', 'lg').attr('data-st', s[0])
+      .attr('aria-pressed', 'false')
+      .html('<span class="sw" style="background:' + s[1] + '"></span>' + s[0] + ' <span class="n"></span>')
+      .on('click', function () {
+        filter = filter === s[0] ? null : s[0];
+        legend.selectAll('.lg').classed('on', function () { return this.dataset.st === filter; })
+          .attr('aria-pressed', function () { return String(this.dataset.st === filter); });
+        applyFilter();
+      });
+  });
+  function applyFilter() {
+    svg.classed('filtering', !!filter);
+    g.selectAll('path.c, path.s').classed('match', function () { return this.dataset.st === filter; });
+  }
+
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'source'; } }
   function links(src) {
@@ -537,7 +568,7 @@ ZWE,country,716,Zimbabwe,Not tracked yet,,,,,,,SAZ (ISO member),https://www.iso.
     var html = '<h5>' + esc(r ? r.name : fallbackName) + '</h5>';
     if (!r) html += '<p class="muted">No data yet.</p>';
     else {
-      html += '<p class="st"><span class="sw" style="background:' + (color[r.ai_status] || '#e9edf1') + '"></span>' + esc(r.ai_status) + '</p><dl>' +
+      html += '<p class="st"><span class="sw" style="background:' + color[statusOf(r)] + '"></span>' + esc(r.ai_status) + '</p><dl>' +
         row('AI laws', r.ai_laws, r.ai_laws_source) + row('Regulators', r.regulators, r.regulators_source) +
         row('Notifying authority', r.notifying_authority, r.notifying_authority_source) +
         row('Standards body', r.standards_body, r.standards_body_source) + row('Accreditation bodies', r.accreditors, r.accreditors_source) + '</dl>' +
@@ -550,46 +581,89 @@ ZWE,country,716,Zimbabwe,Not tracked yet,,,,,,,SAZ (ISO member),https://www.iso.
     if (small()) return;  // small screens: panel sits below the map
     var box = root.getBoundingClientRect(), x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
     var tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
-    if (x + tw > box.width) x = Math.max(4, ev.clientX - box.left - tw - 14);
-    if (y + th > box.height) y = Math.max(4, box.height - th - 4);
-    tip.style('left', x + 'px').style('top', y + 'px');
+    if (x + tw > box.width) x = ev.clientX - box.left - tw - 14;
+    if (y + th > box.height) y = box.height - th - 4;
+    tip.style('left', Math.max(4, x) + 'px').style('top', Math.max(4, y) + 'px');
   }
   function hide() { if (pinned) return; tip.style('display', 'none').classed('pinned', false); }
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && pinned) { pinned = false; hide(); } });
+
+  // Zoom: pinch, Ctrl/Cmd + scroll, or the buttons. A plain scroll still scrolls the page,
+  // and on touch screens one finger only pans once zoomed in, so the page isn't trapped.
+  function k() { return d3.zoomTransform(svg.node()).k; }
+  var zoom = d3.zoom().scaleExtent([1, 8]).translateExtent([[0, 0], [W, H]])
+    .filter(function (ev) {
+      if (ev.type === 'wheel') return ev.ctrlKey || ev.metaKey;
+      if (ev.type.indexOf('touch') === 0) return k() > 1 || (ev.touches && ev.touches.length > 1);
+      return !ev.button;
+    })
+    .on('zoom', function (ev) {
+      g.attr('transform', ev.transform);
+      svg.classed('zoomed', ev.transform.k > 1).style('touch-action', ev.transform.k > 1 ? 'none' : 'pan-y');
+    });
+  svg.call(zoom).on('dblclick.zoom', null).style('touch-action', 'pan-y');
+  var ctl = canvas.append('div').attr('class', 'jmap-zoom');
+  ctl.append('button').attr('type', 'button').attr('aria-label', 'Zoom in').attr('title', 'Zoom in (or pinch, or Ctrl/⌘ + scroll)').text('+')
+    .on('click', function () { svg.transition().duration(300).call(zoom.scaleBy, 1.8); });
+  ctl.append('button').attr('type', 'button').attr('aria-label', 'Zoom out').attr('title', 'Zoom out').text('−')
+    .on('click', function () { svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.8); });
+  ctl.append('button').attr('type', 'button').attr('class', 'reset').attr('aria-label', 'Reset zoom').attr('title', 'Reset zoom').text('Reset')
+    .on('click', function () { svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity); });
+
+  // Clicking a small place zooms to it; large ones are already easy to see
+  function zoomTo(path, f) {
+    var b = path.bounds(f), dx = b[1][0] - b[0][0], dy = b[1][1] - b[0][1];
+    var s = Math.min(4, 0.35 / Math.max(dx / W, dy / H));
+    if (s <= 1.3 || k() >= s) return;
+    var cx = (b[0][0] + b[1][0]) / 2, cy = (b[0][1] + b[1][1]) / 2;
+    svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(s).translate(-cx, -cy));
+    // The place ends up mid-map, so move the panel to a corner where it won't cover it
+    if (!small()) tip.style('left', '12px').style('top', (canvas.node().offsetTop + 12) + 'px');
+  }
+
+  function shapes(sel, data, cls, path, lookup) {
+    sel.selectAll('path.' + cls).data(data).enter().append('path').attr('class', cls).attr('d', path)
+      .attr('data-st', function (f) { return statusOf(lookup(f)); })
+      .attr('fill', function (f) { return color[statusOf(lookup(f))]; })
+      .on('mouseenter', function () { svg.classed('hovering', true); d3.select(this).classed('hl', true); })
+      .on('mousemove', function (ev, f) { show(ev, lookup(f), f.properties.name); })
+      .on('click', function (ev, f) { show(ev, lookup(f), f.properties.name, true); zoomTo(path, f); })
+      .on('mouseleave', function () {
+        svg.classed('hovering', false); d3.select(this).classed('hl', false);
+        if (!small()) hide();
+      });
+  }
+
   var world, states;
   function draw(view) {
     g.selectAll('*').remove(); pinned = false; hide();
+    svg.call(zoom.transform, d3.zoomIdentity);
     var cf = topojson.feature(world, world.objects.countries);
     var sf = topojson.feature(states, states.objects.states);
-    var proj, path;
+    var path;
     if (view === 'us') {
-      proj = d3.geoAlbersUsa().fitSize([W, H], sf); path = d3.geoPath(proj);
+      path = d3.geoPath(d3.geoAlbersUsa().fitExtent([[10, 10], [W - 10, H - 10]], sf));
     } else {
-      proj = d3.geoNaturalEarth1().fitExtent([[4, 4], [W - 4, H - 4]], {type: 'Sphere'}); path = d3.geoPath(proj);
-      g.append('rect').attr('class', 'space').attr('width', W).attr('height', H).attr('fill', SPACE)
-        .on('mousemove', function (ev) { show(ev, byArea.space, 'Outer space'); })
-        .on('click', function (ev) { show(ev, byArea.space, 'Outer space', true); })
-        .on('mouseleave', function () { if (!small()) hide(); });
-      g.append('text').attr('class', 'area-label').attr('x', 12).attr('y', 22).text('Outer space');
-      g.append('path').attr('d', path({type: 'Sphere'})).attr('class', 'sphere').attr('fill', OCEAN)
-        .on('mousemove', function (ev) { show(ev, byArea.ocean, 'High seas'); })
-        .on('click', function (ev) { show(ev, byArea.ocean, 'High seas', true); })
-        .on('mouseleave', function () { if (!small()) hide(); });
-      g.selectAll('path.c').data(cf.features.filter(function (f) { return f.id !== '840'; }))
-        .enter().append('path').attr('class', 'c').attr('d', path)
-        .attr('fill', function (f) { var r = byCountry[f.id] || byArea[f.id]; return r ? color[r.ai_status] : '#e9edf1'; })
-        .on('mousemove', function (ev, f) { show(ev, byCountry[f.id] || byArea[f.id], f.properties.name); })
-        .on('click', function (ev, f) { show(ev, byCountry[f.id] || byArea[f.id], f.properties.name, true); })
-        .on('mouseleave', function () { if (!small()) hide(); });
+      path = d3.geoPath(d3.geoEqualEarth().fitExtent([[4, 4], [W - 4, H - 4]], {type: 'Sphere'}));
+      g.append('path').attr('class', 'sphere').attr('d', path({type: 'Sphere'}))
+        .on('click', function (ev) { show(ev, byArea.ocean, 'High seas', true); });
+      shapes(g, cf.features.filter(function (f) { return f.id !== '840'; }), 'c', path,
+        function (f) { return byCountry[f.id] || byArea[f.id]; });
     }
-    g.selectAll('path.s').data(sf.features).enter().append('path').attr('class', 's').attr('d', path)
-      .attr('fill', function (f) { var r = byState[f.id]; return r ? color[r.ai_status] : '#e9edf1'; })
-      .on('mousemove', function (ev, f) { show(ev, byState[f.id], f.properties.name); })
-      .on('click', function (ev, f) { show(ev, byState[f.id], f.properties.name, true); })
-      .on('mouseleave', function () { if (!small()) hide(); });
+    shapes(g, sf.features, 's', path, function (f) { return byState[f.id]; });
+    areas.style('display', view === 'us' ? 'none' : null);
+    var n = {};
+    g.selectAll('path.c, path.s').each(function () { n[this.dataset.st] = (n[this.dataset.st] || 0) + 1; });
+    legend.selectAll('.lg').style('display', function () { return n[this.dataset.st] ? null : 'none'; })
+      .select('.n').text(function () { return n[this.parentNode.dataset.st] || ''; });
+    if (!n[filter]) filter = null;
+    legend.selectAll('.lg').classed('on', function () { return this.dataset.st === filter; })
+      .attr('aria-pressed', function () { return String(this.dataset.st === filter); });
+    applyFilter();
   }
   Promise.all([
-    d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'),
-    d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json')
+    d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json'),
+    d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json')
   ]).then(function (d) {
     world = d[0]; states = d[1]; draw('world');
     d3.select(root).selectAll('.jmap-view button').on('click', function () {
@@ -597,7 +671,7 @@ ZWE,country,716,Zimbabwe,Not tracked yet,,,,,,,SAZ (ISO member),https://www.iso.
       d3.select(this).classed('on', true).attr('aria-pressed', 'true');
       draw(this.dataset.view);
     });
-  }).catch(function () { d3.select(root).select('.jmap-canvas').html('<p class="muted">The map could not load.</p>'); });
+  }).catch(function () { canvas.html('<p class="muted">The map could not load.</p>'); });
 })();
 </script>
 </div>
