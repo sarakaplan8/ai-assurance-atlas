@@ -22,6 +22,8 @@ An entry is included if it does at least one of the following for AI systems, AI
 - Frameworks with no certification or verification route (for example, the NIST AI Risk Management Framework), except as reference points
 - Companies' internal policies, such as responsible-scaling policies, unless an outside party verifies them
 
+The directory includes both AI governance assurance and AI-specific security assurance; the [Overview](index.qmd#governance-vs-security) explains the difference.
+
 This directory aims to be useful, not exhaustive.
 
 ## How entries are verified

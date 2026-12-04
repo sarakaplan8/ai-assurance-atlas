@@ -11,6 +11,24 @@ source("R/site.R")
 AI governance aims to move from promises to proof and to keep up with the constantly changing technology and its applications. This is a directory of AI governance paths including certification schemes, auditor-accreditation, and public registries. It is not exhaustive at this point. There may be schemes and other bodies that are not captured, and we welcome your recommendations. 
 :::
 
+## Governance assurance and security assurance {#governance-vs-security}
+
+::: {.lede}
+"AI assurance" covers two related but different questions, and the terms are easy to confuse. Many schemes touch both, and the line between them is blurry, but a certificate under one should not be read as assurance of the other.
+:::
+
+::: {.compare}
+|  | AI governance assurance | AI security assurance |
+|---|---|---|
+| **Question it asks** | Is AI being developed and used responsibly, lawfully and with clear accountability? | Can the AI system, its models and its data withstand attack, misuse and compromise? |
+| **Typical focus** | Risk and impact assessment, oversight, transparency, fairness and bias, accountability, legal compliance | Threats specific to AI (such as prompt injection, data poisoning and model theft), access control, supply chain, secure deployment and monitoring |
+| **What is usually assessed** | An organization's management system and decisions, or a system's conformity with legal requirements | Technical controls on a deployed system, often with testing |
+| **Grows out of** | Management-system certification, privacy, compliance and ethics | Information-security assurance (for example ISO/IEC 27001, SOC 2 and penetration testing) |
+| **Examples in this directory** | [ISO/IEC 42001](directory.html?find=42001&type=scheme), [NYC Local Law 144 bias audits](directory.html?find=local+law+144&type=reg), [ForHumanity](directory.html?find=forhumanity), [IAPP AIGP](directory.html?find=aigp) | [HITRUST AI Security](directory.html?find=hitrust+security), [ISACA AAISM](directory.html?find=aaism) |
+:::
+
+Some sit across both: [CSA STAR for AI](directory.html?find=star+for+ai) combines security and governance controls, [AIUC-1](directory.html?find=aiuc-1) covers security alongside other domains, and [EU AI Act conformity assessment](directory.html?find=notified+bodies) includes robustness and cybersecurity requirements for high-risk systems.
+
 ## Who does what
 
 ::: {.column-page}

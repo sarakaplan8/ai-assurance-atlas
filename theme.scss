@@ -60,6 +60,11 @@ h2 { font-size: clamp(24px, 2.8vw, 31px); font-weight: 600; line-height: 1.15; b
 h4, h5, h6 { font-family: $title-font-family; }   // serif is kept for page and section headings (h1-h3)
 a { text-underline-offset: 3px; }
 .lede { color: #2a303b; max-width: 70ch; font-size: 17px; }
+// Overview: governance vs security comparison table
+.compare table { background: $aia-card; border: 1px solid $aia-line; font-size: 15px; margin: 8px 0 14px; }
+.compare th, .compare td { padding: 10px 14px; vertical-align: top; }
+.compare thead th { font-weight: 700; border-bottom: 2px solid $aia-dblue; }
+.compare td:first-child { width: 18%; color: $aia-muted; }
 .byline { color: $aia-muted; font-size: 14px; }
 .muted { color: $aia-muted; }
 
