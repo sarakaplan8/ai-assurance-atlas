@@ -23,6 +23,7 @@ $c-dir:        #6e9a7e;   // mid green
 
 $font-family-sans-serif: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;   // body text
 $headings-font-family: "Newsreader", Georgia, "Times New Roman", serif;                     // headings
+$title-font-family: $font-family-sans-serif;   // titles that are not section headers (h4-h6: card and item names)
 $body-bg: $aia-bg;
 $body-color: $aia-ink;
 $link-color: $aia-link;
@@ -56,6 +57,7 @@ main.content { max-width: 1180px; margin-inline: auto; }
 h1, .title { font-weight: 600; font-size: clamp(36px, 5vw, 54px); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
 .subtitle { font-family: $headings-font-family; font-style: italic; color: $aia-muted; font-size: 22px; font-weight: 400; margin-top: 6px; }
 h2 { font-size: clamp(24px, 2.8vw, 31px); font-weight: 600; line-height: 1.15; border: 0; margin-top: 2.4rem; }
+h4, h5, h6 { font-family: $title-font-family; }   // serif is kept for page and section headings (h1-h3)
 a { text-underline-offset: 3px; }
 .lede { color: #2a303b; max-width: 70ch; font-size: 17px; }
 .byline { color: $aia-muted; font-size: 14px; }
