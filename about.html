@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-91728a753e12a536742bc36c58334699.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0740e29a92276884f5dfb8d8bd753171.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -181,6 +181,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="how-entries-are-verified" class="level2">
 <h2 class="anchored" data-anchor-id="how-entries-are-verified">How entries are verified</h2>
 <p>Each entry links to the source it was checked against: a scheme owner, regulator, standards body, or a law-firm or trade-press analysis. “Not confirmed” means no public registry or detail was found as of the snapshot date, not that none exists. Adopters are examples named in their own announcements or the trade press, not complete lists. The “who fills each link” coding is the curator’s reading of each scheme’s public documentation.</p>
+<p>The list of certification bodies on the <a href="./directory.html">Directory</a> is drawn from accreditation bodies’ published registers and applicant lists (such as ANAB, UKAS and RvA) and from certifiers’ own announcements. Only bodies checked against a primary source are shown; “Applicant” means publicly listed as having applied for accreditation, not accredited, and the list is not exhaustive.</p>
 <p>The directory is updated roughly quarterly. This snapshot is dated 3 Dec 2026.</p>
 </section>
 <section id="about-the-curator" class="level2">
@@ -207,14 +208,31 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script>
 // Generic client-side filter. Any element with [data-filter-scope] gets live filtering of its .f-item children
-// using an optional search box (.f-q) and selects (.f-otype, .f-scope). Groups (.f-group) hide when empty.
+// using an optional search box (.f-q) and selects (.f-type, .f-otype, .f-scope, .f-role). Groups (.f-group) hide when empty.
+// With data-idle="menu" the results (.f-results) stay hidden until a search or filter is active, and a
+// category menu (.f-menu, buttons with data-pick) shows instead. Search and category are kept in the URL (?find=&type=; Quarto's own site search owns ?q=).
 document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
-  var q = scope.querySelector('.f-q'), ot = scope.querySelector('.f-otype'), sc = scope.querySelector('.f-scope'), rl = scope.querySelector('.f-role');
+  var q = scope.querySelector('.f-q'), ty = scope.querySelector('.f-type'), ot = scope.querySelector('.f-otype'),
+      sc = scope.querySelector('.f-scope'), rl = scope.querySelector('.f-role');
   var cnt = scope.querySelector('.f-count'), items = Array.prototype.slice.call(scope.querySelectorAll('.f-item'));
+  var idleMenu = scope.dataset.idle === 'menu', menu = scope.querySelector('.f-menu'), results = scope.querySelector('.f-results'),
+      clear = scope.querySelector('.f-clear'), none = scope.querySelector('.f-none');
+  var noun = cnt && cnt.dataset.noun ? ' ' + cnt.dataset.noun : ' entries';
+  // Search ignores accents ("tuv" finds "TÜV") and matches from the start of a word, so "bsi" does not hit "website"
+  function fold(x) { return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  items.forEach(function (el) { el._text = fold(el.dataset.text || ''); });
+  function matcher(t) {
+    var res = t.split(/\s+/).filter(Boolean).map(function (w) {
+      return new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    });
+    return function (text) { return res.every(function (re) { return re.test(text); }); };
+  }
   function run() {
-    var t = q ? q.value.trim().toLowerCase() : '', n = 0;
+    var t = q ? fold(q.value.trim()) : '', n = 0, hit = matcher(t);
+    var active = !!(t || (ty && ty.value) || (ot && ot.value) || (sc && sc.value) || (rl && rl.value));
     items.forEach(function (el) {
-      var ok = (!t || (el.dataset.text || '').indexOf(t) > -1) &&
+      var ok = (!t || hit(el._text)) &&
+               (!ty || !ty.value || el.dataset.type === ty.value) &&
                (!ot || !ot.value || el.dataset.otype === ot.value) &&
                (!sc || !sc.value || el.dataset.scope === sc.value) &&
                (!rl || !rl.value || (el.dataset.roles || '').split('|').indexOf(rl.value) > -1);
@@ -222,14 +240,37 @@ document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
     });
     scope.querySelectorAll('.f-group').forEach(function (g) { g.hidden = !g.querySelector('.f-item:not([hidden])'); });
     // Collapsible groups: open those with matches while a search or filter is active; collapse again when cleared
-    var active = !!(t || (ot && ot.value) || (sc && sc.value) || (rl && rl.value));
     if (active || scope.dataset.wasActive === '1') {
       scope.querySelectorAll('details.fgroup').forEach(function (d) { d.open = active && !d.hidden; });
     }
     scope.dataset.wasActive = active ? '1' : '0';
-    if (cnt) cnt.textContent = n + ' of ' + items.length + (cnt.dataset.noun ? ' ' + cnt.dataset.noun : ' entries');
+    if (idleMenu) {
+      if (results) results.hidden = !active;
+      if (menu) menu.hidden = active;
+      if (clear) clear.hidden = !active;
+      var u = new URL(location.href);
+      ['find', 'type'].forEach(function (k) { u.searchParams.delete(k); });
+      if (t) u.searchParams.set('find', q.value.trim());
+      if (ty && ty.value) u.searchParams.set('type', ty.value);
+      history.replaceState(null, '', u);
+    }
+    if (none) none.hidden = !(active && n === 0);
+    if (cnt) cnt.textContent = (idleMenu && !active) ? items.length + noun + ' in the directory' : n + ' of ' + items.length + noun;
   }
-  [q, ot, sc, rl].forEach(function (el) { if (el) el.addEventListener(el === q ? 'input' : 'change', run); });
+  [q, ty, ot, sc, rl].forEach(function (el) { if (el) el.addEventListener(el === q ? 'input' : 'change', run); });
+  scope.querySelectorAll('[data-pick]').forEach(function (b) {
+    b.addEventListener('click', function () { if (ty) { ty.value = b.dataset.pick; run(); scope.scrollIntoView({ block: 'start' }); } });
+  });
+  if (clear) clear.addEventListener('click', function () {
+    [q, ty, ot, sc, rl].forEach(function (el) { if (el) el.value = ''; }); run(); if (q) q.focus();
+  });
+  if (idleMenu) {
+    // Restore a shared link; old #sec-... and #firms-... anchors still open their category
+    var p = new URLSearchParams(location.search), h = location.hash.replace(/^#(sec-)?/, '');
+    if (q && p.get('find')) q.value = p.get('find');
+    var want = p.get('type') || h;
+    if (ty && want && ty.querySelector('option[value="' + CSS.escape(want) + '"]')) ty.value = want;
+  }
   run();
 });
 </script>

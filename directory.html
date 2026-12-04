@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-91728a753e12a536742bc36c58334699.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0740e29a92276884f5dfb8d8bd753171.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -159,15 +159,34 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="lede">
-<p>Grouped by what each entry is. Filter by who runs it or where it applies. See the <a href="./glossary.html">glossary</a> for more information on each entity, and see the <a href="./about.html">scope &amp; method</a> for what is and isn’t included.</p>
+<p>Search by name, or pick a category to browse. See the <a href="./glossary.html">glossary</a> for more information on each entity, and see the <a href="./about.html">scope &amp; method</a> for what is and isn’t included.</p>
 </div>
 <p><span class="byline">Snapshot as of 3 Dec 2026</span></p>
-<div data-filter-scope="">
+<div data-filter-scope="" data-idle="menu">
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
 <div class="controls">
-<input class="form-control f-q" type="search" placeholder="Search names, owners, adopters" aria-label="Search the directory">
-<select class="form-select f-otype" aria-label="Filter by who runs it" style="max-width:260px">
+<input class="form-control f-q" type="search" placeholder="Search the directory" aria-label="Search the directory">
+<select class="form-select f-type" aria-label="Filter by category">
+<option value="">Category: any</option>
+<optgroup label="Schemes, credentials and rules">
+<option value="scheme">Certification schemes</option>
+<option value="people">Credentials for individuals</option>
+<option value="reg">Regulatory regimes</option>
+<option value="infra">Standards, frameworks and infrastructure</option>
+<option value="dir">Market directories</option>
+</optgroup>
+<optgroup label="Certification bodies">
+<option value="certifiers">Certification bodies</option>
+</optgroup>
+<optgroup label="Firms">
+<option value="firms-assess">Audit or certify clients</option>
+<option value="firms-insure">Insure or warrant AI performance</option>
+<option value="firms-criteria">Write the criteria</option>
+<option value="firms-prepare">Prepare clients (software and consulting)</option>
+</optgroup>
+</select>
+<select class="form-select f-otype" aria-label="Filter by who runs it">
 <option value="">Run by: anyone</option>
 <option>Accreditation network</option>
 <option>Company</option>
@@ -177,7 +196,7 @@ ul.task-list li input[type="checkbox"] {
 <option>Professional association</option>
 <option>Standards body</option>
 </select>
-<select class="form-select f-scope" aria-label="Filter by geographic scope" style="max-width:260px">
+<select class="form-select f-scope" aria-label="Filter by geographic scope">
 <option value="">Applies: anywhere</option>
 <option>Global</option>
 <option>EU</option>
@@ -185,31 +204,86 @@ ul.task-list li input[type="checkbox"] {
 <option>UK</option>
 <option>Other national</option>
 </select>
+<select class="form-select f-role" aria-label="Filter firms by role">
+<option value="">Firm role: any</option>
+<option value="auditor">Auditor</option>
+<option value="certifier">Certifier</option>
+<option value="consulting">Consulting</option>
+<option value="tooling">Software</option>
+<option value="scheme_owner">Scheme owner</option>
+<option value="insurer">Insurer</option>
+<option value="other">Other</option>
+</select>
 </div>
-<div class="legend">
-<a href="#sec-scheme">
-<span class="sw" style="background:var(--c-scheme)"></span>
-Certification schemes
-</a>
-<a href="#sec-people">
-<span class="sw" style="background:var(--c-credential)"></span>
-Credentials for individuals
-</a>
-<a href="#sec-reg">
-<span class="sw" style="background:var(--c-reg)"></span>
-Regulatory regimes
-</a>
-<a href="#sec-infra">
-<span class="sw" style="background:var(--c-infra)"></span>
-Standards, frameworks and infrastructure
-</a>
-<a href="#sec-dir">
-<span class="sw" style="background:var(--c-dir)"></span>
-Market directories
-</a>
+<p class="muted f-status">
+<span class="f-count" role="status"></span>
+<button type="button" class="f-clear" hidden="">Clear and show categories</button>
+</p>
+<div class="f-menu">
+<h3 class="anchored">Schemes, credentials and rules</h3>
+<div class="tiles">
+<button type="button" class="tile" data-pick="scheme" style="--c:var(--c-scheme)">
+<b>Certification schemes</b>
+<span class="n">17</span>
+<small>Voluntary programs an organization or product can be certified or listed under.</small>
+</button>
+<button type="button" class="tile" data-pick="people" style="--c:var(--c-credential)">
+<b>Credentials for individuals</b>
+<span class="n">7</span>
+<small>Certifications held by people, not organizations: one signal of who is qualified to audit or govern AI.</small>
+</button>
+<button type="button" class="tile" data-pick="reg" style="--c:var(--c-reg)">
+<b>Regulatory regimes</b>
+<span class="n">7</span>
+<small>Laws and government programs that require, reward or structure third-party checks.</small>
+</button>
+<button type="button" class="tile" data-pick="infra" style="--c:var(--c-infra)">
+<b>Standards, frameworks and infrastructure</b>
+<span class="n">4</span>
+<small>Standards for auditors, audit frameworks, standard-setting bodies and verification databases.</small>
+</button>
+<button type="button" class="tile" data-pick="dir" style="--c:var(--c-dir)">
+<b>Market directories</b>
+<span class="n">2</span>
+<small>Other lists of providers; useful but mostly self-reported.</small>
+</button>
 </div>
-<p class="muted f-count"></p>
+<h3 class="anchored">Certification bodies</h3>
+<div class="tiles">
+<button type="button" class="tile" data-pick="certifiers" style="--c:var(--aia-sky)">
+<b>Certification bodies</b>
+<span class="n">4</span>
+<small>Organizations that issue certificates under a listed scheme, with their accreditation status.</small>
+</button>
 </div>
+<h3 class="anchored">Firms</h3>
+<div class="tiles">
+<button type="button" class="tile" data-pick="firms-assess" style="--c:var(--aia-sky)">
+<b>Audit or certify clients</b>
+<span class="n">13</span>
+<small>Independently assess clients' AI and report findings, or issue a certificate or mark.</small>
+</button>
+<button type="button" class="tile" data-pick="firms-insure" style="--c:var(--aia-sky)">
+<b>Insure or warrant AI performance</b>
+<span class="n">2</span>
+<small>Price AI risk from their own technical review and back it with insurance.</small>
+</button>
+<button type="button" class="tile" data-pick="firms-criteria" style="--c:var(--aia-sky)">
+<b>Write the criteria</b>
+<span class="n">2</span>
+<small>Publish audit criteria or frameworks that others assess against.</small>
+</button>
+<button type="button" class="tile" data-pick="firms-prepare" style="--c:var(--aia-sky)">
+<b>Prepare clients (software and consulting)</b>
+<span class="n">35</span>
+<small>Help organizations get ready for assessment; they do not assess clients themselves.</small>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="f-results">
+<div class="cell">
 <div class="cell-output-display">
 <section class="sec f-group" id="sec-scheme" style="--c:var(--c-scheme)">
 <div class="sechead">
@@ -217,7 +291,7 @@ Market directories
 <p>17 · Voluntary programs an organization or product can be certified or listed under.</p>
 </div>
 <div class="grid">
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Company" data-scope="Global" data-text="aiuc-1 aiuc-1 (ai agent certification) certification scheme company active global global artificial intelligence underwriting company (aiuc), venture-backed san francisco, ca, us ai agents / agentic products third-party audit of controls + aiuc technical evaluations at least quarterly; 12-month certificate aiuc accredits its own auditors (scheme owner = accreditor) aiuc accredited-auditor list (no public registry of certified companies found) https://standard.aiuc-1.com/accredited-auditors launched 2025; q3-2026 revision 15 jul 2026 (coding agents); aicpa-aiuc combined soc 2 + aiuc-1 offering oct 2026  https://zeltser.com/aiuc-1-cert https://www.aiuc-1.com/ elevenlabs fieldguide intercom (fin) uipath">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Company" data-scope="Global" data-text="aiuc-1 aiuc-1 (ai agent certification) certification scheme company active global global artificial intelligence underwriting company (aiuc), venture-backed san francisco, ca, us ai agents / agentic products third-party audit of controls + aiuc technical evaluations at least quarterly; 12-month certificate aiuc accredits its own auditors (scheme owner = accreditor) aiuc accredited-auditor list (no public registry of certified companies found) https://standard.aiuc-1.com/accredited-auditors launched 2025; q3-2026 revision 15 jul 2026 (coding agents); aicpa-aiuc combined soc 2 + aiuc-1 offering oct 2026  https://zeltser.com/aiuc-1-cert https://www.aiuc-1.com/ elevenlabs fieldguide intercom (fin) uipath">
 <h4 class="anchored">
 <a href="https://www.aiuc-1.com/">AIUC-1 (AI agent certification)</a>
 </h4>
@@ -275,7 +349,7 @@ UiPath
 </div>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Standards body" data-scope="Global" data-text="iso42001 iso/iec 42001 ai management system certification certification scheme standards body active global global iso/iec (standard); accredited certification bodies issue certificates geneva, switzerland (iso and iec) organization's ai management system third-party certification (3-year certificate, annual surveillance) national accreditation bodies in the global mutual-recognition arrangement (e.g., anab, ukas, rva); auditor competence per iso/iec 42006 iaf certsearch (certificate verification); accreditation-body directories https://support.iafcertsearch.org/iaf-certsearch-faq/iaf-certsearch-faq/general standard published dec 2023; first anab accreditation sep 2024 the reference point most other ai schemes build on. https://sprinto.com/hub/iso-42001-accreditation-bodies/ https://www.iso.org/standard/42001 aws anthropic kpmg australia microsoft ukg vocalbeats.ai">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Standards body" data-scope="Global" data-text="iso42001 iso/iec 42001 ai management system certification certification scheme standards body active global global iso/iec (standard); accredited certification bodies issue certificates geneva, switzerland (iso and iec) organization's ai management system third-party certification (3-year certificate, annual surveillance) national accreditation bodies in the global mutual-recognition arrangement (e.g., anab, ukas, rva); auditor competence per iso/iec 42006 iaf certsearch (certificate verification); accreditation-body directories https://support.iafcertsearch.org/iaf-certsearch-faq/iaf-certsearch-faq/general standard published dec 2023; first anab accreditation sep 2024 the reference point most other ai schemes build on. https://sprinto.com/hub/iso-42001-accreditation-bodies/ https://www.iso.org/standard/42001 aws anthropic kpmg australia microsoft ukg vocalbeats.ai">
 <h4 class="anchored">
 <a href="https://www.iso.org/standard/42001">ISO/IEC 42001 AI management system certification</a>
 </h4>
@@ -349,7 +423,7 @@ Vocalbeats.AI
 BSI
 <span>3 entries</span>
 </div>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Standards body" data-scope="UK" data-text="bsi-ai-performance bsi ai performance assessment (generative ai / llms) certification scheme standards body active uk / global uk / global bsi (also a certification body) london, uk performance of complex generative ai systems, including llms independent testing by bsi against measurable criteria for quality, safety and fitness for purpose; form of output not specified at launch scheme owner and assessor are the same body not confirmed  launched 14 oct 2026 bsi-defined criteria; no external standard named. https://www.bsigroup.com/en-gb/insights-and-media/media-centre/press-releases/2026/october/new-ai-schemes-launched-to-help-companies-demonstrate-responsible-deployment-manage-risk-and-meet-regulatory-and-market-requirements/ https://www.bsigroup.com/en-gb/products-and-services/standards/ai-performance-assessment-for-large-language-models/">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Standards body" data-scope="UK" data-text="bsi-ai-performance bsi ai performance assessment (generative ai / llms) certification scheme standards body active uk / global uk / global bsi (also a certification body) london, uk performance of complex generative ai systems, including llms independent testing by bsi against measurable criteria for quality, safety and fitness for purpose; form of output not specified at launch scheme owner and assessor are the same body not confirmed  launched 14 oct 2026 bsi-defined criteria; no external standard named. https://www.bsigroup.com/en-gb/insights-and-media/media-centre/press-releases/2026/october/new-ai-schemes-launched-to-help-companies-demonstrate-responsible-deployment-manage-risk-and-meet-regulatory-and-market-requirements/ https://www.bsigroup.com/en-gb/products-and-services/standards/ai-performance-assessment-for-large-language-models/">
 <h4 class="anchored">
 <a href="https://www.bsigroup.com/en-GB/products-and-services/standards/ai-performance-assessment-for-large-language-models/">BSI AI performance assessment (generative AI / LLMs)</a>
 </h4>
@@ -387,7 +461,7 @@ BSI
 <p class="note">BSI-defined criteria; no external standard named.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Standards body" data-scope="UK" data-text="bsi-ai-risk-mgmt bsi ai risk management assessment certification scheme standards body active uk / global uk / global bsi (also a certification body) london, uk how ai product risks are identified, controlled and managed (product and application layer) independent assessment by bsi against iso/iec 23894 and the nist ai rmf; form of output not specified at launch scheme owner and assessor are the same body not confirmed  launched 14 oct 2026 owner-as-certifier model, like aiuc-1. https://www.bsigroup.com/en-gb/insights-and-media/media-centre/press-releases/2026/october/new-ai-schemes-launched-to-help-companies-demonstrate-responsible-deployment-manage-risk-and-meet-regulatory-and-market-requirements/ https://www.bsigroup.com/en-gb/products-and-services/standards/ai-risk-management-assessment/">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Standards body" data-scope="UK" data-text="bsi-ai-risk-mgmt bsi ai risk management assessment certification scheme standards body active uk / global uk / global bsi (also a certification body) london, uk how ai product risks are identified, controlled and managed (product and application layer) independent assessment by bsi against iso/iec 23894 and the nist ai rmf; form of output not specified at launch scheme owner and assessor are the same body not confirmed  launched 14 oct 2026 owner-as-certifier model, like aiuc-1. https://www.bsigroup.com/en-gb/insights-and-media/media-centre/press-releases/2026/october/new-ai-schemes-launched-to-help-companies-demonstrate-responsible-deployment-manage-risk-and-meet-regulatory-and-market-requirements/ https://www.bsigroup.com/en-gb/products-and-services/standards/ai-risk-management-assessment/">
 <h4 class="anchored">
 <a href="https://www.bsigroup.com/en-GB/products-and-services/standards/ai-risk-management-assessment/">BSI AI risk management assessment</a>
 </h4>
@@ -425,7 +499,7 @@ BSI
 <p class="note">Owner-as-certifier model, like AIUC-1.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Standards body" data-scope="EU" data-text="bsi-ai-biometric bsi eu ai act readiness for high-risk biometric ai certification scheme standards body active eu eu (27 member states) bsi (also a certification body) london, uk high-risk biometric ai systems preparing for eu ai act conformity assessment pilot readiness assessment by bsi against eu ai act requirements; form of output not specified at launch scheme owner and assessor are the same body; bsi separately holds temporary rva accreditation for biometric ai conformity assessment not confirmed  launched 14 oct 2026 (pilot) a readiness step, not the legal conformity assessment itself. https://www.bsigroup.com/en-gb/insights-and-media/media-centre/press-releases/2026/october/new-ai-schemes-launched-to-help-companies-demonstrate-responsible-deployment-manage-risk-and-meet-regulatory-and-market-requirements/ https://www.bsigroup.com/en-gb/products-and-services/standards/eu-ai-act-conformity-assessments-high-risk-biometric-systems/">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Standards body" data-scope="EU" data-text="bsi-ai-biometric bsi eu ai act readiness for high-risk biometric ai certification scheme standards body active eu eu (27 member states) bsi (also a certification body) london, uk high-risk biometric ai systems preparing for eu ai act conformity assessment pilot readiness assessment by bsi against eu ai act requirements; form of output not specified at launch scheme owner and assessor are the same body; bsi separately holds temporary rva accreditation for biometric ai conformity assessment not confirmed  launched 14 oct 2026 (pilot) a readiness step, not the legal conformity assessment itself. https://www.bsigroup.com/en-gb/insights-and-media/media-centre/press-releases/2026/october/new-ai-schemes-launched-to-help-companies-demonstrate-responsible-deployment-manage-risk-and-meet-regulatory-and-market-requirements/ https://www.bsigroup.com/en-gb/products-and-services/standards/eu-ai-act-conformity-assessments-high-risk-biometric-systems/">
 <h4 class="anchored">
 <a href="https://www.bsigroup.com/en-GB/products-and-services/standards/eu-ai-act-conformity-assessments-high-risk-biometric-systems/">BSI EU AI Act readiness for high-risk biometric AI</a>
 </h4>
@@ -469,7 +543,7 @@ BSI
 Cloud Security Alliance
 <span>2 entries</span>
 </div>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Industry nonprofit" data-scope="Global" data-text="csa-star-ai-l1 csa star for ai level 1 certification scheme industry nonprofit active global global cloud security alliance seattle area, wa, us ai services (security &amp; governance controls), as self-declared self-assessment: provider publishes an ai-caiq against the aicm; optional valid-ai-ted automated scoring adds a badge none (no third-party audit) csa star registry https://cloudsecurityalliance.org/star/registry launched 23 oct 2025 entry tier and the prerequisite for level 2. a listing reflects the scope the provider declares. https://cloudsecurityalliance.org/star/ai/ https://cloudsecurityalliance.org/star/ai/">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Industry nonprofit" data-scope="Global" data-text="csa-star-ai-l1 csa star for ai level 1 certification scheme industry nonprofit active global global cloud security alliance seattle area, wa, us ai services (security &amp; governance controls), as self-declared self-assessment: provider publishes an ai-caiq against the aicm; optional valid-ai-ted automated scoring adds a badge none (no third-party audit) csa star registry https://cloudsecurityalliance.org/star/registry launched 23 oct 2025 entry tier and the prerequisite for level 2. a listing reflects the scope the provider declares. https://cloudsecurityalliance.org/star/ai/ https://cloudsecurityalliance.org/star/ai/">
 <h4 class="anchored">
 <a href="https://cloudsecurityalliance.org/star/ai/">CSA STAR for AI Level 1</a>
 </h4>
@@ -505,7 +579,7 @@ Cloud Security Alliance
 <p class="note">Entry tier and the prerequisite for Level 2. A listing reflects the scope the provider declares.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Industry nonprofit" data-scope="Global" data-text="csa-star-ai csa star for ai level 2 certification scheme industry nonprofit active global global cloud security alliance seattle area, wa, us ai service providers (security &amp; governance controls) third-party: iso/iec 42001 certification or a soc 2-style attestation by a licensed cpa firm (aicpa criteria + aicm), plus a valid-ai-ted ai-caiq accredited certification bodies; csa star certification requirements govern who may issue csa star registry https://cloudsecurityalliance.org/star/about-star-for-ai level 2 (42001 route) from 20 nov 2025 built on csa's ai controls matrix (aicm). prerequisite is a level 1 listing with a valid-ai-ted ai-caiq; see csa star for ai level 1. https://cloudsecurityalliance.org/articles/csa-star-for-ai-certifications-what-are-they https://cloudsecurityalliance.org/star/ai/ microsoft zendesk">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Industry nonprofit" data-scope="Global" data-text="csa-star-ai csa star for ai level 2 certification scheme industry nonprofit active global global cloud security alliance seattle area, wa, us ai service providers (security &amp; governance controls) third-party: iso/iec 42001 certification or a soc 2-style attestation by a licensed cpa firm (aicpa criteria + aicm), plus a valid-ai-ted ai-caiq accredited certification bodies; csa star certification requirements govern who may issue csa star registry https://cloudsecurityalliance.org/star/about-star-for-ai level 2 (42001 route) from 20 nov 2025 built on csa's ai controls matrix (aicm). prerequisite is a level 1 listing with a valid-ai-ted ai-caiq; see csa star for ai level 1. https://cloudsecurityalliance.org/articles/csa-star-for-ai-certifications-what-are-they https://cloudsecurityalliance.org/star/ai/ microsoft zendesk">
 <h4 class="anchored">
 <a href="https://cloudsecurityalliance.org/star/ai/">CSA STAR for AI Level 2</a>
 </h4>
@@ -560,7 +634,7 @@ Zendesk
 ForHumanity
 <span>3 entries</span>
 </div>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Industry nonprofit" data-scope="Global" data-text="forhumanity-core-aaa forhumanity core aaa system governance certification scheme industry nonprofit active global global forhumanity (us 501(c)(3)) / forhumanity europe us (501(c)(3)); forhumanity europe in france responsible ai governance, oversight and accountability of ai providers and deployers audit criteria (provider and deployer versions) for independent third-party audit forhumanity certified auditors (fhca); accreditation of certifying bodies not confirmed not confirmed  not confirmed designed to be combined with law-specific forhumanity schemes (gdpr, eu ai act and others). https://forhumanity.center/projects/llm-lmm-digital-workers/ https://forhumanity.center/projects/core-aaa-system-governance/">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Industry nonprofit" data-scope="Global" data-text="forhumanity-core-aaa forhumanity core aaa system governance certification scheme industry nonprofit active global global forhumanity (us 501(c)(3)) / forhumanity europe us (501(c)(3)); forhumanity europe in france responsible ai governance, oversight and accountability of ai providers and deployers audit criteria (provider and deployer versions) for independent third-party audit forhumanity certified auditors (fhca); accreditation of certifying bodies not confirmed not confirmed  not confirmed designed to be combined with law-specific forhumanity schemes (gdpr, eu ai act and others). https://forhumanity.center/projects/llm-lmm-digital-workers/ https://forhumanity.center/projects/core-aaa-system-governance/">
 <h4 class="anchored">
 <a href="https://forhumanity.center/projects/core-aaa-system-governance/">ForHumanity CORE AAA System Governance</a>
 </h4>
@@ -598,7 +672,7 @@ ForHumanity
 <p class="note">Designed to be combined with law-specific ForHumanity schemes (GDPR, EU AI Act and others).</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Industry nonprofit" data-scope="EU" data-text="forhumanity-eu-ai-act forhumanity eu ai act certification schemes certification scheme industry nonprofit active eu eu (27 member states) forhumanity (us 501(c)(3)) / forhumanity europe us (501(c)(3)); forhumanity europe in france conformity of ai providers and deployers with the eu ai act audit criteria (provider and deployer versions) intended for third-party assurance providers, notified bodies and auditors forhumanity certified auditors (fhca); no official eu recognition confirmed not confirmed  drafting since 28 apr 2021  https://forhumanity.center/projects/eu-ai-act/ https://forhumanity.center/projects/eu-ai-act/">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Industry nonprofit" data-scope="EU" data-text="forhumanity-eu-ai-act forhumanity eu ai act certification schemes certification scheme industry nonprofit active eu eu (27 member states) forhumanity (us 501(c)(3)) / forhumanity europe us (501(c)(3)); forhumanity europe in france conformity of ai providers and deployers with the eu ai act audit criteria (provider and deployer versions) intended for third-party assurance providers, notified bodies and auditors forhumanity certified auditors (fhca); no official eu recognition confirmed not confirmed  drafting since 28 apr 2021  https://forhumanity.center/projects/eu-ai-act/ https://forhumanity.center/projects/eu-ai-act/">
 <h4 class="anchored">
 <a href="https://forhumanity.center/projects/eu-ai-act/">ForHumanity EU AI Act certification schemes</a>
 </h4>
@@ -631,7 +705,7 @@ ForHumanity
 </div>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Industry nonprofit" data-scope="Global" data-text="forhumanity-other forhumanity privacy, online-safety and other schemes certification scheme industry nonprofit active global global forhumanity (us 501(c)(3)) / forhumanity europe us (501(c)(3)); forhumanity europe in france data-protection laws (eu/uk gdpr, ccpa, lgpd, dpdpa and others), online safety and children's codes, cybersecurity, llm/digital workers, nyc bias audits audit criteria built through an open crowdsourced process forhumanity certified auditors (fhca); accreditation of certifying bodies not confirmed not confirmed  not confirmed grouped because most are privacy or online-safety schemes outside ai governance proper. uk children's code scheme listed by forhumanity as awaiting ico approval. https://forhumanity.center/projects/global-privacy-certification-schemes/ https://forhumanity.center/projects/global-privacy-certification-schemes/">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Industry nonprofit" data-scope="Global" data-text="forhumanity-other forhumanity privacy, online-safety and other schemes certification scheme industry nonprofit active global global forhumanity (us 501(c)(3)) / forhumanity europe us (501(c)(3)); forhumanity europe in france data-protection laws (eu/uk gdpr, ccpa, lgpd, dpdpa and others), online safety and children's codes, cybersecurity, llm/digital workers, nyc bias audits audit criteria built through an open crowdsourced process forhumanity certified auditors (fhca); accreditation of certifying bodies not confirmed not confirmed  not confirmed grouped because most are privacy or online-safety schemes outside ai governance proper. uk children's code scheme listed by forhumanity as awaiting ico approval. https://forhumanity.center/projects/global-privacy-certification-schemes/ https://forhumanity.center/projects/global-privacy-certification-schemes/">
 <h4 class="anchored">
 <a href="https://forhumanity.center/projects/global-privacy-certification-schemes/">ForHumanity privacy, online-safety and other schemes</a>
 </h4>
@@ -671,7 +745,7 @@ ForHumanity
 HITRUST Alliance
 <span>2 entries</span>
 </div>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Company" data-scope="Global" data-text="hitrust-ai-rm hitrust ai risk management assessment certification scheme company active global (us-centric) global (us-centric) hitrust alliance frisco, tx, us organizations' ai risk management practices non-certifying assessment against 51 controls mapped to iso/iec 23894 and nist ai rmf; self-directed or assessor-led; output is an insights report not required (may be self-directed) none (no certificate issued)  launched 2024 not a certification. listed because it is the risk-management companion to hitrust's ai security certification. https://hitrustalliance.net/assessments-and-certifications/airiskmanagementassessment https://hitrustalliance.net/assessments-and-certifications/airiskmanagementassessment">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Company" data-scope="Global" data-text="hitrust-ai-rm hitrust ai risk management assessment certification scheme company active global (us-centric) global (us-centric) hitrust alliance frisco, tx, us organizations' ai risk management practices non-certifying assessment against 51 controls mapped to iso/iec 23894 and nist ai rmf; self-directed or assessor-led; output is an insights report not required (may be self-directed) none (no certificate issued)  launched 2024 not a certification. listed because it is the risk-management companion to hitrust's ai security certification. https://hitrustalliance.net/assessments-and-certifications/airiskmanagementassessment https://hitrustalliance.net/assessments-and-certifications/airiskmanagementassessment">
 <h4 class="anchored">
 <a href="https://hitrustalliance.net/assessments-and-certifications/airiskmanagementassessment">HITRUST AI Risk Management Assessment</a>
 </h4>
@@ -705,7 +779,7 @@ HITRUST Alliance
 <p class="note">Not a certification. Listed because it is the risk-management companion to HITRUST's AI Security Certification.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Company" data-scope="Global" data-text="hitrust-ai hitrust ai security assessment and certification certification scheme company active global (us-centric) global (us-centric) hitrust alliance frisco, tx, us deployed ai systems (security) validated assessment against up to 44 ai security requirements; standalone or with hitrust e1/i1/r2 hitrust-authorized assessor firms; hitrust qa not confirmed  announced nov 2024; standalone option 2026 positions itself as complementary to iso/iec 42001. https://hitrustalliance.net/assessments-and-certifications/aisecurityassessment https://hitrustalliance.net/assessments-and-certifications/aisecurityassessment">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Company" data-scope="Global" data-text="hitrust-ai hitrust ai security assessment and certification certification scheme company active global (us-centric) global (us-centric) hitrust alliance frisco, tx, us deployed ai systems (security) validated assessment against up to 44 ai security requirements; standalone or with hitrust e1/i1/r2 hitrust-authorized assessor firms; hitrust qa not confirmed  announced nov 2024; standalone option 2026 positions itself as complementary to iso/iec 42001. https://hitrustalliance.net/assessments-and-certifications/aisecurityassessment https://hitrustalliance.net/assessments-and-certifications/aisecurityassessment">
 <h4 class="anchored">
 <a href="https://hitrustalliance.net/assessments-and-certifications/aisecurityassessment">HITRUST AI Security Assessment and Certification</a>
 </h4>
@@ -745,7 +819,7 @@ HITRUST Alliance
 IEEE Standards Association
 <span>2 entries</span>
 </div>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Standards body" data-scope="Global" data-text="ieee-certifaied-alpr ieee certifaied assessment licensing &amp; product registry program certification scheme standards body active global global ieee standards association (ieee conformity assessment program) piscataway, nj, us (ieee sa) ai products assessed with ieee certifaied tools (registry listing, not certification) licensed individual assessors perform assessments and submit them to ieee's product registry ieee licenses assessors who hold the professional certification and pass the master level assessor course ieee certifaied assessment product registry  not confirmed ieee states these assessments do not meet the requirements of ieee certifaied certification; a bridge between an unaudited and a certified product. https://standards.ieee.org/products-programs/icap/ieee-certifaied/assessment-licensing-product-registry-program/ https://standards.ieee.org/products-programs/icap/ieee-certifaied/assessment-licensing-product-registry-program/">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Standards body" data-scope="Global" data-text="ieee-certifaied-alpr ieee certifaied assessment licensing &amp; product registry program certification scheme standards body active global global ieee standards association (ieee conformity assessment program) piscataway, nj, us (ieee sa) ai products assessed with ieee certifaied tools (registry listing, not certification) licensed individual assessors perform assessments and submit them to ieee's product registry ieee licenses assessors who hold the professional certification and pass the master level assessor course ieee certifaied assessment product registry  not confirmed ieee states these assessments do not meet the requirements of ieee certifaied certification; a bridge between an unaudited and a certified product. https://standards.ieee.org/products-programs/icap/ieee-certifaied/assessment-licensing-product-registry-program/ https://standards.ieee.org/products-programs/icap/ieee-certifaied/assessment-licensing-product-registry-program/">
 <h4 class="anchored">
 <a href="https://standards.ieee.org/products-programs/icap/ieee-certifaied/assessment-licensing-product-registry-program/">IEEE CertifAIEd Assessment Licensing &amp; Product Registry Program</a>
 </h4>
@@ -779,7 +853,7 @@ IEEE Standards Association
 <p class="note">IEEE states these assessments do not meet the requirements of IEEE CertifAIEd certification; a bridge between an unaudited and a certified product.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Standards body" data-scope="Global" data-text="ieee-certifaied ieee certifaied product certification certification scheme standards body active global global ieee standards association (ieee conformity assessment program) piscataway, nj, us (ieee sa) ai products/systems (autonomous intelligent systems) against ieee ai ethics criteria assessment by authorized assessor, certification and mark issued by ieee ieee trains and authorizes assessors and certifiers ieee certifaied authorized assessor registry; assessment product registry https://standards.ieee.org/products-programs/icap/ieee-certifaied/product-certification/ assessor credential restructured 2025-26 (grandfathering deadline jun 2026) 300+ authorized assessors reported by ieee spectrum. the individual credential and the lighter assessment licensing &amp; product registry program are listed separately. https://standards.ieee.org/products-programs/icap/ieee-certifaied https://standards.ieee.org/products-programs/icap/ieee-certifaied/product-certification/ city of vienna digicust">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Standards body" data-scope="Global" data-text="ieee-certifaied ieee certifaied product certification certification scheme standards body active global global ieee standards association (ieee conformity assessment program) piscataway, nj, us (ieee sa) ai products/systems (autonomous intelligent systems) against ieee ai ethics criteria assessment by authorized assessor, certification and mark issued by ieee ieee trains and authorizes assessors and certifiers ieee certifaied authorized assessor registry; assessment product registry https://standards.ieee.org/products-programs/icap/ieee-certifaied/product-certification/ assessor credential restructured 2025-26 (grandfathering deadline jun 2026) 300+ authorized assessors reported by ieee spectrum. the individual credential and the lighter assessment licensing &amp; product registry program are listed separately. https://standards.ieee.org/products-programs/icap/ieee-certifaied https://standards.ieee.org/products-programs/icap/ieee-certifaied/product-certification/ city of vienna digicust">
 <h4 class="anchored">
 <a href="https://standards.ieee.org/products-programs/icap/ieee-certifaied/product-certification/">IEEE CertifAIEd Product Certification</a>
 </h4>
@@ -834,7 +908,7 @@ Digicust
 TÜV SÜD
 <span>3 entries</span>
 </div>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Company" data-scope="UK" data-text="tuv-sud-ai-essentials tüv süd ai essentials / ai essentials plus certification scheme company active uk uk tüv süd munich, germany (launched by tüv süd uk) organizations' responsible, secure use of ai (governance foundations) ai essentials: organization completes an assessment that tüv süd independently verifies. ai essentials plus: tüv süd checks that controls operate in practice scheme owner and certifier are the same body not confirmed  launched 4 nov 2026  https://www.tuvsud.com/en-gb/press-and-media/2026/november/tuev-sued-launches-ai-essentials-programme https://www.tuvsud.com/en-gb/services/auditing-and-system-certification/ai-essentials-assurance-and-governance">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Company" data-scope="UK" data-text="tuv-sud-ai-essentials tüv süd ai essentials / ai essentials plus certification scheme company active uk uk tüv süd munich, germany (launched by tüv süd uk) organizations' responsible, secure use of ai (governance foundations) ai essentials: organization completes an assessment that tüv süd independently verifies. ai essentials plus: tüv süd checks that controls operate in practice scheme owner and certifier are the same body not confirmed  launched 4 nov 2026  https://www.tuvsud.com/en-gb/press-and-media/2026/november/tuev-sued-launches-ai-essentials-programme https://www.tuvsud.com/en-gb/services/auditing-and-system-certification/ai-essentials-assurance-and-governance">
 <h4 class="anchored">
 <a href="https://www.tuvsud.com/en-gb/services/auditing-and-system-certification/ai-essentials-assurance-and-governance">TÜV SÜD AI Essentials / AI Essentials Plus</a>
 </h4>
@@ -871,7 +945,7 @@ TÜV SÜD
 </div>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Company" data-scope="Global" data-text="tuv-sud-lowrisk-mark tüv süd mark for low-risk ai systems certification scheme company active global global tüv süd munich, germany ai systems that fall outside the eu ai act's prohibited and high-risk classes third-party testing against application-specific test programs (e.g., energy efficiency, robustness, data handling, functional safety); test mark awarded scheme owner and certifier are the same body not confirmed  launched jul 2025  https://www.tuvsud.com/en/services/product-certification/ai-compliance-mark-for-low-risk-ai-systems https://www.tuvsud.com/en/services/product-certification/ai-compliance-mark-for-low-risk-ai-systems assa abloy entrance systems">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Company" data-scope="Global" data-text="tuv-sud-lowrisk-mark tüv süd mark for low-risk ai systems certification scheme company active global global tüv süd munich, germany ai systems that fall outside the eu ai act's prohibited and high-risk classes third-party testing against application-specific test programs (e.g., energy efficiency, robustness, data handling, functional safety); test mark awarded scheme owner and certifier are the same body not confirmed  launched jul 2025  https://www.tuvsud.com/en/services/product-certification/ai-compliance-mark-for-low-risk-ai-systems https://www.tuvsud.com/en/services/product-certification/ai-compliance-mark-for-low-risk-ai-systems assa abloy entrance systems">
 <h4 class="anchored">
 <a href="https://www.tuvsud.com/en/services/product-certification/ai-compliance-mark-for-low-risk-ai-systems">TÜV SÜD Mark for low-risk AI systems</a>
 </h4>
@@ -908,7 +982,7 @@ ASSA ABLOY Entrance Systems
 </div>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-scheme)" data-otype="Company" data-scope="EU" data-text="tuv-sud-ai-act-aoc tüv süd voluntary eu ai act attestation of conformity certification scheme company active eu eu (27 member states) tüv süd munich, germany ai systems/products against some or all of the eu ai act's general technical requirements voluntary assessment and certificate ahead of the legally required conformity procedure scheme owner and certifier are the same body (not a notified-body assessment) not confirmed  launched 25 nov 2025 does not replace notified-body conformity assessment where the ai act requires it. https://www.tuvsud.com/en/newsroom/press-releases/2025/november/new-tuev-sued-services-for-efficient-implementation-of-the-eu-ai-act https://www.tuvsud.com/en/services/technical-advisory/eu-ai-act-assessment">
+<article class="card aia f-item" style="--c:var(--c-scheme)" data-type="scheme" data-otype="Company" data-scope="EU" data-text="tuv-sud-ai-act-aoc tüv süd voluntary eu ai act attestation of conformity certification scheme company active eu eu (27 member states) tüv süd munich, germany ai systems/products against some or all of the eu ai act's general technical requirements voluntary assessment and certificate ahead of the legally required conformity procedure scheme owner and certifier are the same body (not a notified-body assessment) not confirmed  launched 25 nov 2025 does not replace notified-body conformity assessment where the ai act requires it. https://www.tuvsud.com/en/newsroom/press-releases/2025/november/new-tuev-sued-services-for-efficient-implementation-of-the-eu-ai-act https://www.tuvsud.com/en/services/technical-advisory/eu-ai-act-assessment">
 <h4 class="anchored">
 <a href="https://www.tuvsud.com/en/services/technical-advisory/eu-ai-act-assessment">TÜV SÜD voluntary EU AI Act Attestation of Conformity</a>
 </h4>
@@ -955,7 +1029,7 @@ ASSA ABLOY Entrance Systems
 <p>7 · Certifications held by people, not organizations: one signal of who is qualified to audit or govern AI.</p>
 </div>
 <div class="grid">
-<article class="card aia f-item" style="--c:var(--c-credential)" data-otype="Industry nonprofit" data-scope="Global" data-text="csa-taise csa trusted ai safety expert (taise) individual credential industry nonprofit active global global cloud security alliance (with northeastern university) seattle area, wa, us individuals who develop, deploy or govern ai systems (not specifically auditors) training plus exam (certificate) csa not confirmed  launched 22 oct 2025 positioned by csa as the ai counterpart to its ccsk cloud-security certificate. https://cloudsecurityalliance.org/blog/2025/10/22/introducing-taise-the-trusted-ai-safety-expert-certificate https://cloudsecurityalliance.org/education/taise">
+<article class="card aia f-item" style="--c:var(--c-credential)" data-type="people" data-otype="Industry nonprofit" data-scope="Global" data-text="csa-taise csa trusted ai safety expert (taise) individual credential industry nonprofit active global global cloud security alliance (with northeastern university) seattle area, wa, us individuals who develop, deploy or govern ai systems (not specifically auditors) training plus exam (certificate) csa not confirmed  launched 22 oct 2025 positioned by csa as the ai counterpart to its ccsk cloud-security certificate. https://cloudsecurityalliance.org/blog/2025/10/22/introducing-taise-the-trusted-ai-safety-expert-certificate https://cloudsecurityalliance.org/education/taise">
 <h4 class="anchored">
 <a href="https://cloudsecurityalliance.org/education/taise">CSA Trusted AI Safety Expert (TAISE)</a>
 </h4>
@@ -993,7 +1067,7 @@ ASSA ABLOY Entrance Systems
 <p class="note">Positioned by CSA as the AI counterpart to its CCSK cloud-security certificate.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-credential)" data-otype="Industry nonprofit" data-scope="Global" data-text="fhca forhumanity certified auditor (fhca) individual credential industry nonprofit active global global forhumanity us; forhumanity europe in france individual auditors, scheme by scheme (e.g., nyc bias audits) training and exam per forhumanity certification scheme forhumanity not confirmed   used by nyc local law 144 auditors as a stand-in for the credential the law doesn't require. https://www.gov.uk/ai-assurance-techniques/babl-ai-conducting-third-party-audits-for-automated-employment-decision-tools https://forhumanity.center/certifications/ babl ai lead auditors">
+<article class="card aia f-item" style="--c:var(--c-credential)" data-type="people" data-otype="Industry nonprofit" data-scope="Global" data-text="fhca forhumanity certified auditor (fhca) individual credential industry nonprofit active global global forhumanity us; forhumanity europe in france individual auditors, scheme by scheme (e.g., nyc bias audits) training and exam per forhumanity certification scheme forhumanity not confirmed   used by nyc local law 144 auditors as a stand-in for the credential the law doesn't require. https://www.gov.uk/ai-assurance-techniques/babl-ai-conducting-third-party-audits-for-automated-employment-decision-tools https://forhumanity.center/certifications/ babl ai lead auditors">
 <h4 class="anchored">
 <a href="https://forhumanity.center/certifications/">ForHumanity Certified Auditor (FHCA)</a>
 </h4>
@@ -1033,7 +1107,7 @@ BABL AI lead auditors
 <p class="note">Used by NYC Local Law 144 auditors as a stand-in for the credential the law doesn't require.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-credential)" data-otype="Industry nonprofit" data-scope="Global" data-text="iapp-aigp iapp artificial intelligence governance professional (aigp) individual credential industry nonprofit active global global iapp portsmouth, nh, us individual ai governance professionals (not specifically auditors) exam against a published body of knowledge (v2.1 from 2 feb 2026) iapp not confirmed  body of knowledge v2.1 effective 2 feb 2026  https://iapp.org/certify/body-of-knowledge-aigp https://iapp.org/certify/aigp/">
+<article class="card aia f-item" style="--c:var(--c-credential)" data-type="people" data-otype="Industry nonprofit" data-scope="Global" data-text="iapp-aigp iapp artificial intelligence governance professional (aigp) individual credential industry nonprofit active global global iapp portsmouth, nh, us individual ai governance professionals (not specifically auditors) exam against a published body of knowledge (v2.1 from 2 feb 2026) iapp not confirmed  body of knowledge v2.1 effective 2 feb 2026  https://iapp.org/certify/body-of-knowledge-aigp https://iapp.org/certify/aigp/">
 <h4 class="anchored">
 <a href="https://iapp.org/certify/aigp/">IAPP Artificial Intelligence Governance Professional (AIGP)</a>
 </h4>
@@ -1070,7 +1144,7 @@ BABL AI lead auditors
 </div>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-credential)" data-otype="Standards body" data-scope="Global" data-text="ieee-certifaied-pro ieee certifaied professional certification individual credential standards body active global global ieee standards association (ieee conformity assessment program) piscataway, nj, us (ieee sa) individuals applying the ieee ai ethics framework and methodology; prerequisite for ieee assessor roles application with verified ai work experience, training, and exam ieee ieee certifaied authorized assessor registry  restructured 2025-26 (grandfathering deadline jun 2026)  https://standards.ieee.org/products-programs/icap/ieee-certifaied/professional-certification/ https://standards.ieee.org/products-programs/icap/ieee-certifaied/professional-certification/">
+<article class="card aia f-item" style="--c:var(--c-credential)" data-type="people" data-otype="Standards body" data-scope="Global" data-text="ieee-certifaied-pro ieee certifaied professional certification individual credential standards body active global global ieee standards association (ieee conformity assessment program) piscataway, nj, us (ieee sa) individuals applying the ieee ai ethics framework and methodology; prerequisite for ieee assessor roles application with verified ai work experience, training, and exam ieee ieee certifaied authorized assessor registry  restructured 2025-26 (grandfathering deadline jun 2026)  https://standards.ieee.org/products-programs/icap/ieee-certifaied/professional-certification/ https://standards.ieee.org/products-programs/icap/ieee-certifaied/professional-certification/">
 <h4 class="anchored">
 <a href="https://standards.ieee.org/products-programs/icap/ieee-certifaied/professional-certification/">IEEE CertifAIEd Professional Certification</a>
 </h4>
@@ -1108,7 +1182,7 @@ BABL AI lead auditors
 ISACA
 <span>3 entries</span>
 </div>
-<article class="card aia f-item" style="--c:var(--c-credential)" data-otype="Professional association" data-scope="Global" data-text="isaca-aaia isaca advanced in ai audit (aaia) individual credential professional association active global global isaca schaumburg, il, us individual it auditors exam; requires an active cisa or a qualifying cia/cpa-type designation isaca not confirmed  launched may 2025 billed as the first advanced audit-specific ai credential. https://www.isaca.org/about-us/newsroom/press-releases/2025/isaca-launches-groundbreaking-advanced-in-ai-audit-aaia-certification https://www.isaca.org/credentialing/aaia">
+<article class="card aia f-item" style="--c:var(--c-credential)" data-type="people" data-otype="Professional association" data-scope="Global" data-text="isaca-aaia isaca advanced in ai audit (aaia) individual credential professional association active global global isaca schaumburg, il, us individual it auditors exam; requires an active cisa or a qualifying cia/cpa-type designation isaca not confirmed  launched may 2025 billed as the first advanced audit-specific ai credential. https://www.isaca.org/about-us/newsroom/press-releases/2025/isaca-launches-groundbreaking-advanced-in-ai-audit-aaia-certification https://www.isaca.org/credentialing/aaia">
 <h4 class="anchored">
 <a href="https://www.isaca.org/credentialing/aaia">ISACA Advanced in AI Audit (AAIA)</a>
 </h4>
@@ -1146,7 +1220,7 @@ ISACA
 <p class="note">Billed as the first advanced audit-specific AI credential.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-credential)" data-otype="Professional association" data-scope="Global" data-text="isaca-aair isaca advanced in ai risk (aair) individual credential professional association active global global isaca schaumburg, il, us individual it risk professionals (ai risk governance, lifecycle risk, risk program management) exam; requires it risk experience plus one of ~25 prerequisite certifications (e.g., crisc, cisa, cism, cissp) isaca not confirmed  launched 15 apr 2026  https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-advanced-in-ai-risk-aair-certification-to-equip-it-risk-professionals https://www.isaca.org/credentialing/aair">
+<article class="card aia f-item" style="--c:var(--c-credential)" data-type="people" data-otype="Professional association" data-scope="Global" data-text="isaca-aair isaca advanced in ai risk (aair) individual credential professional association active global global isaca schaumburg, il, us individual it risk professionals (ai risk governance, lifecycle risk, risk program management) exam; requires it risk experience plus one of ~25 prerequisite certifications (e.g., crisc, cisa, cism, cissp) isaca not confirmed  launched 15 apr 2026  https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-advanced-in-ai-risk-aair-certification-to-equip-it-risk-professionals https://www.isaca.org/credentialing/aair">
 <h4 class="anchored">
 <a href="https://www.isaca.org/credentialing/aair">ISACA Advanced in AI Risk (AAIR)</a>
 </h4>
@@ -1183,7 +1257,7 @@ ISACA
 </div>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-credential)" data-otype="Professional association" data-scope="Global" data-text="isaca-aaism isaca advanced in ai security management (aaism) individual credential professional association active global global isaca schaumburg, il, us individual security managers (ai governance, ai risk, ai technologies and controls) exam; requires an active cism or cissp isaca not confirmed  launched 19 aug 2025  https://www.isaca.org/about-us/newsroom/press-releases/2025/isaca-introduces-first-and-only-ai-centric-security-management-certification https://www.isaca.org/credentialing/aaism">
+<article class="card aia f-item" style="--c:var(--c-credential)" data-type="people" data-otype="Professional association" data-scope="Global" data-text="isaca-aaism isaca advanced in ai security management (aaism) individual credential professional association active global global isaca schaumburg, il, us individual security managers (ai governance, ai risk, ai technologies and controls) exam; requires an active cism or cissp isaca not confirmed  launched 19 aug 2025  https://www.isaca.org/about-us/newsroom/press-releases/2025/isaca-introduces-first-and-only-ai-centric-security-management-certification https://www.isaca.org/credentialing/aaism">
 <h4 class="anchored">
 <a href="https://www.isaca.org/credentialing/aaism">ISACA Advanced in AI Security Management (AAISM)</a>
 </h4>
@@ -1229,7 +1303,7 @@ ISACA
 <p>7 · Laws and government programs that require, reward or structure third-party checks.</p>
 </div>
 <div class="grid">
-<article class="card aia f-item" style="--c:var(--c-reg)" data-otype="Government" data-scope="US" data-text="ca-ivo california independent verification &amp; ai auditor registry (sb 813 / ab 1405) regulatory regime government enacted; not yet operational us - california us: california california government operations agency sacramento, ca, us ai systems and models (compliance with california law and standards) voluntary independent verification; audit 'relevant to, but not conclusive of' liability state registry with independence, transparency and recordkeeping requirements state ai auditor registry (forthcoming)  signed 9 sep 2026; auditor requirements begin 2029 neither bill mandates audits. https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/california-enacts-ai-auditor-registry-and-independent-verification-framework-sb-813-and-ab-1405 https://leginfo.legislature.ca.gov/faces/billtextclient.xhtml?bill_id=202520260sb813">
+<article class="card aia f-item" style="--c:var(--c-reg)" data-type="reg" data-otype="Government" data-scope="US" data-text="ca-ivo california independent verification &amp; ai auditor registry (sb 813 / ab 1405) regulatory regime government enacted; not yet operational us - california us: california california government operations agency sacramento, ca, us ai systems and models (compliance with california law and standards) voluntary independent verification; audit 'relevant to, but not conclusive of' liability state registry with independence, transparency and recordkeeping requirements state ai auditor registry (forthcoming)  signed 9 sep 2026; auditor requirements begin 2029 neither bill mandates audits. https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/california-enacts-ai-auditor-registry-and-independent-verification-framework-sb-813-and-ab-1405 https://leginfo.legislature.ca.gov/faces/billtextclient.xhtml?bill_id=202520260sb813">
 <h4 class="anchored">
 <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB813">California independent verification &amp; AI auditor registry (SB 813 / AB 1405)</a>
 </h4>
@@ -1263,7 +1337,7 @@ ISACA
 <p class="note">Neither bill mandates audits.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-reg)" data-otype="Government" data-scope="UK" data-text="uk-assurance uk trusted third-party ai assurance roadmap regulatory regime government policy development uk uk department for science, innovation and technology (dsit) london, uk (dsit) ai assurance providers (prospective) exploring professional certification or registration for ai assurance under development none yet  roadmap published 2025  https://www.gov.uk/government/publications/trusted-third-party-ai-assurance-roadmap/trusted-third-party-ai-assurance-roadmap https://www.gov.uk/government/publications/trusted-third-party-ai-assurance-roadmap/trusted-third-party-ai-assurance-roadmap">
+<article class="card aia f-item" style="--c:var(--c-reg)" data-type="reg" data-otype="Government" data-scope="UK" data-text="uk-assurance uk trusted third-party ai assurance roadmap regulatory regime government policy development uk uk department for science, innovation and technology (dsit) london, uk (dsit) ai assurance providers (prospective) exploring professional certification or registration for ai assurance under development none yet  roadmap published 2025  https://www.gov.uk/government/publications/trusted-third-party-ai-assurance-roadmap/trusted-third-party-ai-assurance-roadmap https://www.gov.uk/government/publications/trusted-third-party-ai-assurance-roadmap/trusted-third-party-ai-assurance-roadmap">
 <h4 class="anchored">
 <a href="https://www.gov.uk/government/publications/trusted-third-party-ai-assurance-roadmap/trusted-third-party-ai-assurance-roadmap">UK trusted third-party AI assurance roadmap</a>
 </h4>
@@ -1292,7 +1366,7 @@ ISACA
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-reg)" data-otype="Government" data-scope="EU" data-text="eu-ai-act-nb eu ai act notified bodies (third-party conformity assessment) regulatory regime government designations in progress eu eu (27 member states) european commission; national notifying authorities brussels, belgium (european commission) high-risk ai systems requiring third-party conformity assessment (e.g., biometrics, ai in regulated products) mandatory conformity assessment by notified body where required national notifying authorities designate; commission publishes nando database (european commission)  high-risk obligations: stand-alone 2 dec 2027; embedded in products 2 aug 2028 (ai omnibus, reg. 2026/1744) industry warns of too few notified bodies. https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-28">
+<article class="card aia f-item" style="--c:var(--c-reg)" data-type="reg" data-otype="Government" data-scope="EU" data-text="eu-ai-act-nb eu ai act notified bodies (third-party conformity assessment) regulatory regime government designations in progress eu eu (27 member states) european commission; national notifying authorities brussels, belgium (european commission) high-risk ai systems requiring third-party conformity assessment (e.g., biometrics, ai in regulated products) mandatory conformity assessment by notified body where required national notifying authorities designate; commission publishes nando database (european commission)  high-risk obligations: stand-alone 2 dec 2027; embedded in products 2 aug 2028 (ai omnibus, reg. 2026/1744) industry warns of too few notified bodies. https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-28">
 <h4 class="anchored">
 <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-28">EU AI Act notified bodies (third-party conformity assessment)</a>
 </h4>
@@ -1326,7 +1400,7 @@ ISACA
 <p class="note">Industry warns of too few notified bodies.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-reg)" data-otype="Government" data-scope="Other national" data-text="kr-ai-basic-act south korea ai basic act regulatory regime government in force south korea south korea ministry of science and ict (msit) south korea high-impact ai, generative ai and high-performance (frontier) ai affecting the korean market operator determination of high-impact status, impact assessments, safety measures; the law supports self-verification and certification by ai organizations not confirmed in this snapshot not confirmed  in force 22 jan 2026; enforcement decree amended 20 jul 2026 applies extraterritorially. first non-eu comprehensive ai law in this directory. https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways https://www.law.go.kr/lsw/eng/englsinfor.do?lsiseq=268543">
+<article class="card aia f-item" style="--c:var(--c-reg)" data-type="reg" data-otype="Government" data-scope="Other national" data-text="kr-ai-basic-act south korea ai basic act regulatory regime government in force south korea south korea ministry of science and ict (msit) south korea high-impact ai, generative ai and high-performance (frontier) ai affecting the korean market operator determination of high-impact status, impact assessments, safety measures; the law supports self-verification and certification by ai organizations not confirmed in this snapshot not confirmed  in force 22 jan 2026; enforcement decree amended 20 jul 2026 applies extraterritorially. first non-eu comprehensive ai law in this directory. https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways https://www.law.go.kr/lsw/eng/englsinfor.do?lsiseq=268543">
 <h4 class="anchored">
 <a href="https://www.law.go.kr/LSW/eng/engLsInfoR.do?lsiSeq=268543">South Korea AI Basic Act</a>
 </h4>
@@ -1360,7 +1434,7 @@ ISACA
 <p class="note">Applies extraterritorially. First non-EU comprehensive AI law in this directory.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-reg)" data-otype="Government" data-scope="US" data-text="nyc-ll144 nyc local law 144 bias audits regulatory regime government in force us - new york city us: new york city nyc department of consumer and worker protection (dcwp) new york, ny, us automated employment decision tools used in hiring and promotion mandatory annual independent bias audit; summary of results published online independence required, but no credential, accreditation or registry for auditors none (employers post audit summaries on their own websites)  enforced since 2023 the law is silent on auditor expertise, so in practice anyone independent can act as auditor. https://www.dlapiper.com/en/insights/publications/2026/01/critical-audit-of-nyc-ai-hiring-law-signals-increased-risk-for-employers https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page">
+<article class="card aia f-item" style="--c:var(--c-reg)" data-type="reg" data-otype="Government" data-scope="US" data-text="nyc-ll144 nyc local law 144 bias audits regulatory regime government in force us - new york city us: new york city nyc department of consumer and worker protection (dcwp) new york, ny, us automated employment decision tools used in hiring and promotion mandatory annual independent bias audit; summary of results published online independence required, but no credential, accreditation or registry for auditors none (employers post audit summaries on their own websites)  enforced since 2023 the law is silent on auditor expertise, so in practice anyone independent can act as auditor. https://www.dlapiper.com/en/insights/publications/2026/01/critical-audit-of-nyc-ai-hiring-law-signals-increased-risk-for-employers https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page">
 <h4 class="anchored">
 <a href="https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page">NYC Local Law 144 bias audits</a>
 </h4>
@@ -1394,7 +1468,7 @@ ISACA
 <p class="note">The law is silent on auditor expertise, so in practice anyone independent can act as auditor.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-reg)" data-otype="Government" data-scope="US" data-text="co-sb26-189 colorado sb 26-189 (automated decision-making law) regulatory regime government enacted us - colorado us: colorado state of colorado (attorney general enforces) denver, co, us automated decision-making technology that materially influences consequential decisions notice, explanation and consumer-recourse duties; no third-party audit none none  signed 14 may 2026; effective 1 jan 2027 removed the 2024 law's safe harbor for following the nist ai rmf or iso/iec 42001: a step away from rewarding certification. enforcement is affected by pending federal litigation and rulemaking. https://natlawreview.com/article/colorados-sb-26-189-understanding-new-automated-decision-making-technology-law https://leg.colorado.gov/bills/sb26-189">
+<article class="card aia f-item" style="--c:var(--c-reg)" data-type="reg" data-otype="Government" data-scope="US" data-text="co-sb26-189 colorado sb 26-189 (automated decision-making law) regulatory regime government enacted us - colorado us: colorado state of colorado (attorney general enforces) denver, co, us automated decision-making technology that materially influences consequential decisions notice, explanation and consumer-recourse duties; no third-party audit none none  signed 14 may 2026; effective 1 jan 2027 removed the 2024 law's safe harbor for following the nist ai rmf or iso/iec 42001: a step away from rewarding certification. enforcement is affected by pending federal litigation and rulemaking. https://natlawreview.com/article/colorados-sb-26-189-understanding-new-automated-decision-making-technology-law https://leg.colorado.gov/bills/sb26-189">
 <h4 class="anchored">
 <a href="https://leg.colorado.gov/bills/sb26-189">Colorado SB 26-189 (automated decision-making law)</a>
 </h4>
@@ -1428,7 +1502,7 @@ ISACA
 <p class="note">Removed the 2024 law's safe harbor for following the NIST AI RMF or ISO/IEC 42001: a step away from rewarding certification. Enforcement is affected by pending federal litigation and rulemaking.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-reg)" data-otype="Government" data-scope="US" data-text="il-aisma illinois ai safety measures act (sb 315) audits regulatory regime government enacted us - illinois us: illinois state of illinois springfield, il, us large frontier developers (> $500m annual revenue) mandatory annual independent third-party compliance audit auditors must demonstrate frontier-ai safety expertise; no registry none  signed 6 jul 2026; effective 1 jan 2027; audits from 1 jan 2028 first us mandate for third-party audits of frontier developers. https://www.mofo.com/resources/insights/260715-illinois-raises-the-bar-on-frontier-ai-what-developers-need-to-know https://ilga.gov/ftp/legislation/104/billstatus/html/10400sb0315.html">
+<article class="card aia f-item" style="--c:var(--c-reg)" data-type="reg" data-otype="Government" data-scope="US" data-text="il-aisma illinois ai safety measures act (sb 315) audits regulatory regime government enacted us - illinois us: illinois state of illinois springfield, il, us large frontier developers (> $500m annual revenue) mandatory annual independent third-party compliance audit auditors must demonstrate frontier-ai safety expertise; no registry none  signed 6 jul 2026; effective 1 jan 2027; audits from 1 jan 2028 first us mandate for third-party audits of frontier developers. https://www.mofo.com/resources/insights/260715-illinois-raises-the-bar-on-frontier-ai-what-developers-need-to-know https://ilga.gov/ftp/legislation/104/billstatus/html/10400sb0315.html">
 <h4 class="anchored">
 <a href="https://ilga.gov/ftp/legislation/104/BillStatus/HTML/10400SB0315.html">Illinois AI Safety Measures Act (SB 315) audits</a>
 </h4>
@@ -1470,7 +1544,7 @@ ISACA
 <p>4 · Standards for auditors, audit frameworks, standard-setting bodies and verification databases.</p>
 </div>
 <div class="grid">
-<article class="card aia f-item" style="--c:var(--c-infra)" data-otype="Government" data-scope="Other national" data-text="de-bsi-a5 german bsi ai audit and assurance assessment architecture (a5) audit framework government consultation germany germany federal office for information security (bundesamt für sicherheit in der informationstechnik) bonn, germany trustworthy ai systems draft standardized framework for assessing trustworthy ai systems not yet defined none  draft published jul 2026; public consultation aug 2026 not the british standards institution, despite the same initials. https://www.usd.de/en/a5-bsi-audit-framework-trustworthy-ai/ https://www.bsi.bund.de/de/themen/unternehmen-und-organisationen/informationen-und-empfehlungen/kuenstliche-intelligenz/a5/a5_node.html">
+<article class="card aia f-item" style="--c:var(--c-infra)" data-type="infra" data-otype="Government" data-scope="Other national" data-text="de-bsi-a5 german bsi ai audit and assurance assessment architecture (a5) audit framework government consultation germany germany federal office for information security (bundesamt für sicherheit in der informationstechnik) bonn, germany trustworthy ai systems draft standardized framework for assessing trustworthy ai systems not yet defined none  draft published jul 2026; public consultation aug 2026 not the british standards institution, despite the same initials. https://www.usd.de/en/a5-bsi-audit-framework-trustworthy-ai/ https://www.bsi.bund.de/de/themen/unternehmen-und-organisationen/informationen-und-empfehlungen/kuenstliche-intelligenz/a5/a5_node.html">
 <h4 class="anchored">
 <a href="https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/A5/A5_node.html">German BSI AI Audit and Assurance Assessment Architecture (A5)</a>
 </h4>
@@ -1504,7 +1578,7 @@ ISACA
 <p class="note">Not the British Standards Institution, despite the same initials.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-infra)" data-otype="Industry consortium" data-scope="Global" data-text="safa standards authority for frontier ai (safa) standard-setting body industry consortium proposed global global google, openai and anthropic (reported) not yet announced frontier ai models planned common safety standards and benchmark testing; self-regulatory, without government oversight not yet announced none yet  reported sep 2026; launch targeted for end of 2026 or early 2027 tentative name. membership, powers and standards have not been publicly announced. https://www.bankinfosecurity.com/google-openai-anthropic-plan-frontier-ai-standards-body-a-32926 ">
+<article class="card aia f-item" style="--c:var(--c-infra)" data-type="infra" data-otype="Industry consortium" data-scope="Global" data-text="safa standards authority for frontier ai (safa) standard-setting body industry consortium proposed global global google, openai and anthropic (reported) not yet announced frontier ai models planned common safety standards and benchmark testing; self-regulatory, without government oversight not yet announced none yet  reported sep 2026; launch targeted for end of 2026 or early 2027 tentative name. membership, powers and standards have not been publicly announced. https://www.bankinfosecurity.com/google-openai-anthropic-plan-frontier-ai-standards-body-a-32926 ">
 <h4 class="anchored">
 <a href="https://www.bankinfosecurity.com/google-openai-anthropic-plan-frontier-ai-standards-body-a-32926">Standards Authority for Frontier AI (SAFA)</a>
 </h4>
@@ -1534,7 +1608,7 @@ ISACA
 <p class="note">Tentative name. Membership, powers and standards have not been publicly announced.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-infra)" data-otype="Accreditation network" data-scope="Global" data-text="iaf-certsearch iaf certsearch registry / database accreditation network active global global international accreditation forum operator in transition (see notes) verifies accredited management-system certificates   iaf certsearch https://support.iafcertsearch.org/iaf-certsearch-faq/iaf-certsearch-faq/general launched 2019; api for bulk verification the iaf ceased operations on 1 jan 2026 and was replaced by the global accreditation cooperation (merged with ilac). certsearch still hosts the iso survey; confirm the current operator before citing. https://www.iso.org/the-iso-survey.html https://www.iafcertsearch.org/">
+<article class="card aia f-item" style="--c:var(--c-infra)" data-type="infra" data-otype="Accreditation network" data-scope="Global" data-text="iaf-certsearch iaf certsearch registry / database accreditation network active global global international accreditation forum operator in transition (see notes) verifies accredited management-system certificates   iaf certsearch https://support.iafcertsearch.org/iaf-certsearch-faq/iaf-certsearch-faq/general launched 2019; api for bulk verification the iaf ceased operations on 1 jan 2026 and was replaced by the global accreditation cooperation (merged with ilac). certsearch still hosts the iso survey; confirm the current operator before citing. https://www.iso.org/the-iso-survey.html https://www.iafcertsearch.org/">
 <h4 class="anchored">
 <a href="https://www.iafcertsearch.org/">IAF CertSearch</a>
 </h4>
@@ -1566,7 +1640,7 @@ ISACA
 <p class="note">The IAF ceased operations on 1 Jan 2026 and was replaced by the Global Accreditation Cooperation (merged with ILAC). CertSearch still hosts the ISO Survey; confirm the current operator before citing.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-infra)" data-otype="Standards body" data-scope="Global" data-text="iso42006 iso/iec 42006:2025 auditor standard standards body published global global iso/iec geneva, switzerland (iso and iec) bodies that audit and certify iso/iec 42001 (adds to iso/iec 17021-1) accreditation criteria for certification bodies used by accreditation bodies   jul 2025  https://www.iso.org/standard/42006 https://www.iso.org/standard/42006">
+<article class="card aia f-item" style="--c:var(--c-infra)" data-type="infra" data-otype="Standards body" data-scope="Global" data-text="iso42006 iso/iec 42006:2025 auditor standard standards body published global global iso/iec geneva, switzerland (iso and iec) bodies that audit and certify iso/iec 42001 (adds to iso/iec 17021-1) accreditation criteria for certification bodies used by accreditation bodies   jul 2025  https://www.iso.org/standard/42006 https://www.iso.org/standard/42006">
 <h4 class="anchored">
 <a href="https://www.iso.org/standard/42006">ISO/IEC 42006:2025</a>
 </h4>
@@ -1601,7 +1675,7 @@ ISACA
 <p>2 · Other lists of providers; useful but mostly self-reported.</p>
 </div>
 <div class="grid">
-<article class="card aia f-item" style="--c:var(--c-dir)" data-otype="Industry nonprofit" data-scope="Global" data-text="iapp-vendors iapp ai governance vendor directory market directory industry nonprofit active global global iapp portsmouth, nh, us    iapp directory https://iapp.org/resources/ai-governance-vendor-directory  partly self-reported; a market map, not a register of qualified auditors. https://iapp.org/resources/ai-governance-vendor-directory https://iapp.org/resources/ai-governance-vendor-directory">
+<article class="card aia f-item" style="--c:var(--c-dir)" data-type="dir" data-otype="Industry nonprofit" data-scope="Global" data-text="iapp-vendors iapp ai governance vendor directory market directory industry nonprofit active global global iapp portsmouth, nh, us    iapp directory https://iapp.org/resources/ai-governance-vendor-directory  partly self-reported; a market map, not a register of qualified auditors. https://iapp.org/resources/ai-governance-vendor-directory https://iapp.org/resources/ai-governance-vendor-directory">
 <h4 class="anchored">
 <a href="https://iapp.org/resources/ai-governance-vendor-directory">IAPP AI Governance Vendor Directory</a>
 </h4>
@@ -1624,7 +1698,7 @@ ISACA
 <p class="note">Partly self-reported; a market map, not a register of qualified auditors.</p>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--c-dir)" data-otype="Company" data-scope="Global" data-text="soc2auditors soc2auditors.org framework pages market directory company active global global independent site not confirmed    framework pages listing firms by framework https://soc2auditors.org/frameworks/iso-42001/  closest existing cross-scheme directory found; lists 12 firms accredited to issue iso 42001 certificates in its directory. https://soc2auditors.org/frameworks/iso-42001/ https://soc2auditors.org/frameworks/iso-42001/">
+<article class="card aia f-item" style="--c:var(--c-dir)" data-type="dir" data-otype="Company" data-scope="Global" data-text="soc2auditors soc2auditors.org framework pages market directory company active global global independent site not confirmed    framework pages listing firms by framework https://soc2auditors.org/frameworks/iso-42001/  closest existing cross-scheme directory found; lists 12 firms accredited to issue iso 42001 certificates in its directory. https://soc2auditors.org/frameworks/iso-42001/ https://soc2auditors.org/frameworks/iso-42001/">
 <h4 class="anchored">
 <a href="https://soc2auditors.org/frameworks/iso-42001/">soc2auditors.org framework pages</a>
 </h4>
@@ -1650,39 +1724,146 @@ ISACA
 </div>
 </section>
 </div>
+<div class="cell-output-display">
+<section class="sec f-group" id="certifiers" style="--c:var(--aia-sky)">
+<div class="sechead">
+<h3 class="anchored">Certification bodies</h3>
+<p>4 · Organizations that issue certificates under a listed scheme, with their accreditation status.</p>
 </div>
+<p class="lede">Certification bodies drawn from accreditation bodies' published lists and the certifiers' own announcements. "Applicant" means the body is publicly listed as having applied for accreditation; it is not accredited. The list is not exhaustive, and listing is not an endorsement.</p>
+<div class="grid">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-type="certifiers" data-text="ares international certification co., ltd.  taiwan iso42001 applicant anab listed by anab as an applicant for iso/iec 42001 accreditation (anab list date 2025-11-11) https://anab.ansi.org/resource/applicants-management-systems-accreditation/ 2026-12-03 iso/iec 42001 ai management system certification">
+<h4 class="anchored">ARES International Certification Co., Ltd.</h4>
+<p class="sub">Taiwan</p>
+<div class="tags">
+<span class="tg proposed">Applicant</span>
 </div>
-<section id="firms" class="level2">
-<h2 class="anchored" data-anchor-id="firms">Firms</h2>
-<div class="lede">
-<p>Firms that IAPP’s <a href="https://iapp.org/resources/ai-governance-vendor-directory">AI Governance Vendor Directory</a> tags as “Assurance and auditing”, grouped by what each one actually does, based on its own website. A firm can have several roles. “No accreditation found” means none was found in the sources checked on that date; it is not proof that none exists. Listing is not an endorsement.</p>
+<details class="more">
+<summary>Details</summary>
+<dl class="facts">
+<dt>Schemes</dt>
+<dd>
+<span>
+<a href="https://www.iso.org/standard/42001">ISO/IEC 42001 AI management system certification</a>
+</span>
+</dd>
+<dt>Applied to</dt>
+<dd>ANAB</dd>
+<dt>Application</dt>
+<dd>
+Listed by ANAB as an applicant for ISO/IEC 42001 accreditation (ANAB list date 2025-11-11)
+ 
+<a href="https://anab.ansi.org/resource/applicants-management-systems-accreditation/">Source</a>
+</dd>
+<dt>Checked</dt>
+<dd>3 Dec 2026</dd>
+</dl>
+</details>
+</article>
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-type="certifiers" data-text="bsi https://www.bsigroup.com/ united kingdom iso42001 yes anab; ukas; rva iso/iec 42001: rva (bsi group the netherlands b.v., c122; scope annex, granted under iso/iec 42006); ukas (announced by ukas 2026-01-15); anab (announced by bsi 2026-03-10). dated steps are on the milestones page. https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/c122-sce.pdf 2026-12-03 iso/iec 42001 ai management system certification">
+<h4 class="anchored">
+<a href="https://www.bsigroup.com/">BSI</a>
+</h4>
+<p class="sub">United Kingdom</p>
+<div class="tags">
+<span class="tg live">Accredited</span>
 </div>
-<div data-filter-scope="">
-<div class="cell">
-<div class="cell-output-display no-overflow-x">
-<div class="controls">
-<input class="form-control f-q" type="search" placeholder="Search firms" aria-label="Search firms">
-<select class="form-select f-role" aria-label="Filter by role" style="max-width:260px">
-<option value="">Role: any</option>
-<option value="auditor">Auditor</option>
-<option value="certifier">Certifier</option>
-<option value="consulting">Consulting</option>
-<option value="tooling">Software</option>
-<option value="scheme_owner">Scheme owner</option>
-<option value="insurer">Insurer</option>
-<option value="other">Other</option>
-</select>
+<details class="more">
+<summary>Details</summary>
+<dl class="facts">
+<dt>Schemes</dt>
+<dd>
+<span>
+<a href="https://www.iso.org/standard/42001">ISO/IEC 42001 AI management system certification</a>
+</span>
+</dd>
+<dt>Accreditation body</dt>
+<dd>ANAB; UKAS; RvA</dd>
+<dt>Accreditation</dt>
+<dd>
+ISO/IEC 42001: RvA (BSI Group The Netherlands B.V., C122; scope annex, granted under ISO/IEC 42006); UKAS (announced by UKAS 2026-01-15); ANAB (announced by BSI 2026-03-10). Dated steps are on the Milestones page.
+ 
+<a href="https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/C122-sce.pdf">Source</a>
+</dd>
+<dt>Checked</dt>
+<dd>3 Dec 2026</dd>
+</dl>
+</details>
+</article>
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-type="certifiers" data-text="cbiz security &amp; compliance, llc  united states iso42001 applicant anab listed by anab as an applicant for iso/iec 42001 accreditation (anab list date 2026-01-08) https://anab.ansi.org/resource/applicants-management-systems-accreditation/ 2026-12-03 iso/iec 42001 ai management system certification">
+<h4 class="anchored">CBIZ Security &amp; Compliance, LLC</h4>
+<p class="sub">United States</p>
+<div class="tags">
+<span class="tg proposed">Applicant</span>
 </div>
-<p class="muted f-count" data-noun="firms"></p>
+<details class="more">
+<summary>Details</summary>
+<dl class="facts">
+<dt>Schemes</dt>
+<dd>
+<span>
+<a href="https://www.iso.org/standard/42001">ISO/IEC 42001 AI management system certification</a>
+</span>
+</dd>
+<dt>Applied to</dt>
+<dd>ANAB</dd>
+<dt>Application</dt>
+<dd>
+Listed by ANAB as an applicant for ISO/IEC 42001 accreditation (ANAB list date 2026-01-08)
+ 
+<a href="https://anab.ansi.org/resource/applicants-management-systems-accreditation/">Source</a>
+</dd>
+<dt>Checked</dt>
+<dd>3 Dec 2026</dd>
+</dl>
+</details>
+</article>
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-type="certifiers" data-text="tüv süd america inc.  united states iso42001 applicant anab listed by anab as an applicant for iso/iec 42001 accreditation (anab list date 2026-03-30) https://anab.ansi.org/resource/applicants-management-systems-accreditation/ 2026-12-03 iso/iec 42001 ai management system certification">
+<h4 class="anchored">TÜV SÜD America Inc.</h4>
+<p class="sub">United States</p>
+<div class="tags">
+<span class="tg proposed">Applicant</span>
+</div>
+<details class="more">
+<summary>Details</summary>
+<dl class="facts">
+<dt>Schemes</dt>
+<dd>
+<span>
+<a href="https://www.iso.org/standard/42001">ISO/IEC 42001 AI management system certification</a>
+</span>
+</dd>
+<dt>Applied to</dt>
+<dd>ANAB</dd>
+<dt>Application</dt>
+<dd>
+Listed by ANAB as an applicant for ISO/IEC 42001 accreditation (ANAB list date 2026-03-30)
+ 
+<a href="https://anab.ansi.org/resource/applicants-management-systems-accreditation/">Source</a>
+</dd>
+<dt>Checked</dt>
+<dd>3 Dec 2026</dd>
+</dl>
+</details>
+</article>
+</div>
+</section>
 </div>
 <div class="cell-output-display">
+<div class="f-group firms" id="firms">
+<h2 class="anchored">Firms</h2>
+<p class="lede">
+Firms that IAPP's 
+<a href="https://iapp.org/resources/ai-governance-vendor-directory">AI Governance Vendor Directory</a>
+ tags as "Assurance and auditing", grouped by what each one actually does, based on its own website. A firm can have several roles. "No accreditation found" means none was found in the sources checked on that date; it is not proof that none exists. Listing is not an endorsement.
+</p>
 <details class="sec f-group fgroup" id="firms-assess" style="--c:var(--aia-sky)">
 <summary class="sechead">
 <h3 class="anchored">Audit or certify clients</h3>
 <p>13 · Independently assess clients' AI and report findings, or issue a certificate or mark.</p>
 </summary>
 <div class="grid">
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|consulting|tooling" data-text="accedere https://accedere.io/ united states aa auditor; consulting; tooling none found no ai-specific accreditation found. csa lists it as a certified star auditor for cloud star (star for ai scope not stated); not an iso 42001 certification body. https://cloudsecurityalliance.org/star/certified-star-auditors/  listed by csa as a certified star auditor (cloud star; star for ai scope not stated) https://cloudsecurityalliance.org/star/certified-star-auditors/ ; for iso 42001 it offers 'consulting and certification audit assistance' and says 'consulting support does not replace the independent certification decision', which an independent certification body makes https://blog.accedere.io/iso-42001-audit/ ; also sells grc tool controllo 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|consulting|tooling" data-text="accedere https://accedere.io/ united states aa auditor; consulting; tooling none found no ai-specific accreditation found. csa lists it as a certified star auditor for cloud star (star for ai scope not stated); not an iso 42001 certification body. https://cloudsecurityalliance.org/star/certified-star-auditors/  listed by csa as a certified star auditor (cloud star; star for ai scope not stated) https://cloudsecurityalliance.org/star/certified-star-auditors/ ; for iso 42001 it offers 'consulting and certification audit assistance' and says 'consulting support does not replace the independent certification decision', which an independent certification body makes https://blog.accedere.io/iso-42001-audit/ ; also sells grc tool controllo 2026-12-02" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://accedere.io/">Accedere</a>
 </h4>
@@ -1711,7 +1892,7 @@ Listed by CSA as a Certified STAR Auditor (cloud STAR; STAR for AI scope not sta
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|consulting" data-text="algoviva https://www.algoviva.com south africa aa; ca; pc; te auditor; consulting none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://www.algoviva.com  services page lists algorithmic auditing, impact and risk assessment and 'independent verification' (ai assurance), plus ai governance advisory and digital-rights work; no laws or standards named https://www.algoviva.com/services 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|consulting" data-text="algoviva https://www.algoviva.com south africa aa; ca; pc; te auditor; consulting none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://www.algoviva.com  services page lists algorithmic auditing, impact and risk assessment and 'independent verification' (ai assurance), plus ai governance advisory and digital-rights work; no laws or standards named https://www.algoviva.com/services 2026-12-02" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://www.algoviva.com">AlgoViva</a>
 </h4>
@@ -1737,7 +1918,7 @@ Services page lists algorithmic auditing, impact and risk assessment and 'indepe
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|tooling" data-text="asenion https://www.fairly.ai/ canada aa; pc; te auditor; tooling none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://www.fairly.ai/ nyc-ll144 fairly ai (asenion's hr ai brand) offers independent hr ai bias audits under nyc ll144, plus compliance software (verify, witness, assess) https://www.fairly.ai/ 2026-12-02 nyc local law 144 bias audits">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|tooling" data-text="asenion https://www.fairly.ai/ canada aa; pc; te auditor; tooling none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://www.fairly.ai/ nyc-ll144 fairly ai (asenion's hr ai brand) offers independent hr ai bias audits under nyc ll144, plus compliance software (verify, witness, assess) https://www.fairly.ai/ 2026-12-02 nyc local law 144 bias audits" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://www.fairly.ai/">Asenion</a>
 </h4>
@@ -1769,7 +1950,7 @@ Fairly AI (Asenion's HR AI brand) offers independent HR AI bias audits under NYC
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|consulting" data-text="babl ai https://babl.ai/ united states aa; te auditor; consulting none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://babl.ai/ nyc-ll144 independent third-party assessments incl. nyc ll144 bias audits (brighthire, hackerrank cited) plus advisory and auditor training https://babl.ai/ 2026-12-02 nyc local law 144 bias audits">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|consulting" data-text="babl ai https://babl.ai/ united states aa; te auditor; consulting none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://babl.ai/ nyc-ll144 independent third-party assessments incl. nyc ll144 bias audits (brighthire, hackerrank cited) plus advisory and auditor training https://babl.ai/ 2026-12-02 nyc local law 144 bias audits" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://babl.ai/">BABL AI</a>
 </h4>
@@ -1801,7 +1982,7 @@ Independent third-party assessments incl. NYC LL144 bias audits (BrightHire, Hac
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling|certifier" data-text="cognitiveview https://cognitiveview.com united states aa; pc; te tooling; certifier none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://cognitiveview.com  governance platform mapping nist ai rmf, iso 42001, eu ai act, nyc ll144, colorado; issues its own 'agent assurance certificate' (criteria/accreditation not described) https://cognitiveview.com 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling|certifier" data-text="cognitiveview https://cognitiveview.com united states aa; pc; te tooling; certifier none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://cognitiveview.com  governance platform mapping nist ai rmf, iso 42001, eu ai act, nyc ll144, colorado; issues its own 'agent assurance certificate' (criteria/accreditation not described) https://cognitiveview.com 2026-12-02" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://cognitiveview.com">CognitiveView</a>
 </h4>
@@ -1827,7 +2008,7 @@ Governance platform mapping NIST AI RMF, ISO 42001, EU AI Act, NYC LL144, Colora
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor" data-text="eticas consulting https://eticas.ai/about-us/ spain aa auditor none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://eticas.ai/about-us/  'we audit ai systems for a living'; hundreds of ai audits/evaluations using an ai-assisted audit platform; separate non-profit eticas foundation https://eticas.ai/about-us/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor" data-text="eticas consulting https://eticas.ai/about-us/ spain aa auditor none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://eticas.ai/about-us/  'we audit ai systems for a living'; hundreds of ai audits/evaluations using an ai-assisted audit platform; separate non-profit eticas foundation https://eticas.ai/about-us/ 2026-12-02" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://eticas.ai/about-us/">Eticas consulting</a>
 </h4>
@@ -1852,7 +2033,7 @@ Governance platform mapping NIST AI RMF, ISO 42001, EU AI Act, NYC LL144, Colora
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="consulting|tooling|auditor" data-text="grc solutions https://grcsolutions.io/ united kingdom aa; ca consulting; tooling; auditor none found crest member and check assured provider (cybersecurity, not ai); not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://grcsolutions.io/  auditing services (iso 27001 internal audit, cyber essentials certification) plus tools, consultancy and iso 42001 training; no ai-specific certification or accreditation https://grcsolutions.io/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="consulting|tooling|auditor" data-text="grc solutions https://grcsolutions.io/ united kingdom aa; ca consulting; tooling; auditor none found crest member and check assured provider (cybersecurity, not ai); not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://grcsolutions.io/  auditing services (iso 27001 internal audit, cyber essentials certification) plus tools, consultancy and iso 42001 training; no ai-specific certification or accreditation https://grcsolutions.io/ 2026-12-02" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://grcsolutions.io/">GRC Solutions</a>
 </h4>
@@ -1879,7 +2060,7 @@ Auditing services (ISO 27001 internal audit, Cyber Essentials certification) plu
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor" data-text="idiro https://idiro.com/algorithmic-auditing/ ireland aa auditor none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://idiro.com/algorithmic-auditing/ nyc-ll144 runs nyc ll144 aedt bias audits as the independent party ('we run the audit', fixed $1,500 fee) https://idiro.com/aedt-audit/ ; also algorithmic audits per model and eu ai act services https://idiro.com/algorithmic-auditing/ 2026-12-02 nyc local law 144 bias audits">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor" data-text="idiro https://idiro.com/algorithmic-auditing/ ireland aa auditor none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://idiro.com/algorithmic-auditing/ nyc-ll144 runs nyc ll144 aedt bias audits as the independent party ('we run the audit', fixed $1,500 fee) https://idiro.com/aedt-audit/ ; also algorithmic audits per model and eu ai act services https://idiro.com/algorithmic-auditing/ 2026-12-02 nyc local law 144 bias audits" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://idiro.com/algorithmic-auditing/">Idiro</a>
 </h4>
@@ -1912,7 +2093,7 @@ Runs NYC LL144 AEDT bias audits as the independent party ('We run the audit', fi
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|consulting" data-text="meridian intelligence group inc. https://www.meridianintelligence.is united states aa; ca; pc; te auditor; consulting none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://www.meridianintelligence.is  forensic audits and readiness assessments against an unnamed 'governance standard', plus builds governance architecture and its own model stacks https://www.meridianintelligence.is 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|consulting" data-text="meridian intelligence group inc. https://www.meridianintelligence.is united states aa; ca; pc; te auditor; consulting none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://www.meridianintelligence.is  forensic audits and readiness assessments against an unnamed 'governance standard', plus builds governance architecture and its own model stacks https://www.meridianintelligence.is 2026-12-02" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://www.meridianintelligence.is">Meridian Intelligence Group Inc.</a>
 </h4>
@@ -1938,7 +2119,7 @@ Forensic audits and readiness assessments against an unnamed 'governance standar
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="certifier|auditor|consulting" data-text="nemko digital https://digital.nemko.com/ netherlands aa; ca; pc; te certifier; auditor; consulting none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://digital.nemko.com/  advisory (iso 42001 preparation) plus 'independent testing, assurance and certification'; runs its own ai trust mark evaluating ai against the eu ai act and iso 42001; no accreditation or notified-body status claimed https://digital.nemko.com/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="certifier|auditor|consulting" data-text="nemko digital https://digital.nemko.com/ netherlands aa; ca; pc; te certifier; auditor; consulting none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://digital.nemko.com/  advisory (iso 42001 preparation) plus 'independent testing, assurance and certification'; runs its own ai trust mark evaluating ai against the eu ai act and iso 42001; no accreditation or notified-body status claimed https://digital.nemko.com/ 2026-12-02" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://digital.nemko.com/">Nemko Digital</a>
 </h4>
@@ -1965,7 +2146,7 @@ Advisory (ISO 42001 preparation) plus 'independent testing, assurance and certif
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor" data-text="o'neil risk consulting &amp; algorithmic auditing https://orcaarisk.com/ united kingdom aa auditor none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://orcaarisk.com/ nyc-ll144 independent algorithmic audits and a bias audit service for nyc ll144 (vendors or employers); also hti-1 reporting support with duke; no accreditation https://orcaarisk.com/ 2026-12-02 nyc local law 144 bias audits">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor" data-text="o'neil risk consulting &amp; algorithmic auditing https://orcaarisk.com/ united kingdom aa auditor none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://orcaarisk.com/ nyc-ll144 independent algorithmic audits and a bias audit service for nyc ll144 (vendors or employers); also hti-1 reporting support with duke; no accreditation https://orcaarisk.com/ 2026-12-02 nyc local law 144 bias audits" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://orcaarisk.com/">O'Neil Risk Consulting &amp; Algorithmic Auditing</a>
 </h4>
@@ -1996,7 +2177,7 @@ Independent algorithmic audits and a Bias Audit service for NYC LL144 (vendors o
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|tooling" data-text="resaro https://resaro.ai/ global aa; ca; pc; te auditor; tooling yes ai verify foundation ai tester accreditation programme (ai tap) - accredited independent tester https://resaro.ai/  'independent ai testing and continuous validation' plus software (aip, asqi); 'accredited under the ai verify foundation's ai tester accreditation programme (ai tap)' https://resaro.ai/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|tooling" data-text="resaro https://resaro.ai/ global aa; ca; pc; te auditor; tooling yes ai verify foundation ai tester accreditation programme (ai tap) - accredited independent tester https://resaro.ai/  'independent ai testing and continuous validation' plus software (aip, asqi); 'accredited under the ai verify foundation's ai tester accreditation programme (ai tap)' https://resaro.ai/ 2026-12-02" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://resaro.ai/">Resaro</a>
 </h4>
@@ -2028,7 +2209,7 @@ AI Verify Foundation AI Tester Accreditation Programme (AI TAP) - accredited ind
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|consulting|tooling" data-text="trilateral https://trilateralresearch.com/ united kingdom aa; ca; pc; te auditor; consulting; tooling none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://trilateralresearch.com/  grc suite software plus experts who 'provide assurance, risk assessments, and compliance guidance' (eu ai act, uk gdpr); independence of assessments not stated https://trilateralresearch.com/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="auditor|consulting|tooling" data-text="trilateral https://trilateralresearch.com/ united kingdom aa; ca; pc; te auditor; consulting; tooling none found not on iso 42001 accredited-cb lists checked (atoro.io, soc2auditors.org); none claimed on site https://trilateralresearch.com/  grc suite software plus experts who 'provide assurance, risk assessments, and compliance guidance' (eu ai act, uk gdpr); independence of assessments not stated https://trilateralresearch.com/ 2026-12-02" data-type="firms-assess">
 <h4 class="anchored">
 <a href="https://trilateralresearch.com/">Trilateral</a>
 </h4>
@@ -2063,7 +2244,7 @@ GRC Suite software plus experts who 'provide assurance, risk assessments, and co
 <p>2 · Price AI risk from their own technical review and back it with insurance.</p>
 </summary>
 <div class="grid">
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="insurer" data-text="armilla.ai https://armilla.ai/ canada aa insurer none found lloyd's coverholder/mga (insurance authorisation, not ai assurance accreditation) https://armilla.ai/  ai liability insurance (lloyd's coverholder/mga) priced from technical review of each system; performance warranties; no certification scheme https://armilla.ai/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="insurer" data-text="armilla.ai https://armilla.ai/ canada aa insurer none found lloyd's coverholder/mga (insurance authorisation, not ai assurance accreditation) https://armilla.ai/  ai liability insurance (lloyd's coverholder/mga) priced from technical review of each system; performance warranties; no certification scheme https://armilla.ai/ 2026-12-02" data-type="firms-insure">
 <h4 class="anchored">
 <a href="https://armilla.ai/">Armilla.ai</a>
 </h4>
@@ -2088,7 +2269,7 @@ AI liability insurance (Lloyd's coverholder/MGA) priced from technical review of
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="insurer" data-text="munich re https://www.munichre.com/en.html united states aa insurer none found insurer; no ai assurance accreditation applies https://www.munichre.com/en.html  aisure insurance and insurance-backed ai performance warranties; munich re analyses the ai system to price the risk https://www.munichre.com/en/solutions/for-industry-clients/insure-ai.html 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="insurer" data-text="munich re https://www.munichre.com/en.html united states aa insurer none found insurer; no ai assurance accreditation applies https://www.munichre.com/en.html  aisure insurance and insurance-backed ai performance warranties; munich re analyses the ai system to price the risk https://www.munichre.com/en/solutions/for-industry-clients/insure-ai.html 2026-12-02" data-type="firms-insure">
 <h4 class="anchored">
 <a href="https://www.munichre.com/en.html">Munich RE</a>
 </h4>
@@ -2121,7 +2302,7 @@ aiSure insurance and insurance-backed AI performance warranties; Munich Re analy
 <p>2 · Publish audit criteria or frameworks that others assess against.</p>
 </summary>
 <div class="grid">
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="scheme_owner" data-text="forhumanity https://forhumanity.center/independent-audit-of-ai-systems/ united states aa scheme_owner n/a does not assess clients  fhca; forhumanity-core-aaa; forhumanity-eu-ai-act; forhumanity-other writes audit criteria and licenses them to outside auditors; 'the auditor remains liable for the final report' - forhumanity does not perform audits itself https://forhumanity.center/independent-audit-of-ai-systems/ 2026-12-02 forhumanity certified auditor (fhca) forhumanity core aaa system governance forhumanity eu ai act certification schemes forhumanity privacy, online-safety and other schemes">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="scheme_owner" data-text="forhumanity https://forhumanity.center/independent-audit-of-ai-systems/ united states aa scheme_owner n/a does not assess clients  fhca; forhumanity-core-aaa; forhumanity-eu-ai-act; forhumanity-other writes audit criteria and licenses them to outside auditors; 'the auditor remains liable for the final report' - forhumanity does not perform audits itself https://forhumanity.center/independent-audit-of-ai-systems/ 2026-12-02 forhumanity certified auditor (fhca) forhumanity core aaa system governance forhumanity eu ai act certification schemes forhumanity privacy, online-safety and other schemes" data-type="firms-criteria">
 <h4 class="anchored">
 <a href="https://forhumanity.center/independent-audit-of-ai-systems/">ForHumanity</a>
 </h4>
@@ -2163,7 +2344,7 @@ Writes audit criteria and licenses them to outside auditors; 'The Auditor remain
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="scheme_owner" data-text="judgment assurance institute https://judgmentassurance.com united states aa; pc scheme_owner n/a does not assess clients   llc publishing its own framework (ja minimum control standard, maturity model, assessment &amp; evidence guide, underwriting questionnaire) for regulators, auditors and insurers; does not say who assesses https://judgmentassurance.com 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="scheme_owner" data-text="judgment assurance institute https://judgmentassurance.com united states aa; pc scheme_owner n/a does not assess clients   llc publishing its own framework (ja minimum control standard, maturity model, assessment &amp; evidence guide, underwriting questionnaire) for regulators, auditors and insurers; does not say who assesses https://judgmentassurance.com 2026-12-02" data-type="firms-criteria">
 <h4 class="anchored">
 <a href="https://judgmentassurance.com">Judgment Assurance Institute</a>
 </h4>
@@ -2195,7 +2376,7 @@ LLC publishing its own framework (JA Minimum Control Standard, Maturity Model, A
 <p>35 · Help organizations get ready for assessment; they do not assess clients themselves.</p>
 </summary>
 <div class="grid">
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="2021.ai https://2021.ai/ denmark aa; pc; te tooling n/a does not assess clients   compliance software (grace): classifies use cases by eu ai act risk tier, keeps audit trails/evidence; no notified-body, certification or auditor claim. https://2021.ai/products/grace-governance 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="2021.ai https://2021.ai/ denmark aa; pc; te tooling n/a does not assess clients   compliance software (grace): classifies use cases by eu ai act risk tier, keeps audit trails/evidence; no notified-body, certification or auditor claim. https://2021.ai/products/grace-governance 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://2021.ai/">2021.ai</a>
 </h4>
@@ -2219,7 +2400,7 @@ Compliance software (GRACE): classifies use cases by EU AI Act risk tier, keeps 
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling|consulting" data-text="ai &amp; partners https://www.ai-and-partners.com/ netherlands aa; pc; te tooling; consulting n/a does not assess clients   ai governance platform plus eu ai act/iso 42001 advisory; no third-party audit or certification claim https://www.ai-and-partners.com/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling|consulting" data-text="ai &amp; partners https://www.ai-and-partners.com/ netherlands aa; pc; te tooling; consulting n/a does not assess clients   ai governance platform plus eu ai act/iso 42001 advisory; no third-party audit or certification claim https://www.ai-and-partners.com/ 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://www.ai-and-partners.com/">AI &amp; Partners</a>
 </h4>
@@ -2244,7 +2425,7 @@ AI governance platform plus EU AI Act/ISO 42001 advisory; no third-party audit o
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling|consulting" data-text="ai assurance limited https://aiassurance.institute united kingdom aa; ca; pc; te tooling; consulting n/a does not assess clients   platforms and training for eu ai act, iso 42001, iso 42005, en 18286; no audit/certification claim https://aiassurance.institute 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling|consulting" data-text="ai assurance limited https://aiassurance.institute united kingdom aa; ca; pc; te tooling; consulting n/a does not assess clients   platforms and training for eu ai act, iso 42001, iso 42005, en 18286; no audit/certification claim https://aiassurance.institute 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://aiassurance.institute">AI Assurance Limited</a>
 </h4>
@@ -2269,7 +2450,7 @@ Platforms and training for EU AI Act, ISO 42001, ISO 42005, EN 18286; no audit/c
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling|consulting" data-text="ai guardian https://www.aiguardianapp.com/product united states aa; ca; pc; te tooling; consulting n/a does not assess clients   governance platform plus advisory; maps to nist ai rmf, iso 42001, hitrust; own 'ai trust credential' is a self-generated snapshot, not certification https://www.aiguardianapp.com/product 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling|consulting" data-text="ai guardian https://www.aiguardianapp.com/product united states aa; ca; pc; te tooling; consulting n/a does not assess clients   governance platform plus advisory; maps to nist ai rmf, iso 42001, hitrust; own 'ai trust credential' is a self-generated snapshot, not certification https://www.aiguardianapp.com/product 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://www.aiguardianapp.com/product">AI Guardian</a>
 </h4>
@@ -2294,7 +2475,7 @@ Governance platform plus advisory; maps to NIST AI RMF, ISO 42001, HITRUST; own 
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="other" data-text="aiaudit.org https://aiaudit.org/ germany aa other n/a does not assess clients   volunteer research cooperative designing audit methods; trial audits of 11 health ais for itu/who fg-ai4h; no commercial assurance or schemes https://aiaudit.org/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="other" data-text="aiaudit.org https://aiaudit.org/ germany aa other n/a does not assess clients   volunteer research cooperative designing audit methods; trial audits of 11 health ais for itu/who fg-ai4h; no commercial assurance or schemes https://aiaudit.org/ 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://aiaudit.org/">aiaudit.org</a>
 </h4>
@@ -2318,7 +2499,7 @@ Volunteer research cooperative designing audit methods; trial audits of 11 healt
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="consulting" data-text="aiethix from securys https://www.aiethix.com united kingdom aa; ca; pc; te consulting n/a does not assess clients   consulting/advisory (ai governance, supplier assessment); no independent audit or certification claim https://www.aiethix.com 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="consulting" data-text="aiethix from securys https://www.aiethix.com united kingdom aa; ca; pc; te consulting n/a does not assess clients   consulting/advisory (ai governance, supplier assessment); no independent audit or certification claim https://www.aiethix.com 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://www.aiethix.com">aiEthix from Securys</a>
 </h4>
@@ -2342,7 +2523,7 @@ Consulting/advisory (AI governance, supplier assessment); no independent audit o
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="anove international https://www.anove.ai/ netherlands aa; ca; pc; te tooling n/a does not assess clients   compliance automation software mapping iso 27001/42001, eu ai act, dora, nis2; 'get audit-ready' https://www.anove.ai/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="anove international https://www.anove.ai/ netherlands aa; ca; pc; te tooling n/a does not assess clients   compliance automation software mapping iso 27001/42001, eu ai act, dora, nis2; 'get audit-ready' https://www.anove.ai/ 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://www.anove.ai/">Anove International</a>
 </h4>
@@ -2366,7 +2547,7 @@ Compliance automation software mapping ISO 27001/42001, EU AI Act, DORA, NIS2; '
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="breeple.ai https://breeple.ai/ australia aa; pc; te tooling n/a does not assess clients   'breeple.ai is a software-only enterprise' and 'not a consultancy'; agentic rai blueprint maps eu ai act, iso 42001, nist ai rmf https://www.breeple.ai/contact 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="breeple.ai https://breeple.ai/ australia aa; pc; te tooling n/a does not assess clients   'breeple.ai is a software-only enterprise' and 'not a consultancy'; agentic rai blueprint maps eu ai act, iso 42001, nist ai rmf https://www.breeple.ai/contact 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://breeple.ai/">Breeple.ai</a>
 </h4>
@@ -2390,7 +2571,7 @@ Compliance automation software mapping ISO 27001/42001, EU AI Act, DORA, NIS2; '
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="compliora https://compliora.co mexico aa; pc tooling n/a does not assess clients   software wizard documenting ai-assisted decisions; laws are analysis targets; no audit claim https://compliora.co 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="compliora https://compliora.co mexico aa; pc tooling n/a does not assess clients   software wizard documenting ai-assisted decisions; laws are analysis targets; no audit claim https://compliora.co 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://compliora.co">Compliora</a>
 </h4>
@@ -2414,7 +2595,7 @@ Software wizard documenting AI-assisted decisions; laws are analysis targets; no
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="complyedge https://complyedge.io spain aa; te tooling n/a does not assess clients   'compliance tooling, not legal advice'; evidence 'ready for your auditor'; own 'enforcement seal' drawn from its own data https://complyedge.io 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="complyedge https://complyedge.io spain aa; te tooling n/a does not assess clients   'compliance tooling, not legal advice'; evidence 'ready for your auditor'; own 'enforcement seal' drawn from its own data https://complyedge.io 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://complyedge.io">ComplyEdge</a>
 </h4>
@@ -2438,7 +2619,7 @@ Software wizard documenting AI-assisted decisions; laws are analysis targets; no
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="cranium ai https://www.cranium.ai united states aa; pc; te tooling n/a does not assess clients   ai security/governance platform with 'audit-ready attestation' feature; maps to nist ai rmf, eu ai act, iso; partner of a-lign https://www.cranium.ai 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="cranium ai https://www.cranium.ai united states aa; pc; te tooling n/a does not assess clients   ai security/governance platform with 'audit-ready attestation' feature; maps to nist ai rmf, eu ai act, iso; partner of a-lign https://www.cranium.ai 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://www.cranium.ai">Cranium AI</a>
 </h4>
@@ -2462,7 +2643,7 @@ AI security/governance platform with 'audit-ready attestation' feature; maps to 
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="diiac ltd https://diiac.io united kingdom aa; pc tooling n/a does not assess clients   decision-governance software; site states 'diiac is not a regulatory certification service' https://diiac.io 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="diiac ltd https://diiac.io united kingdom aa; pc tooling n/a does not assess clients   decision-governance software; site states 'diiac is not a regulatory certification service' https://diiac.io 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://diiac.io">DIIaC Ltd</a>
 </h4>
@@ -2486,7 +2667,7 @@ Decision-governance software; site states 'DIIaC is not a regulatory certificati
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="extended systems intelligence https://xtendedsystems.com/ united states aa; pc; te tooling n/a does not assess clients   agentic-ai infrastructure software; no audit, assessment or compliance claim https://xtendedsystems.com/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="extended systems intelligence https://xtendedsystems.com/ united states aa; pc; te tooling n/a does not assess clients   agentic-ai infrastructure software; no audit, assessment or compliance claim https://xtendedsystems.com/ 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://xtendedsystems.com/">Extended Systems Intelligence</a>
 </h4>
@@ -2510,7 +2691,7 @@ Agentic-AI infrastructure software; no audit, assessment or compliance claim
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="holistic ai https://holisticai.com/ united kingdom aa tooling n/a does not assess clients  nyc-ll144 now a governance platform; its ll144 page says 'holistic ai supports analysis and documentation. you may still need a third-party auditor to sign off' https://www.holisticai.com/nyc-bias-audit 2026-12-02 nyc local law 144 bias audits">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="holistic ai https://holisticai.com/ united kingdom aa tooling n/a does not assess clients  nyc-ll144 now a governance platform; its ll144 page says 'holistic ai supports analysis and documentation. you may still need a third-party auditor to sign off' https://www.holisticai.com/nyc-bias-audit 2026-12-02 nyc local law 144 bias audits" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://holisticai.com/">Holistic AI</a>
 </h4>
@@ -2540,7 +2721,7 @@ Now a governance platform; its LL144 page says 'Holistic AI supports analysis an
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="hounddog.ai https://hounddog.ai/ united states aa; te tooling n/a does not assess clients   privacy code-scanning software; no audit or assessment of clients' ai https://hounddog.ai/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="hounddog.ai https://hounddog.ai/ united states aa; te tooling n/a does not assess clients   privacy code-scanning software; no audit or assessment of clients' ai https://hounddog.ai/ 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://hounddog.ai/">HoundDog.ai</a>
 </h4>
@@ -2564,7 +2745,7 @@ Privacy code-scanning software; no audit or assessment of clients' AI
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="itmethods inc. https://itmethods.com canada aa; pc; te tooling n/a does not assess clients   agentic-ai platforms operated as managed services; evidence for clients' own auditors; soc 2 covers its own platform https://itmethods.com 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="itmethods inc. https://itmethods.com canada aa; pc; te tooling n/a does not assess clients   agentic-ai platforms operated as managed services; evidence for clients' own auditors; soc 2 covers its own platform https://itmethods.com 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://itmethods.com">iTmethods Inc.</a>
 </h4>
@@ -2588,7 +2769,7 @@ Agentic-AI platforms operated as managed services; evidence for clients' own aud
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="consulting|tooling" data-text="komplyai https://www.komplyai.com australia aa; pc; te consulting; tooling n/a does not assess clients   'services and technology in one'; ai grc services and software; no third-party audit claim, no schemes named https://www.komplyai.com 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="consulting|tooling" data-text="komplyai https://www.komplyai.com australia aa; pc; te consulting; tooling n/a does not assess clients   'services and technology in one'; ai grc services and software; no third-party audit claim, no schemes named https://www.komplyai.com 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://www.komplyai.com">KomplyAi</a>
 </h4>
@@ -2613,7 +2794,7 @@ Agentic-AI platforms operated as managed services; evidence for clients' own aud
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling|consulting" data-text="latticeflow ai https://latticeflow.ai/ switzerland aa; pc; te tooling; consulting n/a does not assess clients   ai governance/evaluation platform plus managed service; co-developed compl-ai eu ai act evaluation; no certification or accreditation https://latticeflow.ai/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling|consulting" data-text="latticeflow ai https://latticeflow.ai/ switzerland aa; pc; te tooling; consulting n/a does not assess clients   ai governance/evaluation platform plus managed service; co-developed compl-ai eu ai act evaluation; no certification or accreditation https://latticeflow.ai/ 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://latticeflow.ai/">LatticeFlow AI</a>
 </h4>
@@ -2638,7 +2819,7 @@ AI governance/evaluation platform plus managed service; co-developed COMPL-AI EU
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="consulting" data-text="mindxo https://www.mind-xo.com/ united arab emirates aa; ca; pc; te consulting n/a does not assess clients   advisory practice ('independent ai governance and risk management practice'); signed 'ai risk posture assessment' dossier, not a third-party audit; free open-source tools https://www.mind-xo.com/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="consulting" data-text="mindxo https://www.mind-xo.com/ united arab emirates aa; ca; pc; te consulting n/a does not assess clients   advisory practice ('independent ai governance and risk management practice'); signed 'ai risk posture assessment' dossier, not a third-party audit; free open-source tools https://www.mind-xo.com/ 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://www.mind-xo.com/">MindXO</a>
 </h4>
@@ -2662,7 +2843,7 @@ Advisory practice ('independent AI governance and risk management practice'); si
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="mine https://mineos.ai/platforms/ai-governance united states aa; ca; pc; te tooling n/a does not assess clients   mineos governance platform with built-in eu ai act, iso 42001, nist workflows https://mineos.ai/platforms/ai-governance 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="mine https://mineos.ai/platforms/ai-governance united states aa; ca; pc; te tooling n/a does not assess clients   mineos governance platform with built-in eu ai act, iso 42001, nist workflows https://mineos.ai/platforms/ai-governance 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://mineos.ai/platforms/ai-governance">Mine</a>
 </h4>
@@ -2686,7 +2867,7 @@ MineOS governance platform with built-in EU AI Act, ISO 42001, NIST workflows
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="monitaur https://www.monitaur.ai united states aa; pc; te tooling n/a does not assess clients   model governance software; validation 'for external auditors'; soc 2 covers its own controls https://www.monitaur.ai 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="monitaur https://www.monitaur.ai united states aa; pc; te tooling n/a does not assess clients   model governance software; validation 'for external auditors'; soc 2 covers its own controls https://www.monitaur.ai 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://www.monitaur.ai">Monitaur</a>
 </h4>
@@ -2710,7 +2891,7 @@ Model governance software; validation 'for external auditors'; SOC 2 covers its 
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="montro https://montro.io ireland aa; ca; pc; te tooling n/a does not assess clients   third-party and ai register software supporting dora, nis2, eu ai act, iso 42001 records https://montro.io 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="montro https://montro.io ireland aa; ca; pc; te tooling n/a does not assess clients   third-party and ai register software supporting dora, nis2, eu ai act, iso 42001 records https://montro.io 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://montro.io">Montro</a>
 </h4>
@@ -2734,7 +2915,7 @@ Third-party and AI register software supporting DORA, NIS2, EU AI Act, ISO 42001
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="noetik governance limited https://preexec.tech/ united kingdom aa; pc tooling n/a does not assess clients   preexec pre-execution policy gate software; 'responsibility for the compliance of the overall system remains with its operator'; no audit service https://preexec.tech/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="noetik governance limited https://preexec.tech/ united kingdom aa; pc tooling n/a does not assess clients   preexec pre-execution policy gate software; 'responsibility for the compliance of the overall system remains with its operator'; no audit service https://preexec.tech/ 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://preexec.tech/">Noetik Governance Limited</a>
 </h4>
@@ -2758,7 +2939,7 @@ PREEXEC pre-execution policy gate software; 'Responsibility for the compliance o
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="preflight ai https://getpreflightai.com united states aa; ca; pc; te tooling n/a does not assess clients   self-executing ai readiness and governance diagnostic platform aligned to nist ai rmf, iso 42001, eu ai act (press release jun 2026) https://www.einpresswire.com/article/917112542/preflight-ai-launches-founding-pilot-program-as-ai-governance-pressure-mounts 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="preflight ai https://getpreflightai.com united states aa; ca; pc; te tooling n/a does not assess clients   self-executing ai readiness and governance diagnostic platform aligned to nist ai rmf, iso 42001, eu ai act (press release jun 2026) https://www.einpresswire.com/article/917112542/preflight-ai-launches-founding-pilot-program-as-ai-governance-pressure-mounts 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://getpreflightai.com">PreFlight AI</a>
 </h4>
@@ -2782,7 +2963,7 @@ Self-executing AI readiness and governance diagnostic platform aligned to NIST A
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="presencis ltd https://presencis.com scotland aa; ca; pc; te tooling n/a does not assess clients   software that 'does not assess an organisation and it certifies nothing'; 'readiness evidence, never certification' https://presencis.com 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="presencis ltd https://presencis.com scotland aa; ca; pc; te tooling n/a does not assess clients   software that 'does not assess an organisation and it certifies nothing'; 'readiness evidence, never certification' https://presencis.com 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://presencis.com">presencis ltd</a>
 </h4>
@@ -2806,7 +2987,7 @@ Software that 'does not assess an organisation and it certifies nothing'; 'Readi
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="pritect https://pritect.ai/product/ai-governance norway aa; ca; pc; te tooling n/a does not assess clients   grc platform covering eu ai act, iso 42001 and difc regulation 10 certification workflow (pritect.ai / white label consultancy as) https://pritect.ai/product/ai-governance 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="pritect https://pritect.ai/product/ai-governance norway aa; ca; pc; te tooling n/a does not assess clients   grc platform covering eu ai act, iso 42001 and difc regulation 10 certification workflow (pritect.ai / white label consultancy as) https://pritect.ai/product/ai-governance 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://pritect.ai/product/ai-governance">Pritect</a>
 </h4>
@@ -2830,7 +3011,7 @@ GRC platform covering EU AI Act, ISO 42001 and DIFC Regulation 10 certification 
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="consulting|tooling" data-text="risk3sixty https://risk3sixty.com united states aa; ca; pc consulting; tooling n/a no ai accreditation. affiliate risk3sixty iso certifications, llc is ias-accredited for iso/iec 27001 only. https://risk3sixtyisocertifications.com/ iso42001 iso 42001 implementation, risk assessment and internal audit to 'get ready for external certification'; does not certify https://risk3sixty.com/iso-42001 ; sells grc software (armada, fullcircle) https://risk3sixty.com ; affiliate risk3sixty iso certifications, llc is an ias-accredited certification body for iso/iec 27001 only, not iso 42001 https://risk3sixtyisocertifications.com/ 2026-12-02 iso/iec 42001 ai management system certification">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="consulting|tooling" data-text="risk3sixty https://risk3sixty.com united states aa; ca; pc consulting; tooling n/a no ai accreditation. affiliate risk3sixty iso certifications, llc is ias-accredited for iso/iec 27001 only. https://risk3sixtyisocertifications.com/ iso42001 iso 42001 implementation, risk assessment and internal audit to 'get ready for external certification'; does not certify https://risk3sixty.com/iso-42001 ; sells grc software (armada, fullcircle) https://risk3sixty.com ; affiliate risk3sixty iso certifications, llc is an ias-accredited certification body for iso/iec 27001 only, not iso 42001 https://risk3sixtyisocertifications.com/ 2026-12-02 iso/iec 42001 ai management system certification" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://risk3sixty.com">risk3sixty</a>
 </h4>
@@ -2865,7 +3046,7 @@ ISO 42001 implementation, risk assessment and internal audit to 'get ready for e
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="seclea https://www.seclea.com/solution/ai-audit/ united kingdom aa tooling n/a does not assess clients   'seclea platform provides audit tools so organisations can...' review their own ai; no third-party audit claim https://www.seclea.com/solution/ai-audit/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="seclea https://www.seclea.com/solution/ai-audit/ united kingdom aa tooling n/a does not assess clients   'seclea platform provides audit tools so organisations can...' review their own ai; no third-party audit claim https://www.seclea.com/solution/ai-audit/ 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://www.seclea.com/solution/ai-audit/">Seclea</a>
 </h4>
@@ -2889,7 +3070,7 @@ ISO 42001 implementation, risk assessment and internal audit to 'get ready for e
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="syen systems https://syensystems.com united states aa tooling n/a does not assess clients   api and system of record for regulatory change, agent actions and evidence; no assessment service or accreditation https://syensystems.com 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="syen systems https://syensystems.com united states aa tooling n/a does not assess clients   api and system of record for regulatory change, agent actions and evidence; no assessment service or accreditation https://syensystems.com 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://syensystems.com">SYEN Systems</a>
 </h4>
@@ -2913,7 +3094,7 @@ API and system of record for regulatory change, agent actions and evidence; no a
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="symbiotic dynamics https://symbioticdynamics.com united kingdom aa tooling n/a does not assess clients   'policy cards' governance layer for agentic systems; site does not describe services or audits https://symbioticdynamics.com 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="symbiotic dynamics https://symbioticdynamics.com united kingdom aa tooling n/a does not assess clients   'policy cards' governance layer for agentic systems; site does not describe services or audits https://symbioticdynamics.com 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://symbioticdynamics.com">Symbiotic Dynamics</a>
 </h4>
@@ -2937,7 +3118,7 @@ API and system of record for regulatory change, agent actions and evidence; no a
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="transcend inc https://transcend.io/blog/categories/ai-governance united states aa; pc tooling n/a does not assess clients   privacy and ai governance software platform; no third-party audits https://transcend.io/blog/categories/ai-governance 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="transcend inc https://transcend.io/blog/categories/ai-governance united states aa; pc tooling n/a does not assess clients   privacy and ai governance software platform; no third-party audits https://transcend.io/blog/categories/ai-governance 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://transcend.io/blog/categories/ai-governance">Transcend Inc</a>
 </h4>
@@ -2961,7 +3142,7 @@ Privacy and AI governance software platform; no third-party audits
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="trinitite https://trinitite.ai united states aa; pc; te tooling n/a does not assess clients   sells 'emu', a consumer software product ($20/month plus tier); no audits, assessments or schemes https://trinitite.ai 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="trinitite https://trinitite.ai united states aa; pc; te tooling n/a does not assess clients   sells 'emu', a consumer software product ($20/month plus tier); no audits, assessments or schemes https://trinitite.ai 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://trinitite.ai">Trinitite</a>
 </h4>
@@ -2985,7 +3166,7 @@ Sells 'Emu', a consumer software product ($20/month Plus tier); no audits, asses
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="trojai https://www.troj.ai/ canada aa tooling n/a does not assess clients   ai security software (trojai::detect for automated pen-testing of models, defend); no third-party audit service https://www.troj.ai/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="trojai https://www.troj.ai/ canada aa tooling n/a does not assess clients   ai security software (trojai::detect for automated pen-testing of models, defend); no third-party audit service https://www.troj.ai/ 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://www.troj.ai/">TrojAI</a>
 </h4>
@@ -3009,7 +3190,7 @@ AI security software (TROJAI::DETECT for automated pen-testing of models, DEFEND
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="truyo, an intraedge company https://truyo.com/ united states aa; ca; pc; te tooling n/a does not assess clients   privacy/ai governance platform covering eu ai act, colorado, nist ai rmf; 'warranty certification program' with up to $1m coverage https://truyo.com/ 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="truyo, an intraedge company https://truyo.com/ united states aa; ca; pc; te tooling n/a does not assess clients   privacy/ai governance platform covering eu ai act, colorado, nist ai rmf; 'warranty certification program' with up to $1m coverage https://truyo.com/ 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://truyo.com/">Truyo, an IntraEdge Company</a>
 </h4>
@@ -3033,7 +3214,7 @@ Privacy/AI governance platform covering EU AI Act, Colorado, NIST AI RMF; 'Warra
 </dl>
 </details>
 </article>
-<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="verifywise https://verifywise.ai canada aa; pc; te tooling n/a does not assess clients   source-available governance software covering 30+ frameworks (eu ai act, iso 42001, nist ai rmf); no audit or certification claim https://verifywise.ai 2026-12-02">
+<article class="card aia f-item" style="--c:var(--aia-sky)" data-roles="tooling" data-text="verifywise https://verifywise.ai canada aa; pc; te tooling n/a does not assess clients   source-available governance software covering 30+ frameworks (eu ai act, iso 42001, nist ai rmf); no audit or certification claim https://verifywise.ai 2026-12-02" data-type="firms-prepare">
 <h4 class="anchored">
 <a href="https://verifywise.ai">VerifyWise</a>
 </h4>
@@ -3062,21 +3243,40 @@ Source-available governance software covering 30+ frameworks (EU AI Act, ISO 420
 </div>
 </div>
 </div>
+<p><span class="f-none muted">No entries match. Try a shorter search or clear a filter.</span></p>
+</div>
+</div>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>
 // Generic client-side filter. Any element with [data-filter-scope] gets live filtering of its .f-item children
-// using an optional search box (.f-q) and selects (.f-otype, .f-scope). Groups (.f-group) hide when empty.
+// using an optional search box (.f-q) and selects (.f-type, .f-otype, .f-scope, .f-role). Groups (.f-group) hide when empty.
+// With data-idle="menu" the results (.f-results) stay hidden until a search or filter is active, and a
+// category menu (.f-menu, buttons with data-pick) shows instead. Search and category are kept in the URL (?find=&type=; Quarto's own site search owns ?q=).
 document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
-  var q = scope.querySelector('.f-q'), ot = scope.querySelector('.f-otype'), sc = scope.querySelector('.f-scope'), rl = scope.querySelector('.f-role');
+  var q = scope.querySelector('.f-q'), ty = scope.querySelector('.f-type'), ot = scope.querySelector('.f-otype'),
+      sc = scope.querySelector('.f-scope'), rl = scope.querySelector('.f-role');
   var cnt = scope.querySelector('.f-count'), items = Array.prototype.slice.call(scope.querySelectorAll('.f-item'));
+  var idleMenu = scope.dataset.idle === 'menu', menu = scope.querySelector('.f-menu'), results = scope.querySelector('.f-results'),
+      clear = scope.querySelector('.f-clear'), none = scope.querySelector('.f-none');
+  var noun = cnt && cnt.dataset.noun ? ' ' + cnt.dataset.noun : ' entries';
+  // Search ignores accents ("tuv" finds "TÜV") and matches from the start of a word, so "bsi" does not hit "website"
+  function fold(x) { return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  items.forEach(function (el) { el._text = fold(el.dataset.text || ''); });
+  function matcher(t) {
+    var res = t.split(/\s+/).filter(Boolean).map(function (w) {
+      return new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    });
+    return function (text) { return res.every(function (re) { return re.test(text); }); };
+  }
   function run() {
-    var t = q ? q.value.trim().toLowerCase() : '', n = 0;
+    var t = q ? fold(q.value.trim()) : '', n = 0, hit = matcher(t);
+    var active = !!(t || (ty && ty.value) || (ot && ot.value) || (sc && sc.value) || (rl && rl.value));
     items.forEach(function (el) {
-      var ok = (!t || (el.dataset.text || '').indexOf(t) > -1) &&
+      var ok = (!t || hit(el._text)) &&
+               (!ty || !ty.value || el.dataset.type === ty.value) &&
                (!ot || !ot.value || el.dataset.otype === ot.value) &&
                (!sc || !sc.value || el.dataset.scope === sc.value) &&
                (!rl || !rl.value || (el.dataset.roles || '').split('|').indexOf(rl.value) > -1);
@@ -3084,14 +3284,37 @@ document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
     });
     scope.querySelectorAll('.f-group').forEach(function (g) { g.hidden = !g.querySelector('.f-item:not([hidden])'); });
     // Collapsible groups: open those with matches while a search or filter is active; collapse again when cleared
-    var active = !!(t || (ot && ot.value) || (sc && sc.value) || (rl && rl.value));
     if (active || scope.dataset.wasActive === '1') {
       scope.querySelectorAll('details.fgroup').forEach(function (d) { d.open = active && !d.hidden; });
     }
     scope.dataset.wasActive = active ? '1' : '0';
-    if (cnt) cnt.textContent = n + ' of ' + items.length + (cnt.dataset.noun ? ' ' + cnt.dataset.noun : ' entries');
+    if (idleMenu) {
+      if (results) results.hidden = !active;
+      if (menu) menu.hidden = active;
+      if (clear) clear.hidden = !active;
+      var u = new URL(location.href);
+      ['find', 'type'].forEach(function (k) { u.searchParams.delete(k); });
+      if (t) u.searchParams.set('find', q.value.trim());
+      if (ty && ty.value) u.searchParams.set('type', ty.value);
+      history.replaceState(null, '', u);
+    }
+    if (none) none.hidden = !(active && n === 0);
+    if (cnt) cnt.textContent = (idleMenu && !active) ? items.length + noun + ' in the directory' : n + ' of ' + items.length + noun;
   }
-  [q, ot, sc, rl].forEach(function (el) { if (el) el.addEventListener(el === q ? 'input' : 'change', run); });
+  [q, ty, ot, sc, rl].forEach(function (el) { if (el) el.addEventListener(el === q ? 'input' : 'change', run); });
+  scope.querySelectorAll('[data-pick]').forEach(function (b) {
+    b.addEventListener('click', function () { if (ty) { ty.value = b.dataset.pick; run(); scope.scrollIntoView({ block: 'start' }); } });
+  });
+  if (clear) clear.addEventListener('click', function () {
+    [q, ty, ot, sc, rl].forEach(function (el) { if (el) el.value = ''; }); run(); if (q) q.focus();
+  });
+  if (idleMenu) {
+    // Restore a shared link; old #sec-... and #firms-... anchors still open their category
+    var p = new URLSearchParams(location.search), h = location.hash.replace(/^#(sec-)?/, '');
+    if (q && p.get('find')) q.value = p.get('find');
+    var want = p.get('type') || h;
+    if (ty && want && ty.querySelector('option[value="' + CSS.escape(want) + '"]')) ty.value = want;
+  }
   run();
 });
 </script>
