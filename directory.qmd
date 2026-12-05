@@ -6,6 +6,10 @@ title: "Directory"
 source("R/site.R")
 ```
 
+::: {.wip-note role="note"}
+**Work in progress.** This page is being expanded, and additional listings are pending review.
+:::
+
 ::: {.lede}
 Search by name, or pick a category to browse. See the [glossary](glossary.qmd) for more information on each entity, and see the [scope & method](about.qmd) for what is and isn't included.
 :::

@@ -68,6 +68,10 @@ a { text-underline-offset: 3px; }
 .compare td:first-child { width: 18%; color: $aia-muted; }
 .byline { color: $aia-muted; font-size: 14px; }
 .muted { color: $aia-muted; }
+// "work in progress" notice on Directory and Schemes: quiet, not an alarm banner
+.wip-note { background: $aia-card; border: 1px solid $aia-line; border-left: 3px solid $aia-dblue; border-radius: 4px;
+  padding: 8px 14px; margin: 4px 0 18px; max-width: 70ch; font-size: 14px; color: #2a303b; }
+.wip-note p { margin: 0; }
 
 // hero chain: five circles joined by a line
 .chain { display: flex; justify-content: space-between; gap: 12px; margin: 24px 0 32px; position: relative; }
