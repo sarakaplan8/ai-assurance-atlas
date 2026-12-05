@@ -28,7 +28,7 @@ website:
         text: Scope & method
   page-footer:
     left: "**For research and general information only.** Not legal, regulatory, compliance or investment advice, and not an endorsement or accreditation of any scheme, auditor or provider. Entries may be incomplete or out of date; confirm details with the original source before relying on them. [Full disclaimer](about.qmd#disclaimer)"
-    right: "Curated by Sara M. Kaplan, PhD · [Scope & method](about.qmd)"
+    right: "Curated by Sara M. Kaplan, PhD · [Scope & method](about.qmd) · [Contact](contact.qmd)"
 
 format:
   html:

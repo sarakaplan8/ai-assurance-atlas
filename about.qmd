@@ -38,6 +38,10 @@ The directory is updated roughly quarterly. This snapshot is dated `r fmt_date(A
 
 Sara M. Kaplan, PhD, is Assistant Professor of Management at Fairfield University's Dolan School of Business. Her research examines organizational structure, evaluation processes and certification markets.
 
+## Contact
+
+Corrections, missing schemes and other questions: use the [contact form](contact.qmd) or write to [info@aiassuranceatlas.org](mailto:info@aiassuranceatlas.org). Please include a link to a public source for any correction.
+
 ## Citing this directory
 
 Kaplan, S. M. (`r substr(ASOF, 1, 4)`). *AI Assurance Atlas: A directory of AI governance certification schemes, auditor-accreditation routes and registries* (snapshot `r ASOF`).

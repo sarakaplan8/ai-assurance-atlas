@@ -1,0 +1,90 @@
+---
+title: "Contact"
+---
+
+```{r setup}
+source("R/site.R")
+```
+
+Send a correction, suggest a scheme or provider, or ask a question. This form does not send or store anything itself. It writes an email in your own mail program, addressed to [info@aiassuranceatlas.org](mailto:info@aiassuranceatlas.org), which you can review and send.
+
+For corrections, please include a link to a public source (a register, the owner's own page, or the legislation). Entries are only changed against a source; see [how entries are verified](about.qmd#how-entries-are-verified).
+
+```{r entry-list}
+# Suggestions for the "Entry" field: every name currently in the directory
+nm <- sort(unique(c(entries$name, if (!is.null(certifiers)) certifiers$certifier)))
+htmltools::tags$datalist(id = "aia-entry-names", lapply(nm, function(x) htmltools::tags$option(value = x)))
+```
+
+```{=html}
+<style>.aia-contact, #aia-fallback { max-width: 42rem; }</style>
+<form id="aia-contact" class="aia-contact" novalidate>
+  <div class="mb-3">
+    <label for="aia-type" class="form-label">Type of message</label>
+    <select id="aia-type" class="form-select" required>
+      <option value="Correction">Correction to an entry</option>
+      <option value="Suggestion">Suggestion (a missing scheme, certifier or provider)</option>
+      <option value="Question">Question</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label for="aia-entry" class="form-label">Entry concerned <span class="text-muted">(optional)</span></label>
+    <input id="aia-entry" class="form-control" list="aia-entry-names" autocomplete="off"
+           placeholder="Start typing a scheme or organization name">
+  </div>
+  <div class="mb-3">
+    <label for="aia-message" class="form-label">Message</label>
+    <textarea id="aia-message" class="form-control" rows="6" required></textarea>
+    <div class="invalid-feedback">Please write a message.</div>
+  </div>
+  <div class="mb-3">
+    <label for="aia-source" class="form-label">Source link <span class="text-muted">(recommended for corrections and suggestions)</span></label>
+    <input id="aia-source" class="form-control" type="url" placeholder="https://">
+  </div>
+  <button type="submit" class="btn btn-primary">Write email</button>
+  <p class="form-text mt-2">Opens your mail program with the message filled in. Nothing is sent until you press send there.</p>
+</form>
+
+<div id="aia-fallback" class="mt-3" hidden>
+  <p>If no email opened, copy the text below and send it to <a href="mailto:info@aiassuranceatlas.org">info@aiassuranceatlas.org</a>.</p>
+  <textarea id="aia-fallback-text" class="form-control" rows="10" readonly></textarea>
+  <button type="button" id="aia-copy" class="btn btn-outline-secondary btn-sm mt-2">Copy text</button>
+</div>
+
+<script>
+(function () {
+  const TO = "info@aiassuranceatlas.org";
+  const f = document.getElementById("aia-contact");
+  const $ = (id) => document.getElementById(id);
+  // Prefill the entry from a link such as contact.html?entry=ISO%2FIEC%2042001
+  const pre = new URLSearchParams(location.search).get("entry");
+  if (pre) $("aia-entry").value = pre;
+
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const msg = $("aia-message").value.trim();
+    $("aia-message").classList.toggle("is-invalid", !msg);
+    if (!msg) { $("aia-message").focus(); return; }
+    const type = $("aia-type").value, entry = $("aia-entry").value.trim(), src = $("aia-source").value.trim();
+    const subject = "[AI Assurance Atlas] " + type + (entry ? ": " + entry : "");
+    const body = [
+      "Type: " + type,
+      entry ? "Entry: " + entry : null,
+      src ? "Source: " + src : null,
+      "", msg, "",
+      "(Sent from the contact form on aiassuranceatlas.org)"
+    ].filter((x) => x !== null).join("\n");
+    $("aia-fallback-text").value = "To: " + TO + "\nSubject: " + subject + "\n\n" + body;
+    $("aia-fallback").hidden = false;   // shown in case no mail program is set up
+    location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+
+  $("aia-copy").addEventListener("click", function () {
+    const t = $("aia-fallback-text");
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject())
+      .catch(() => { t.select(); document.execCommand("copy"); })
+      .finally(() => { this.textContent = "Copied"; });
+  });
+})();
+</script>
+```
