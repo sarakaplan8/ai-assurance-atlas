@@ -20,6 +20,7 @@ $c-credential: #8ec3e6;   // light blue
 $c-reg:        #1f5136;   // dark green
 $c-infra:      #4f7396;   // mid blue
 $c-dir:        #6e9a7e;   // mid green
+$c-advisory:   #7a6a4f;   // warm grey-brown: advisory and tooling firms (context, not assurers)
 
 $font-family-sans-serif: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;   // body text
 $headings-font-family: "Newsreader", Georgia, "Times New Roman", serif;                     // headings
@@ -46,7 +47,7 @@ $enable-rounded: false;   // square corners everywhere (Bootstrap buttons, input
 :root {
   --aia-card: #{$aia-card}; --aia-line: #{$aia-line}; --aia-muted: #{$aia-muted}; --aia-ink: #{$aia-ink};
   --aia-sky: #{$aia-dblue}; --aia-pink: #{$aia-self}; --aia-bg: #{$aia-bg}; --aia-bg2: #{$aia-bg2};
-  --c-scheme: #{$c-scheme}; --c-credential: #{$c-credential}; --c-reg: #{$c-reg}; --c-infra: #{$c-infra}; --c-dir: #{$c-dir};
+  --c-scheme: #{$c-scheme}; --c-credential: #{$c-credential}; --c-reg: #{$c-reg}; --c-infra: #{$c-infra}; --c-dir: #{$c-dir}; --c-advisory: #{$c-advisory};
 }
 body { font-size: 16px; line-height: 1.6; }
 main.content { max-width: 1180px; margin-inline: auto; }
@@ -148,6 +149,13 @@ h4 a:hover, h4 a:focus-visible, h5 a:hover, h5 a:focus-visible, h6 a:hover, h6 a
 .tg.other { color: #3b4250; background: #eef0f3; }
 .tg.focus { color: $aia-dblue; background: $aia-card; box-shadow: inset 0 0 0 1px $aia-lblue; text-decoration: none; }   // assurance focus; links to the Overview comparison
 .tg.focus:hover { box-shadow: inset 0 0 0 1px $aia-dblue; }
+// Advisory and tooling firms: a role label on the section and on every card, so it survives search and filters
+.role-label { display: inline-block; font-family: $font-family-sans-serif; font-size: 12.5px; font-weight: 500; line-height: 1.4;
+  color: #4a3f2c; background: #f3eee4; box-shadow: inset 3px 0 0 $c-advisory; padding: 3px 10px 3px 12px; margin: 2px 0 8px; }
+.role-label::before { content: "\2139\FE0E"; margin-right: 6px; font-weight: 700; }   // (i) info mark, text style
+.sechead h3 .role-label { vertical-align: middle; margin: 0 0 0 10px; font-size: 12px; }
+.sec-note { font-size: 14.5px; color: $aia-muted; margin: 0 0 14px; max-width: 70ch; }
+@media (max-width: 600px) { .fgroup.advisory > .sechead h3 { flex-basis: 100%; } .sechead h3 .role-label { margin: 6px 6px 0 0; } }   // let the badge wrap under the title
 dl.facts { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); gap: 6px 12px; margin: 0; font-size: 15px; }
 dl.facts dt { color: $aia-muted; font-size: 14px; font-weight: 400; } dl.facts dd { margin: 0; }
 .used { margin-top: 12px; padding-top: 10px; border-top: 1px solid $aia-line; font-size: 14px; }

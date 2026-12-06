@@ -16,9 +16,12 @@ An entry is included if it does at least one of the following for AI systems, AI
 - **Credentials the individuals** who perform AI audits
 - **Makes certificates checkable** (public registries and verification databases)
 
+## Included as context: advisory and tooling firms
+
+The [Directory](directory.qmd#firms-prepare) also lists governance software platforms and consultancies, under "Advisory and tooling". They are listed because they are part of the market that buyers of AI assurance encounter, often alongside the firms that audit or certify. They are not assurers: they do not issue certificates or audit opinions, and listing them says nothing about accreditation. Each one is labeled on its card.
+
 ## Purposeful exclusions
 
-- Governance software platforms and consultancies (unless they are themselves accredited certifiers or scheme owners)
 - Frameworks with no certification or verification route (for example, the NIST AI Risk Management Framework), except as reference points
 - Companies' internal policies, such as responsible-scaling policies, unless an outside party verifies them
 
@@ -30,7 +33,7 @@ This directory aims to be useful, not exhaustive.
 
 Each entry links to the source it was checked against: a scheme owner, regulator, standards body, or a law-firm or trade-press analysis. "Not confirmed" means no public registry or detail was found as of the snapshot date, not that none exists. Adopters are examples named in their own announcements or the trade press, not complete lists. The "who fills each link" coding is the curator's reading of each scheme's public documentation.
 
-The list of certification bodies on the [Directory](directory.qmd) is drawn from accreditation bodies' published registers and applicant lists (such as ANAB, UKAS and RvA) and from certifiers' own announcements. Only bodies checked against a primary source are shown; "Applicant" means publicly listed as having applied for accreditation, not accredited, and the list is not exhaustive.
+The list of certification bodies on the [Directory](directory.qmd) is built from accreditation bodies' published registers and applicant lists (such as ANAB, UKAS and RvA). Certifiers' own announcements are used only as leads: a body is shown only once its status has been confirmed in an accreditation body's register, scope document or applicant list, which each card links to. "Applicant" means publicly listed as having applied for accreditation, not accredited, and the list is not exhaustive.
 
 The directory is updated roughly quarterly. This snapshot is dated `r fmt_date(ASOF)`.
 
@@ -44,7 +47,7 @@ Corrections, missing schemes and other questions: use the [contact form](contact
 
 ## Citing this directory
 
-Kaplan, S. M. (`r substr(ASOF, 1, 4)`). *AI Assurance Atlas: A directory of AI governance certification schemes, auditor-accreditation routes and registries* (snapshot `r ASOF`).
+Kaplan, S. M. (`r substr(ASOF, 1, 4)`). *AI Assurance Atlas: A directory of AI governance certification schemes, auditor-accreditation routes and registries* (snapshot `r fmt_date(ASOF)`).
 
 ## Disclaimer {#disclaimer}
 

@@ -7,7 +7,7 @@ source("R/site.R")
 ```
 
 ::: {.lede}
-AI governance aims to move from promises to proof and keep pace with constantly changing technology and its applications. This directory covers AI governance paths, including certification schemes, auditor accreditation, and public registries. It is not exhaustive at this point. Some schemes and other bodies may not be captured, and we welcome your recommendations.
+AI governance aims to move from promises to proof and keep pace with constantly changing technology and its applications. This directory covers AI governance paths, including certification schemes, auditor accreditation, and public registries. It also lists, as context, the certification bodies and other firms that buyers encounter in this market; not every organization listed is an assurer. It is not exhaustive at this point. Some schemes and other bodies may not be captured, and we welcome your recommendations through the [contact page](contact.qmd).
 :::
 
 ## Governance assurance and security assurance {#governance-vs-security}

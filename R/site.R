@@ -2,6 +2,7 @@
 # Content lives in the CSVs; look and feel lives in theme.scss. Edit section definitions here.
 if (!isTRUE(l10n_info()[["UTF-8"]])) invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))  # keep accented names intact
 suppressPackageStartupMessages({ library(readr); library(dplyr); library(htmltools) })
+if (!exists("%||%")) `%||%` <- function(a, b) if (is.null(a)) b else a   # base R has it from 4.4 only
 
 rd <- function(name) read_csv(file.path("data", paste0(name, ".csv")),
                               col_types = cols(.default = col_character()), na = character())
@@ -86,8 +87,10 @@ entry_card <- function(e) {
         fact("How", e$assurance), fact("Who checks", e$auditor_gatekeeper),
         if (nzchar(e$registry)) tagList(tags$dt("Registry"), tags$dd(link_or_text(e$registry, e$registry_url))),
         fact("Key dates", e$key_dates),
-        if (nzchar(e$source_url) && e$source_url != main_url(e))
-          tagList(tags$dt("Checked against"), tags$dd(tags$a(href = e$source_url, domain_of(e$source_url))))),
+        # Always shown, so every card states its source; when it is the main link, say so
+        if (nzchar(e$source_url))
+          tagList(tags$dt("Checked against"), tags$dd(tags$a(href = e$source_url, domain_of(e$source_url)),
+            if (e$source_url == main_url(e)) tags$span(class = "muted", " (the main link above)")))),
       if (s$key %in% c("scheme", "people")) tags$div(class = "used", tags$b(if (s$key == "people") "Held by" else "Used by"),
         if (nrow(ads)) lapply(seq_len(nrow(ads)), function(i) tags$a(class = "chip", href = ads$source_url[i], title = ads$detail[i],
                                                                        ads$org[i], " ", tags$small(fmt_date(ads$date[i]))))
@@ -153,7 +156,9 @@ directory_search <- function() {
         tags$div(class = "tiles", tile(CERT_GROUP$key, CERT_GROUP$title, n_cb, CERT_GROUP$blurb, CERT_GROUP$col))),
       if (length(fg)) tagList(
         tags$h3("Firms"),
-        tags$div(class = "tiles", lapply(fg, function(g) tile(paste0("firms-", g$key), g$title, g$n, g$blurb, "var(--aia-sky)"))))))
+        tags$div(class = "tiles", lapply(fg, function(g) tile(paste0("firms-", g$key), g$title, g$n,
+          if (is.null(g$label)) g$blurb else paste(g$blurb, "They do not issue certificates or audit opinions."),
+          g$col %||% "var(--aia-sky)"))))))
 }
 
 hero_chain <- function() {
@@ -204,7 +209,10 @@ GLOSS_GROUPS <- list(
 # Who-does-what diagram (assets/roles.svg); boxes link to glossary anchors
 roles_diagram <- function() {
   tags$figure(class = "roles", style = "overflow-x:auto; margin: 8px 0 28px",
-    HTML(paste(readLines("assets/roles.svg", warn = FALSE, encoding = "UTF-8"), collapse = "\n")))
+    HTML(paste(readLines("assets/roles.svg", warn = FALSE, encoding = "UTF-8"), collapse = "\n")),
+    # Quarto's nav script calls a.href.replace() on every <a>; an SVG link's href is not a string, so it threw and
+    # skipped its link fix-ups. Give the diagram's links a string href before that script runs.
+    tags$script(HTML("document.querySelectorAll('figure.roles svg a').forEach(function (a) { Object.defineProperty(a, 'href', { configurable: true, get: function () { return a.getAttribute('href'); }, set: function (v) { a.setAttribute('href', v); } }); });")))
 }
 
 glossary_sections <- function() {
@@ -237,8 +245,14 @@ FIRM_GROUPS <- list(
   list(key = "criteria", title = "Write the criteria",
        blurb = "Publish audit criteria or frameworks that others assess against.",
        test = function(r) "scheme_owner" %in% r),
-  list(key = "prepare", title = "Prepare clients (software and consulting)",
-       blurb = "Help organizations get ready for assessment; they do not assess clients themselves.",
+  # Context, not assurance: listed because buyers meet these firms in the same market. The label and note
+  # say so on the section and on every card, so a card seen alone in a search result still carries it.
+  list(key = "prepare", title = "Advisory and tooling",
+       blurb = "Software and consulting that help organizations prepare for assessment.",
+       col = "var(--c-advisory)",
+       label = "Advisory and tooling: does not issue certificates or audit opinions",
+       note = paste("Listed as context: these firms are part of the market that buyers of AI assurance encounter.",
+                    "They are not assurers, and listing them says nothing about accreditation."),
        test = function(r) TRUE))
 
 split_list <- function(x) { t <- trimws(unlist(strsplit(x, ";"))); t[nzchar(t)] }
@@ -269,16 +283,17 @@ accreditation_tag <- function(f, ids) {
   NULL
 }
 
-firm_card <- function(f) {
+firm_card <- function(f, g = NULL) {
   roles <- split_list(f$roles); ids <- split_list(f$linked_entries)
   iapp <- split_list(f$iapp_categories)
   linked <- entries[match(ids, entries$id), ]
   fact <- function(label, val) if (length(val) && !identical(val, "")) tagList(tags$dt(label), tags$dd(val))
   tags$article(
-    class = "card aia f-item", style = "--c:var(--aia-sky)",
+    class = paste("card aia f-item", if (!is.null(g$label)) "advisory"), style = paste0("--c:", g$col %||% "var(--aia-sky)"),
     `data-roles` = paste(roles, collapse = "|"), `data-text` = tolower(paste(c(unlist(f), linked$name), collapse = " ")),
     tags$h4(tags$a(href = f$official_url, f$firm)),
     tags$p(class = "sub", f$country),
+    if (!is.null(g$label)) tags$p(class = "role-label", g$label),
     tags$div(class = "tags",
       lapply(roles, function(r) tags$span(class = "tg", ROLE_LABELS[[r]])),
       accreditation_tag(f, ids)),
@@ -314,10 +329,13 @@ firm_sections <- function(lede = NULL) {
     tags$h2("Firms"), if (!is.null(lede)) tags$p(class = "lede", lede),
     lapply(fg, function(g) {
       # Collapsed by default; the filter script opens groups with matches while a search or filter is active
-      tags$details(class = "sec f-group fgroup", id = paste0("firms-", g$key), style = "--c:var(--aia-sky)",
-        tags$summary(class = "sechead", tags$h3(g$title), tags$p(paste0(g$n, " \u00b7 ", g$blurb))),
+      tags$details(class = paste("sec f-group fgroup", if (!is.null(g$label)) "advisory"), id = paste0("firms-", g$key),
+        style = paste0("--c:", g$col %||% "var(--aia-sky)"),
+        tags$summary(class = "sechead", tags$h3(g$title, if (!is.null(g$label)) tags$span(class = "role-label", "Does not certify or audit")),
+                     tags$p(paste0(g$n, " \u00b7 ", g$blurb))),
+        if (!is.null(g$note)) tags$p(class = "sec-note", g$note),
         tags$div(class = "grid", lapply(split(g$rows, seq_len(g$n)), function(f)
-          tagAppendAttributes(firm_card(f), `data-type` = paste0("firms-", g$key)))))
+          tagAppendAttributes(firm_card(f, g), `data-type` = paste0("firms-", g$key)))))
     }))
 }
 

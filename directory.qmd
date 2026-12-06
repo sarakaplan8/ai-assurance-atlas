@@ -30,7 +30,7 @@ cert_sections(lede = paste(
   "The list is not exhaustive, and listing is not an endorsement."))
 firm_sections(lede = tagList(
   "Firms that IAPP's ", tags$a(href = "https://iapp.org/resources/ai-governance-vendor-directory", "AI Governance Vendor Directory"),
-  " tags as \"Assurance and auditing\", grouped by what each one actually does, based on its own website. A firm can have several roles. \"No accreditation found\" means none was found in the sources checked on that date; it is not proof that none exists. Listing is not an endorsement."))
+  " tags as \"Assurance and auditing\", grouped by what each one actually does, based on its own website. A firm can have several roles. Firms under \"Advisory and tooling\" are listed as context and are not assurers: they do not issue certificates or audit opinions. \"No accreditation found\" means none was found in the sources checked on that date; it is not proof that none exists. Listing is not an endorsement."))
 ```
 
 [No entries match. Try a shorter search or clear a filter.]{.f-none .muted}
