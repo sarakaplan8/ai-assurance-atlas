@@ -20,10 +20,10 @@ bsi-ai-risk-mgmt,BSI AI risk management,"Product level, Oct 2026",6,3,Assesses,B
 bsi-ai-risk-mgmt,BSI AI risk management,"Product level, Oct 2026",6,4,Issues the certificate,BSI (output form not specified),self
 bsi-ai-risk-mgmt,BSI AI risk management,"Product level, Oct 2026",6,5,Makes it checkable,Not confirmed,none
 ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,1,Writes the standard,California law & standards,separate
-ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,2,Approves the auditors,"State registry, from 2029",none
-ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,3,Assesses,Registered verifier,separate
+ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,2,Approves the auditors,State: registration required from 2029 (AB 1405); optional IVO designation (SB 813),none
+ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,3,Assesses,Registered AI auditor,separate
 ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,4,Issues the certificate,No certificate (voluntary),none
-ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,5,Makes it checkable,State registry (forthcoming),none
+ca-ivo,California SB 813 / AB 1405,Voluntary verification,8,5,Makes it checkable,Auditors only: public registry from 2029; reports go to the auditee,none
 csa-star-ai,CSA STAR for AI,Level 2,2,1,Writes the standard,CSA (AICM) + ISO/IEC 42001,self
 csa-star-ai,CSA STAR for AI,Level 2,2,2,Approves the auditors,Accreditation bodies + CSA rules,self
 csa-star-ai,CSA STAR for AI,Level 2,2,3,Assesses,Accredited certification body,separate
