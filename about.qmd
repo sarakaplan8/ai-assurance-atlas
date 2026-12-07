@@ -37,6 +37,10 @@ The list of certification bodies on the [Directory](directory.qmd) is built from
 
 The directory is updated roughly quarterly. This snapshot is dated `r fmt_date(ASOF)`.
 
+## How the site is built {#ai-disclosure}
+
+The site is built with R and Quarto from a dataset the curator maintains, in which every change is logged with its date and source. The curator uses generative AI tools to help write the site's code, find and read sources, check entries against those sources and draft wording. The curator decides what is included and reviews each change before it is published. AI output is never treated as a source: every fact must trace to a public source linked from its entry.
+
 ## About the curator
 
 Sara M. Kaplan, PhD, is Assistant Professor of Management at Fairfield University's Dolan School of Business. Her research examines organizational evaluation processes and certification markets.
