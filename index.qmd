@@ -1,5 +1,6 @@
 ---
 title: "AI Assurance Atlas"
+body-classes: overview
 ---
 
 ```{r setup}

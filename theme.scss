@@ -263,3 +263,7 @@ figure.roles a:hover rect { filter: brightness(0.97); stroke-width: 2.2; }
 
 // Quarto's search box and results panel bring their own rounded corners
 [class^="aa-"], [class*=" aa-"], .quarto-search-item { border-radius: 0 !important; }
+
+// Overview: the diagram and map use the wide page column, so start the text at the same left edge (as column-page-left)
+.overview #quarto-document-content > :not(.page-columns),
+.overview #quarto-document-content > section.page-columns > :not(.column-page) { grid-column: page-start / body-content-end; }
