@@ -39,7 +39,7 @@ The directory is updated roughly quarterly. This snapshot is dated `r fmt_date(A
 
 ## About the curator
 
-Sara M. Kaplan, PhD, is Assistant Professor of Management at Fairfield University's Dolan School of Business. Her research examines organizational structure, evaluation processes and certification markets.
+Sara M. Kaplan, PhD, is Assistant Professor of Management at Fairfield University's Dolan School of Business. Her research examines organizational evaluation processes and certification markets.
 
 ## Contact
 
