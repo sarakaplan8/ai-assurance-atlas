@@ -17,6 +17,7 @@ certification-scheme,Certification scheme,Term,,"The rulebook for certifying aga
 cloud-security-alliance-csa,Cloud Security Alliance (CSA),Industry nonprofit,"Seattle area, WA, US",Nonprofit known for cloud-security standards and the STAR Registry. Its AI Controls Matrix (AICM) underpins STAR for AI.
 conformity-assessment,Conformity assessment,Term,,"Umbrella term for any activity that shows requirements are met: testing, inspection, audit, certification or self-assessment. Certification is one kind of conformity assessment, not a synonym for it."
 dsit,DSIT,Government,"London, UK","UK Department for Science, Innovation and Technology. Leads the UK's AI assurance roadmap."
+ec-council,EC-Council,Company,"Tampa, FL, US",Cybersecurity and AI training and certification company; issues the CAIGA AI audit credential.
 european-commission-ai-office,European Commission / AI Office,Government,"Brussels, Belgium",EU executive. Publishes the list of notified bodies (NANDO); the AI Office supervises general-purpose AI models.
 forhumanity,ForHumanity,Industry nonprofit,US; ForHumanity Europe in France,"Nonprofit that crowdsources audit criteria and certification schemes for AI ethics, bias, privacy, trust and cybersecurity."
 government-regulator,Government regulator,Term,,"A public authority that makes or enforces binding rules, e.g., NYC DCWP or the Colorado Attorney General. A regulator can require assurance, such as a bias audit, but usually does not perform it. Who fills it: public only."
