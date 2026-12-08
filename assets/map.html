@@ -10,12 +10,12 @@
   rows.forEach(function (r) { (r.level === 'us_state' ? byState : r.level === 'area' ? byArea : byCountry)[r.map_id] = r; });
   var UNTRACKED = 'Not tracked yet';
   var STATUS = [
-    ['Comprehensive AI law', '#14365c'],
-    ['Narrower or framework AI law', '#5b84ad'],
-    ['AI bill proposed', '#d9a441'],
-    ['No AI-specific law', '#b9c6d3'],
+    ['Comprehensive AI law', '#1f47c9'],
+    ['Narrower or framework AI law', '#8aa3ee'],
+    ['AI bill proposed', '#e8a33d'],
+    ['No AI-specific law', '#c5cad6'],
     [UNTRACKED, '#e1e5ea'],
-    ['International area', '#b7b0d6']
+    ['International area', '#c4b5f4']
   ];
   var color = {}; STATUS.forEach(function (s) { color[s[0]] = s[1]; });
   function statusOf(r) { return r && color[r.ai_status] ? r.ai_status : UNTRACKED; }

@@ -171,8 +171,8 @@ hero_chain <- function() {
 
 chain_key <- function() {
   tags$div(class = "key",
-      tags$span(tags$span(class = "dot", style = "background:#e7f0fa; box-shadow: inset 0 0 0 1px #14365c"), "Separate party fills the link"),
-      tags$span(tags$span(class = "dot", style = "background:#f7e4e7; box-shadow: inset 0 0 0 1px #7a1f2b"), "Scheme owner fills the link itself"),
+      tags$span(tags$span(class = "dot", style = "background:#edf1fd; box-shadow: inset 0 0 0 1px #1e3a8a"), "Separate party fills the link"),
+      tags$span(tags$span(class = "dot", style = "background:#fcebe6; box-shadow: inset 0 0 0 1px #8a2a14"), "Scheme owner fills the link itself"),
       tags$span(tags$span(class = "dot", style = "border:1px dashed var(--aia-muted)"), "No one, or not yet"))
 }
 
