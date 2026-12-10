@@ -15,7 +15,7 @@ website:
   twitter-card: true
   description: "A directory of AI governance certification schemes, auditor-accreditation routes and registries, curated by Sara M. Kaplan, PhD."
   navbar:
-    logo: assets/logo.png
+    logo: assets/logo.svg
     logo-alt: "AI Assurance Atlas logo"
     left:
       - href: index.qmd
