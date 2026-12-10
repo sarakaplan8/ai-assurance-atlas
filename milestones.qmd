@@ -1,5 +1,10 @@
 ---
 title: "Milestones"
+pagetitle: "AI assurance milestones"
+description: "Firsts and milestones in AI assurance as reported in the trade press, with a link to each report."
+include-in-header:
+  - text: |
+      <link rel="canonical" href="https://aiassuranceatlas.org/milestones.html">
 ---
 
 ```{r setup}

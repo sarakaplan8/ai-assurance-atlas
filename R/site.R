@@ -22,6 +22,13 @@ fmt_date <- function(x) {
   }, character(1), USE.NAMES = FALSE)
 }
 
+# Dates written inside free text ("as of 2024-10-21") shown as "21 Oct 2024"; the data keep ISO dates
+fmt_dates_in <- function(x) {
+  m <- gregexpr("\\b\\d{4}-\\d{2}-\\d{2}\\b", x)
+  regmatches(x, m) <- lapply(regmatches(x, m), fmt_date)
+  x
+}
+
 # Directory sections: which categories go where, and their colour variable (defined in theme.scss)
 SECTIONS <- list(
   list(key = "scheme", title = "Certification schemes", col = "var(--c-scheme)",
@@ -73,7 +80,7 @@ entry_card <- function(e) {
     class = "card aia f-item", style = paste0("--c:", s$col),
     `data-type` = s$key, `data-otype` = e$owner_type, `data-scope` = scope_group(e$scope), `data-text` = text,
     `data-focus` = if (is.null(e$focus)) NULL else e$focus,
-    tags$h4(tags$a(href = main_url(e), e$name)),
+    tags$h3(tags$a(href = main_url(e), e$name)),
     tags$p(class = "sub", paste("Run by", e$owner)),
     tags$div(class = "tags",
       tags$span(class = "tg", e$owner_type),
@@ -114,7 +121,7 @@ directory_sections <- function() {
       tags$div(class = "ogroup f-group", tags$div(class = "ohead", owner_name(g$owner[1]), tags$span(paste(nrow(g), "entries"))), cs)
     })
     tags$section(class = "sec f-group", id = paste0("sec-", s$key), style = paste0("--c:", s$col),
-      tags$div(class = "sechead", tags$h3(s$title), tags$p(paste0(nrow(rows), " \u00b7 ", s$blurb))),
+      tags$div(class = "sechead", tags$h2(s$title), tags$p(paste0(nrow(rows), " \u00b7 ", s$blurb))),
       tags$div(class = "grid", cards))
   }))
 }
@@ -149,13 +156,13 @@ directory_search <- function() {
       tags$span(class = "f-count", role = "status"),
       tags$button(type = "button", class = "f-clear", hidden = NA, "Clear and show categories")),
     tags$div(class = "f-menu",
-      tags$h3("Schemes, credentials and rules"),
+      tags$h2("Schemes, credentials and rules"),
       tags$div(class = "tiles", lapply(secs, function(s) tile(s$key, s$title, n_sec(s), s$blurb, s$col))),
       if (n_cb) tagList(
-        tags$h3("Certification bodies"),
+        tags$h2("Certification bodies"),
         tags$div(class = "tiles", tile(CERT_GROUP$key, CERT_GROUP$title, n_cb, CERT_GROUP$blurb, CERT_GROUP$col))),
       if (length(fg)) tagList(
-        tags$h3("Firms"),
+        tags$h2("Firms"),
         tags$div(class = "tiles", lapply(fg, function(g) tile(paste0("firms-", g$key), g$title, g$n,
           if (is.null(g$label)) g$blurb else paste(g$blurb, "They do not issue certificates or audit opinions."),
           g$col %||% "var(--aia-sky)"))))))
@@ -195,7 +202,14 @@ milestone_list <- function() {
   ev <- events[order(events$event_date, decreasing = TRUE), ]
   tags$ul(class = "ev", lapply(seq_len(nrow(ev)), function(i) tags$li(
     tags$span(class = "d", if (nzchar(ev$event_date[i])) fmt_date(ev$event_date[i]) else "Date n/a"),
-    tags$a(href = ev$source_url[i], ev$org[i]), ": ", ev$event[i], " ", tags$span(class = "muted", paste0("(", ev$scheme[i], ")")))))
+    tags$a(href = ev$source_url[i], ev$org[i]), ": ", ev$event[i], " ",
+    tags$span(class = "muted", "(", scheme_link(ev$scheme[i]), ")"))))
+}
+
+# A milestone's scheme links to a directory search when some entry's name contains it; otherwise plain text
+scheme_link <- function(sch) {
+  if (!nzchar(sch) || !any(grepl(sch, entries$name, fixed = TRUE))) return(sch)
+  tags$a(href = paste0("directory.html?find=", gsub("%20", "+", utils::URLencode(sch, reserved = TRUE))), sch)
 }
 
 GLOSS_GROUPS <- list(
@@ -221,10 +235,10 @@ glossary_sections <- function() {
     if (!nrow(g)) return(NULL)
     g <- g[order(g$term), ]
     tags$section(class = "sec f-group", style = "--c:var(--aia-sky)",
-      tags$div(class = "sechead", tags$h3(h), tags$p(nrow(g))),
+      tags$div(class = "sechead", tags$h2(h), tags$p(nrow(g))),
       tags$div(class = "gl", lapply(seq_len(nrow(g)), function(i) tags$div(
         class = "gi f-item", id = paste0("g-", g$id[i]), `data-text` = tolower(paste(g$term[i], g$kind[i], g$desc[i])),
-        tags$h4(g$term[i]), tags$p(class = "k", paste0(g$kind[i], if (nzchar(g$hq[i])) paste0(" \u00b7 ", g$hq[i]) else "")),
+        tags$h3(g$term[i]), tags$p(class = "k", paste0(g$kind[i], if (nzchar(g$hq[i])) paste0(" \u00b7 ", g$hq[i]) else "")),
         tags$p(g$desc[i])))))
   }))
 }
@@ -359,7 +373,7 @@ cert_card <- function(cb) {
   tags$article(
     class = "card aia f-item", style = paste0("--c:", CERT_GROUP$col), `data-type` = CERT_GROUP$key,
     `data-text` = tolower(paste(c(unlist(cb), sch$name), collapse = " ")),
-    tags$h4(link_or_text(cb$certifier, cb$official_url)),
+    tags$h3(link_or_text(cb$certifier, cb$official_url)),
     tags$p(class = "sub", cb$country),
     tags$div(class = "tags", cert_tag(cb)),
     tags$details(class = "more", tags$summary("Details"),
@@ -368,7 +382,7 @@ cert_card <- function(cb) {
           tags$span(if (i > 1) "; ", tags$a(href = main_url(sch[i, ]), sch$name[i]))))),
         fact(if (cb$accredited == "applicant") "Applied to" else "Accreditation body", cb$accreditation_body),
         fact(if (cb$accredited == "applicant") "Application" else "Accreditation",
-          tagList(cb$accreditation_detail, if (nzchar(cb$accreditation_source)) tagList(" ", tags$a(href = cb$accreditation_source, "Source")))),
+          tagList(fmt_dates_in(cb$accreditation_detail), if (nzchar(cb$accreditation_source)) tagList(" ", tags$a(href = cb$accreditation_source, "Source")))),
         fact("Checked", fmt_date(cb$observed_date))))
   )
 }
@@ -378,7 +392,7 @@ cert_sections <- function(lede = NULL) {
   if (is.null(certifiers) || !nrow(certifiers)) return(NULL)
   rows <- certifiers[order(tolower(certifiers$certifier)), ]
   tags$section(class = "sec f-group", id = CERT_GROUP$key, style = paste0("--c:", CERT_GROUP$col),
-    tags$div(class = "sechead", tags$h3(CERT_GROUP$title), tags$p(paste0(nrow(rows), " \u00b7 ", CERT_GROUP$blurb))),
+    tags$div(class = "sechead", tags$h2(CERT_GROUP$title), tags$p(paste0(nrow(rows), " \u00b7 ", CERT_GROUP$blurb))),
     if (!is.null(lede)) tags$p(class = "lede", lede),
     tags$div(class = "grid", lapply(split(rows, seq_len(nrow(rows))), cert_card)))
 }
@@ -399,4 +413,19 @@ jurisdiction_map <- function() {
       tags$div(class = "jmap-tip", role = "status")),
     tags$script(id = "jur-data", type = "text/csv", HTML(csv)),
     HTML(paste(readLines("assets/map.html", warn = FALSE, encoding = "UTF-8"), collapse = "\n")))
+}
+
+# ---- Structured data -------------------------------------------------------------
+# schema.org Dataset for the Directory; dates and citation follow the snapshot so they never go stale
+dataset_jsonld <- function() {
+  esc <- function(x) gsub('"', '\\\\"', x, fixed = TRUE)
+  cite <- paste0("Kaplan, S. M. (", substr(ASOF, 1, 4), "). AI Assurance Atlas: A directory of AI governance certification ",
+                 "schemes, auditor-accreditation routes and registries (snapshot ", fmt_date(ASOF), ").")
+  json <- paste0('{"@context": "https://schema.org", "@type": "Dataset", "name": "AI Assurance Atlas directory", ',
+    '"description": "A directory of AI governance certification schemes, credentials for individuals, regulatory regimes, ',
+    'standards and registries, certification bodies with their accreditation status, and related firms. Not exhaustive.", ',
+    '"url": "https://aiassuranceatlas.org/directory.html", "dateModified": "', ASOF, '", "version": "', ASOF, '", ',
+    '"isAccessibleForFree": true, "creator": {"@id": "https://aiassuranceatlas.org/#curator"}, ',
+    '"citation": "', esc(cite), '"}')
+  tags$script(type = "application/ld+json", HTML(json))
 }

@@ -1,9 +1,18 @@
 ---
 title: "Directory"
+pagetitle: "AI certification schemes and certifiers"
+description: "Search AI certification schemes, credentials for individuals, AI audit laws, certification bodies and their accreditation status, and related firms."
+include-in-header:
+  - text: |
+      <link rel="canonical" href="https://aiassuranceatlas.org/directory.html">
 ---
 
 ```{r setup}
 source("R/site.R")
+```
+
+```{r jsonld}
+dataset_jsonld()
 ```
 
 ::: {.wip-note role="note"}

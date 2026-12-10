@@ -9,6 +9,9 @@ website:
   site-url: https://aiassuranceatlas.org
   title: "AI Assurance Atlas"
   favicon: assets/logo.svg
+  # Social cards; each page supplies its own description in front matter
+  open-graph: true
+  twitter-card: true
   description: "A directory of AI governance certification schemes, auditor-accreditation routes and registries, curated by Sara M. Kaplan, PhD."
   navbar:
     logo: assets/logo.svg
@@ -36,6 +39,7 @@ format:
     toc: false
     page-layout: full
     title-block-banner: false
+    include-in-header: assets/jsonld.html
     include-after-body: assets/filter.html
     link-external-newwindow: true
 

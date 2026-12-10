@@ -1,5 +1,10 @@
 ---
 title: "Contact"
+pagetitle: "Contact and corrections"
+description: "Send a correction, suggest a missing scheme, certifier or provider, or ask a question about the AI Assurance Atlas."
+include-in-header:
+  - text: |
+      <link rel="canonical" href="https://aiassuranceatlas.org/contact.html">
 ---
 
 ```{r setup}

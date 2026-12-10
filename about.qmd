@@ -1,5 +1,10 @@
 ---
 title: "Scope & method"
+pagetitle: "Scope, method and disclaimer"
+description: "What the AI Assurance Atlas includes and leaves out, how entries are verified, how to cite it, and its disclaimer. Curated by Sara M. Kaplan, PhD."
+include-in-header:
+  - text: |
+      <link rel="canonical" href="https://aiassuranceatlas.org/about.html">
 ---
 
 ```{r setup}

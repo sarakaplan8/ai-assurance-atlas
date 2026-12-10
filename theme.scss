@@ -118,7 +118,7 @@ a { text-underline-offset: 3px; }
 .f-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 6px 0 4px; font-size: 14px; }
 .f-clear { border: 0; background: none; padding: 0; color: $aia-link; font-size: 14px; text-decoration: underline; cursor: pointer; }
 // category menu shown on the Directory page until a search or filter is active
-.f-menu h3 { margin: 32px 0 0; font-size: 18px; font-weight: 700; color: $aia-ink; }
+.f-menu h2 { margin: 32px 0 0; font-size: 18px; font-weight: 700; color: $aia-ink; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px 32px; margin-top: 12px; }
 .tile { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; text-align: left; padding: 14px 4px 16px 0; min-height: 44px; background: none; color: $aia-ink; border: 0; border-top: 2px solid var(--c); border-radius: 0; box-shadow: none; cursor: pointer; transition: background .15s ease; }
 .tile:hover, .tile:focus-visible { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 7%, transparent), transparent 80%); }
@@ -137,8 +137,8 @@ a { text-underline-offset: 3px; }
 // sections & cards
 .sec { margin-top: 40px; }
 .sechead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; border-bottom: 1px solid $aia-line; padding-bottom: 10px; }
-.sechead h3 { color: $aia-ink; flex: none; margin: 0; font-size: 24px; font-weight: 700; }
-.sechead h3::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--c); margin-right: 10px; vertical-align: 3px; }
+.sechead h2, .sechead h3 { color: $aia-ink; flex: none; margin: 0; font-size: 24px; font-weight: 700; }
+.sechead h2::before, .sechead h3::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--c); margin-right: 10px; vertical-align: 3px; }
 .sechead p { margin: 0; color: $aia-muted; font-size: 14px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 8px 36px; margin-top: 8px; align-items: start; }
 // owner groups in the directory: children join the parent grid; label spans the full row
@@ -149,11 +149,11 @@ a { text-underline-offset: 3px; }
 // Entries: no box. A short rule in the section colour marks the start of each one.
 .card.aia { background: none; border: 0; border-top: 1px solid $aia-line; border-radius: 0; padding: 20px 0 22px; color: $aia-ink; box-shadow: none; position: relative; }
 .card.aia::before { content: ""; position: absolute; top: -1px; left: 0; width: 40px; height: 3px; background: var(--c); }
-.card.aia h4 { margin: 0 0 4px; font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
+.card.aia h3, .card.aia h4 { margin: 0 0 4px; font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
 // Linked titles: blue and bold instead of underlined; underline returns on hover/focus so it still reads as a link
-h4 a, h5 a, h6 a { color: $aia-ink; font-weight: 700; text-decoration: none; }
-h4 a::after { content: " \2197"; color: var(--c, #{$aia-link}); font-weight: 400; }   // arrow in the section colour marks the title as a link
-h4 a:hover, h4 a:focus-visible, h5 a:hover, h5 a:focus-visible, h6 a:hover, h6 a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
+.card.aia h3 a, h4 a, h5 a, h6 a { color: $aia-ink; font-weight: 700; text-decoration: none; }
+.card.aia h3 a::after, h4 a::after { content: " \2197"; color: var(--c, #{$aia-link}); font-weight: 400; }   // arrow in the section colour marks the title as a link
+.card.aia h3 a:hover, .card.aia h3 a:focus-visible, h4 a:hover, h4 a:focus-visible, h5 a:hover, h5 a:focus-visible, h6 a:hover, h6 a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
 .sub { color: $aia-muted; font-size: 14px; margin: 0 0 10px; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; }
 .tg { font-size: 13px; border: 0; border-radius: 0; padding: 0; color: $aia-muted; background: none; }
@@ -188,7 +188,7 @@ ul.ev .d { color: $aia-dblue; font-size: 13px; font-weight: 700; font-variant-nu
 // glossary
 .gl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 4px 36px; margin-top: 12px; }
 .gi { border: 0; border-top: 1px solid $aia-line; border-radius: 0; box-shadow: none; padding: 16px 0 18px; background: none; scroll-margin-top: 80px; }
-.gi h4 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+.gi h3 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
 .gi .k { color: $aia-muted; font-size: 13px; margin: 2px 0 6px; }
 .gi p { margin: 0; font-size: 15px; }
 .gi:target { box-shadow: inset 0 3px 0 $aia-dblue; }
@@ -282,3 +282,6 @@ figure.roles a:hover rect { filter: brightness(0.97); stroke-width: 2.2; }
 // Overview: the diagram and map use the wide page column, so start the text at the same left edge (as column-page-left)
 .overview #quarto-document-content > :not(.page-columns),
 .overview #quarto-document-content > section.page-columns > :not(.column-page) { grid-column: page-start / body-content-end; }
+
+// Page `description` front matter is for search results and link previews; the intro text already says it on the page
+#title-block-header .description { display: none; }

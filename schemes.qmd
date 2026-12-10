@@ -1,6 +1,11 @@
 ---
 title: "Schemes"
 subtitle: "Who fills each link, scheme by scheme"
+pagetitle: "Who does what in AI assurance schemes"
+description: "How AI assurance schemes such as ISO/IEC 42001, CSA STAR for AI and AIUC-1 split setting standards, approving auditors, certifying and registries."
+include-in-header:
+  - text: |
+      <link rel="canonical" href="https://aiassuranceatlas.org/schemes.html">
 ---
 
 ```{r setup}

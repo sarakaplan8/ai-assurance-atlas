@@ -1,5 +1,15 @@
 ---
 title: "Glossary"
+pagetitle: "AI assurance glossary"
+description: "The organizations and terms behind AI assurance: standards bodies, accreditation bodies, certification bodies, scheme owners and regulators."
+include-in-header:
+  - text: |
+      <link rel="canonical" href="https://aiassuranceatlas.org/glossary.html">
+      <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "AI Assurance Atlas glossary",
+       "description": "The organizations and terms referenced in the AI Assurance Atlas directory.",
+       "url": "https://aiassuranceatlas.org/glossary.html", "creator": {"@id": "https://aiassuranceatlas.org/#curator"}}
+      </script>
 ---
 
 ```{r setup}

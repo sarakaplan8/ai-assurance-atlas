@@ -1,6 +1,11 @@
 ---
 title: "AI Assurance Atlas"
 body-classes: overview
+pagetitle: "AI certification and audit directory"
+description: "A directory of AI governance certification schemes, auditor-accreditation routes, registries and AI laws, curated by Sara M. Kaplan, PhD."
+include-in-header:
+  - text: |
+      <link rel="canonical" href="https://aiassuranceatlas.org/">
 ---
 
 ```{r setup}
