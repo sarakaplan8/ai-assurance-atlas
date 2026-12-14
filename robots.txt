@@ -1,1 +1,1 @@
-Sitemap: https://aiassuranceatlas.org/sitemap.xml
+Sitemap: https://assuranceatlas.org/sitemap.xml

@@ -1,31 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aiassuranceatlas.org/directory.html</loc>
-    <lastmod>2026-12-10T01:31:08.663Z</lastmod>
+    <loc>https://assuranceatlas.org/ai/directory.html</loc>
+    <lastmod>2026-12-14T17:34:11.377Z</lastmod>
   </url>
   <url>
-    <loc>https://aiassuranceatlas.org/schemes.html</loc>
-    <lastmod>2026-12-10T01:31:08.664Z</lastmod>
+    <loc>https://assuranceatlas.org/ai/schemes.html</loc>
+    <lastmod>2026-12-14T17:34:11.378Z</lastmod>
   </url>
   <url>
-    <loc>https://aiassuranceatlas.org/about.html</loc>
-    <lastmod>2026-12-10T01:31:08.661Z</lastmod>
+    <loc>https://assuranceatlas.org/ai/glossary.html</loc>
+    <lastmod>2026-12-14T17:34:11.378Z</lastmod>
   </url>
   <url>
-    <loc>https://aiassuranceatlas.org/glossary.html</loc>
-    <lastmod>2026-12-10T01:31:08.663Z</lastmod>
+    <loc>https://assuranceatlas.org/about.html</loc>
+    <lastmod>2026-12-14T17:34:11.377Z</lastmod>
   </url>
   <url>
-    <loc>https://aiassuranceatlas.org/contact.html</loc>
-    <lastmod>2026-12-10T01:31:08.662Z</lastmod>
+    <loc>https://assuranceatlas.org/contact.html</loc>
+    <lastmod>2026-12-14T17:34:11.378Z</lastmod>
   </url>
   <url>
-    <loc>https://aiassuranceatlas.org/index.html</loc>
-    <lastmod>2026-12-10T01:31:08.663Z</lastmod>
+    <loc>https://assuranceatlas.org/index.html</loc>
+    <lastmod>2026-12-14T17:34:11.379Z</lastmod>
   </url>
   <url>
-    <loc>https://aiassuranceatlas.org/milestones.html</loc>
-    <lastmod>2026-12-10T01:31:08.664Z</lastmod>
+    <loc>https://assuranceatlas.org/ai/index.html</loc>
+    <lastmod>2026-12-14T17:34:11.378Z</lastmod>
+  </url>
+  <url>
+    <loc>https://assuranceatlas.org/ai/milestones.html</loc>
+    <lastmod>2026-12-14T17:34:11.378Z</lastmod>
   </url>
 </urlset>
