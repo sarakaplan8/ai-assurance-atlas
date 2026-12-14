@@ -4,14 +4,22 @@ if (!isTRUE(l10n_info()[["UTF-8"]])) invisible(Sys.setlocale("LC_CTYPE", "C.UTF-
 suppressPackageStartupMessages({ library(readr); library(dplyr); library(htmltools) })
 if (!exists("%||%")) `%||%` <- function(a, b) if (is.null(a)) b else a   # base R has it from 4.4 only
 
-rd <- function(name) read_csv(file.path("data", paste0(name, ".csv")),
+# Which snapshot a page shows. A page sets DOMAIN before sourcing this file; the default is the AI set in
+# data/, and any other domain reads data/<domain>/. Paths start at the project root so pages in
+# subfolders work (Quarto runs each page from its own folder).
+ROOT   <- { r <- Sys.getenv("QUARTO_PROJECT_DIR"); if (nzchar(r)) r else "." }
+DOMAIN <- get0("DOMAIN", ifnotfound = "ai")
+DATA_DIR <- if (DOMAIN == "ai") file.path(ROOT, "data") else file.path(ROOT, "data", DOMAIN)
+
+rd <- function(name) read_csv(file.path(DATA_DIR, paste0(name, ".csv")),
                               col_types = cols(.default = col_character()), na = character())
+rd_opt <- function(name) if (file.exists(file.path(DATA_DIR, paste0(name, ".csv")))) rd(name) else NULL   # not every domain has every table
 entries  <- rd("entries");  adopters <- rd("adopters"); events <- rd("events")
 glossary <- rd("glossary"); chains   <- rd("chains")
-firms    <- if (file.exists("data/firms.csv")) rd("firms") else NULL
-certifiers <- if (file.exists("data/certifiers.csv")) rd("certifiers") else NULL
-jurisdictions <- if (file.exists("data/jurisdictions.csv")) rd("jurisdictions") else NULL
-ASOF <- readLines("data/asof.txt", warn = FALSE)[1]
+firms    <- rd_opt("firms")
+certifiers <- rd_opt("certifiers")
+jurisdictions <- rd_opt("jurisdictions")
+ASOF <- readLines(file.path(DATA_DIR, "asof.txt"), warn = FALSE)[1]
 
 fmt_date <- function(x) {
   vapply(x, function(s) {
@@ -223,7 +231,7 @@ GLOSS_GROUPS <- list(
 # Who-does-what diagram (assets/roles.svg); boxes link to glossary anchors
 roles_diagram <- function() {
   tags$figure(class = "roles", style = "overflow-x:auto; margin: 8px 0 28px",
-    HTML(paste(readLines("assets/roles.svg", warn = FALSE, encoding = "UTF-8"), collapse = "\n")),
+    HTML(paste(readLines(file.path(ROOT, "assets/roles.svg"), warn = FALSE, encoding = "UTF-8"), collapse = "\n")),
     # Quarto's nav script calls a.href.replace() on every <a>; an SVG link's href is not a string, so it threw and
     # skipped its link fix-ups. Give the diagram's links a string href before that script runs.
     tags$script(HTML("document.querySelectorAll('figure.roles svg a').forEach(function (a) { Object.defineProperty(a, 'href', { configurable: true, get: function () { return a.getAttribute('href'); }, set: function (v) { a.setAttribute('href', v); } }); });")))
@@ -401,7 +409,7 @@ cert_sections <- function(lede = NULL) {
 # Data is embedded as CSV; drawing and hover live in assets/map.html (d3 + topojson from jsDelivr)
 jurisdiction_map <- function() {
   if (is.null(jurisdictions) || !nrow(jurisdictions)) return(NULL)
-  csv <- paste(readLines("data/jurisdictions.csv", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  csv <- paste(readLines(file.path(DATA_DIR, "jurisdictions.csv"), warn = FALSE, encoding = "UTF-8"), collapse = "\n")
   tagList(
     tags$div(id = "jmap", class = "jmap",
       tags$div(class = "jmap-bar",
@@ -412,7 +420,7 @@ jurisdiction_map <- function() {
       tags$div(class = "jmap-canvas"),
       tags$div(class = "jmap-tip", role = "status")),
     tags$script(id = "jur-data", type = "text/csv", HTML(csv)),
-    HTML(paste(readLines("assets/map.html", warn = FALSE, encoding = "UTF-8"), collapse = "\n")))
+    HTML(paste(readLines(file.path(ROOT, "assets/map.html"), warn = FALSE, encoding = "UTF-8"), collapse = "\n")))
 }
 
 # ---- Structured data -------------------------------------------------------------
