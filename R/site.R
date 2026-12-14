@@ -7,7 +7,7 @@ if (!exists("%||%")) `%||%` <- function(a, b) if (is.null(a)) b else a   # base 
 # Which snapshot a page shows. A page sets DOMAIN before sourcing this file; the default is the AI set in
 # data/, and any other domain reads data/<domain>/. Paths start at the project root so pages in
 # subfolders work (Quarto runs each page from its own folder).
-ROOT   <- { r <- Sys.getenv("QUARTO_PROJECT_DIR"); if (nzchar(r)) r else "." }
+ROOT   <- { d <- getwd(); while (!file.exists(file.path(d, "_quarto.yml")) && dirname(d) != d) d <- dirname(d); d }
 DOMAIN <- get0("DOMAIN", ifnotfound = "ai")
 DATA_DIR <- if (DOMAIN == "ai") file.path(ROOT, "data") else file.path(ROOT, "data", DOMAIN)
 
@@ -427,13 +427,13 @@ jurisdiction_map <- function() {
 # schema.org Dataset for the Directory; dates and citation follow the snapshot so they never go stale
 dataset_jsonld <- function() {
   esc <- function(x) gsub('"', '\\\\"', x, fixed = TRUE)
-  cite <- paste0("Kaplan, S. M. (", substr(ASOF, 1, 4), "). AI Assurance Atlas: A directory of AI governance certification ",
+  cite <- paste0("Kaplan, S. M. (", substr(ASOF, 1, 4), "). Assurance Atlas: A directory of AI governance certification ",
                  "schemes, auditor-accreditation routes and registries (snapshot ", fmt_date(ASOF), ").")
-  json <- paste0('{"@context": "https://schema.org", "@type": "Dataset", "name": "AI Assurance Atlas directory", ',
+  json <- paste0('{"@context": "https://schema.org", "@type": "Dataset", "name": "Assurance Atlas AI directory", ',
     '"description": "A directory of AI governance certification schemes, credentials for individuals, regulatory regimes, ',
     'standards and registries, certification bodies with their accreditation status, and related firms. Not exhaustive.", ',
-    '"url": "https://aiassuranceatlas.org/directory.html", "dateModified": "', ASOF, '", "version": "', ASOF, '", ',
-    '"isAccessibleForFree": true, "creator": {"@id": "https://aiassuranceatlas.org/#curator"}, ',
+    '"url": "https://assuranceatlas.org/ai/directory.html", "dateModified": "', ASOF, '", "version": "', ASOF, '", ',
+    '"isAccessibleForFree": true, "creator": {"@id": "https://assuranceatlas.org/#curator"}, ',
     '"citation": "', esc(cite), '"}')
   tags$script(type = "application/ld+json", HTML(json))
 }

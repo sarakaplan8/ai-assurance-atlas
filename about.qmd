@@ -1,10 +1,10 @@
 ---
 title: "Scope & method"
 pagetitle: "Scope, method and disclaimer"
-description: "What the AI Assurance Atlas includes and leaves out, how entries are verified, how to cite it, and its disclaimer. Curated by Sara M. Kaplan, PhD."
+description: "What the Assurance Atlas includes and leaves out, how entries are verified, how to cite it, and its disclaimer. Curated by Sara M. Kaplan, PhD."
 include-in-header:
   - text: |
-      <link rel="canonical" href="https://aiassuranceatlas.org/about.html">
+      <link rel="canonical" href="https://assuranceatlas.org/about.html">
 ---
 
 ```{r setup}
@@ -12,6 +12,8 @@ source("R/site.R")
 ```
 
 ## What this directory covers
+
+The Assurance Atlas currently has one section, on AI assurance. This page describes that section.
 
 An entry is included if it does at least one of the following for AI systems, AI models or organizations that build or use them:
 
@@ -23,14 +25,14 @@ An entry is included if it does at least one of the following for AI systems, AI
 
 ## Included as context: advisory and tooling firms
 
-The [Directory](directory.qmd#firms-prepare) also lists governance software platforms and consultancies, under "Advisory and tooling". They are listed because they are part of the market that buyers of AI assurance encounter, often alongside the firms that audit or certify. They are not assurers: they do not issue certificates or audit opinions, and listing them says nothing about accreditation. Each one is labeled on its card.
+The [Directory](ai/directory.qmd#firms-prepare) also lists governance software platforms and consultancies, under "Advisory and tooling". They are listed because they are part of the market that buyers of AI assurance encounter, often alongside the firms that audit or certify. They are not assurers: they do not issue certificates or audit opinions, and listing them says nothing about accreditation. Each one is labeled on its card.
 
 ## Purposeful exclusions
 
 - Frameworks with no certification or verification route (for example, the NIST AI Risk Management Framework), except as reference points
 - Companies' internal policies, such as responsible-scaling policies, unless an outside party verifies them
 
-The directory includes both AI governance assurance and AI-specific security assurance; the [Overview](index.qmd#governance-vs-security) explains the difference.
+The directory includes both AI governance assurance and AI-specific security assurance; the [Overview](ai/index.qmd#governance-vs-security) explains the difference.
 
 This directory aims to be useful, not exhaustive.
 
@@ -38,7 +40,7 @@ This directory aims to be useful, not exhaustive.
 
 Each entry links to the source it was checked against: a scheme owner, regulator, standards body, or a law-firm or trade-press analysis. "Not confirmed" means no public registry or detail was found as of the snapshot date, not that none exists. Adopters are examples named in their own announcements or the trade press, not complete lists. The "who fills each link" coding is the curator's reading of each scheme's public documentation.
 
-The list of certification bodies on the [Directory](directory.qmd) is built from accreditation bodies' published registers and applicant lists (such as ANAB, UKAS and RvA). Certifiers' own announcements are used only as leads: a body is shown only once its status has been confirmed in an accreditation body's register, scope document or applicant list, which each card links to. "Applicant" means publicly listed as having applied for accreditation, not accredited, and the list is not exhaustive.
+The list of certification bodies on the [Directory](ai/directory.qmd) is built from accreditation bodies' published registers and applicant lists (such as ANAB, UKAS and RvA). Certifiers' own announcements are used only as leads: a body is shown only once its status has been confirmed in an accreditation body's register, scope document or applicant list, which each card links to. "Applicant" means publicly listed as having applied for accreditation, not accredited, and the list is not exhaustive.
 
 The directory is updated roughly quarterly. This snapshot is dated `r fmt_date(ASOF)`.
 
@@ -56,11 +58,11 @@ Corrections, missing schemes and other questions: use the [contact form](contact
 
 ## Citing this directory
 
-Kaplan, S. M. (`r substr(ASOF, 1, 4)`). *AI Assurance Atlas: A directory of AI governance certification schemes, auditor-accreditation routes and registries* (snapshot `r fmt_date(ASOF)`).
+Kaplan, S. M. (`r substr(ASOF, 1, 4)`). *Assurance Atlas: A directory of AI governance certification schemes, auditor-accreditation routes and registries* (snapshot `r fmt_date(ASOF)`).
 
 ## Disclaimer {#disclaimer}
 
-The AI Assurance Atlas is an independent research reference, provided for general information only.
+The Assurance Atlas is an independent research reference, provided for general information only.
 
 - **Not advice.** Nothing here is legal, regulatory, compliance, audit, procurement or investment advice. Do not use it to decide whether a law applies to you, which scheme to adopt, or which auditor to hire; consult a qualified professional.
 - **Not an endorsement.** Listing a scheme, auditor, credential or organization does not mean it is endorsed, recommended, accredited or approved by the curator. Leaving one out says nothing about its quality.

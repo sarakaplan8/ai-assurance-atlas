@@ -2,13 +2,15 @@
 title: "Milestones"
 pagetitle: "AI assurance milestones"
 description: "Firsts and milestones in AI assurance as reported in the trade press, with a link to each report."
+aliases:
+  - /milestones.html
 include-in-header:
   - text: |
-      <link rel="canonical" href="https://aiassuranceatlas.org/milestones.html">
+      <link rel="canonical" href="https://assuranceatlas.org/ai/milestones.html">
 ---
 
 ```{r setup}
-source("R/site.R")
+source("../R/site.R")
 ```
 
 ::: {.lede}

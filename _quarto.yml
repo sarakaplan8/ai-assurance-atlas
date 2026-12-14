@@ -6,33 +6,36 @@ project:
     - CNAME
 
 website:
-  site-url: https://aiassuranceatlas.org
-  title: "AI Assurance Atlas"
+  site-url: https://assuranceatlas.org
+  title: "Assurance Atlas"
   favicon: assets/favicon.png
   image: assets/logo-512.png   # default social-card image
   # Social cards; each page supplies its own description in front matter
   open-graph: true
   twitter-card: true
-  description: "A directory of AI governance certification schemes, auditor-accreditation routes and registries, curated by Sara M. Kaplan, PhD."
+  description: "Directories of assurance markets: certification schemes, auditor-accreditation routes and registries, starting with AI governance. Curated by Sara M. Kaplan, PhD."
   navbar:
     logo: assets/logo.svg
-    logo-alt: "AI Assurance Atlas logo"
+    logo-alt: "Assurance Atlas logo"
     left:
-      - href: index.qmd
-        text: Overview
-      - href: directory.qmd
-        text: Directory
-      - href: schemes.qmd
-        text: Schemes
-      - href: milestones.qmd
-        text: Milestones
-      - href: glossary.qmd
-        text: Glossary
+      # One menu per subject area; add the next area as a second menu
+      - text: AI assurance
+        menu:
+          - href: ai/index.qmd
+            text: Overview
+          - href: ai/directory.qmd
+            text: Directory
+          - href: ai/schemes.qmd
+            text: Schemes
+          - href: ai/milestones.qmd
+            text: Milestones
+          - href: ai/glossary.qmd
+            text: Glossary
       - href: about.qmd
         text: Scope & method
   page-footer:
-    left: "**For research and general information only.** Not legal, regulatory, compliance or investment advice, and not an endorsement or accreditation of any scheme, auditor or provider. Entries may be incomplete or out of date; confirm details with the original source before relying on them. [Full disclaimer](about.qmd#disclaimer)"
-    right: "Curated by Sara M. Kaplan, PhD · [Scope & method](about.qmd) · [Contact](contact.qmd)"
+    left: "**For research and general information only.** Not legal, regulatory, compliance or investment advice, and not an endorsement or accreditation of any scheme, auditor or provider. Entries may be incomplete or out of date; confirm details with the original source before relying on them. [Full disclaimer](/about.qmd#disclaimer)"
+    right: "Curated by Sara M. Kaplan, PhD · [Scope & method](/about.qmd) · [Contact](/contact.qmd)"
 
 format:
   html:

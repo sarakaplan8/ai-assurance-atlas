@@ -1,12 +1,14 @@
-# AI Assurance Atlas (public site)
+# Assurance Atlas (public site)
 
-A Quarto website listing AI governance certification schemes, auditor-accreditation routes, registries,
-regulatory regimes and individual credentials. Curated by Sara M. Kaplan, PhD.
+A Quarto website mapping assurance markets one subject area at a time: certification schemes,
+auditor-accreditation routes, registries, regulatory regimes and individual credentials. The AI section is
+in `ai/`. Curated by Sara M. Kaplan, PhD.
 
 **Content** lives in `data/*.csv` (the current public snapshot, exported from the private panel repo).
 **Look and feel** lives in `theme.scss` (colours and fonts at the top).
 **Page components** live in `R/site.R` (cards, sections, chains, glossary).
-**Pages** are the `.qmd` files; navigation is in `_quarto.yml`.
+**Pages** are the `.qmd` files: shared pages at the root, each subject area in its own folder (`ai/`);
+navigation is in `_quarto.yml`. The old root paths (`/directory.html` etc.) redirect via `aliases`.
 
 ## Update the site
 

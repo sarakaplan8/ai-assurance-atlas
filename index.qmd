@@ -1,57 +1,21 @@
 ---
-title: "AI Assurance Atlas"
+title: "Assurance Atlas"
 body-classes: overview
-pagetitle: "AI certification and audit directory"
-description: "A directory of AI governance certification schemes, auditor-accreditation routes, registries and AI laws, curated by Sara M. Kaplan, PhD."
+pagetitle: "Assurance Atlas: directories of certification and audit markets"
+description: "Directories of assurance markets: certification schemes, auditor-accreditation routes and registries, starting with AI governance. Curated by Sara M. Kaplan, PhD."
 include-in-header:
   - text: |
-      <link rel="canonical" href="https://aiassuranceatlas.org/">
+      <link rel="canonical" href="https://assuranceatlas.org/">
 ---
 
-```{r setup}
-source("R/site.R")
-```
-
 ::: {.lede}
-AI governance aims to move from promises to proof and keep pace with constantly changing technology and its applications. This directory covers AI governance paths, including certification schemes, auditor accreditation, and public registries. It also lists, as context, the certification bodies and other firms that buyers encounter in this market; not every organization listed is an assurer. It is not exhaustive at this point. Some schemes and other bodies may not be captured, and we welcome your recommendations through the [contact page](contact.qmd).
+The Assurance Atlas maps who sets standards, who approves the auditors, who certifies and how the results can be checked, one field at a time. It describes each market; it does not rate or endorse schemes, auditors or providers, and it is not exhaustive.
 :::
 
-## Governance assurance and security assurance {#governance-vs-security}
+## AI assurance
 
-::: {.lede}
-"AI assurance" covers two related but different questions, and the terms are easy to confuse. Many schemes touch both, and the line between them is blurry, but a certificate under one should not be read as assurance of the other.
-:::
+Certification schemes, credentials for individuals, laws that require or structure audits, certification bodies with their accreditation status, and related firms.
 
-::: {.compare}
-|  | AI governance assurance | AI security assurance |
-|---|---|---|
-| **Question it asks** | Is AI being developed and used responsibly, lawfully and with clear accountability? | Can the AI system, its models and its data withstand attack, misuse and compromise? |
-| **Typical focus** | Risk and impact assessment, oversight, transparency, fairness and bias, accountability, legal compliance | Threats specific to AI (such as prompt injection, data poisoning and model theft), access control, supply chain, secure deployment and monitoring |
-| **What is usually assessed** | An organization's management system and decisions, or a system's conformity with legal requirements | Technical controls on a deployed system, often with testing |
-| **Grows out of** | Management-system certification, privacy, compliance and ethics | Information-security assurance (for example ISO/IEC 27001, SOC 2 and penetration testing) |
-| **Examples in this directory** | [ISO/IEC 42001](directory.html?find=42001&type=scheme), [NYC Local Law 144 bias audits](directory.html?find=local+law+144&type=reg), [ForHumanity](directory.html?find=forhumanity), [IAPP AIGP](directory.html?find=aigp) | [HITRUST AI Security](directory.html?find=hitrust+security), [ISACA AAISM](directory.html?find=aaism) |
-:::
+[Overview](ai/index.qmd) · [Directory](ai/directory.qmd) · [Schemes](ai/schemes.qmd) · [Milestones](ai/milestones.qmd) · [Glossary](ai/glossary.qmd)
 
-Some sit across both: [CSA STAR for AI](directory.html?find=star+for+ai) combines security and governance controls and [AIUC-1](directory.html?find=aiuc-1) covers security alongside other domains. Others are mainly governance but include security requirements: [EU AI Act conformity assessment](directory.html?find=notified+bodies), for example, includes robustness and cybersecurity requirements for high-risk systems. Directory cards are tagged where security is the main focus or an equal one; this coding is the curator's reading of each entry.
-
-## Who does what
-
-::: {.column-page}
-```{r}
-roles_diagram()
-```
-:::
-
-## Where AI rules stand
-
-::: {.lede}
-Hover over a country or US state to see its AI laws, regulators, EU AI Act notifying authority, national standards body and accreditation bodies; click (or tap) it to see the primary source behind each item. "Not tracked yet" means no AI law entry has been researched for that place. The high seas, Antarctica and outer space are shown too: no state is sovereign there, and none has an AI-specific law, though national rules can still follow a ship's flag or a space operator's licence. A field is left blank when it could not be confirmed from an official source.
-:::
-
-::: {.column-page}
-```{r}
-jurisdiction_map()
-```
-:::
-
-[See how each scheme fills these roles →](schemes.qmd) · [Browse the full directory →](directory.qmd)
+See [scope & method](about.qmd) for what is included and how entries are verified.

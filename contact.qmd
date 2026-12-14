@@ -1,10 +1,10 @@
 ---
 title: "Contact"
 pagetitle: "Contact and corrections"
-description: "Send a correction, suggest a missing scheme, certifier or provider, or ask a question about the AI Assurance Atlas."
+description: "Send a correction, suggest a missing scheme, certifier or provider, or ask a question about the Assurance Atlas."
 include-in-header:
   - text: |
-      <link rel="canonical" href="https://aiassuranceatlas.org/contact.html">
+      <link rel="canonical" href="https://assuranceatlas.org/contact.html">
 ---
 
 ```{r setup}
@@ -71,13 +71,13 @@ htmltools::tags$datalist(id = "aia-entry-names", lapply(nm, function(x) htmltool
     $("aia-message").classList.toggle("is-invalid", !msg);
     if (!msg) { $("aia-message").focus(); return; }
     const type = $("aia-type").value, entry = $("aia-entry").value.trim(), src = $("aia-source").value.trim();
-    const subject = "[AI Assurance Atlas] " + type + (entry ? ": " + entry : "");
+    const subject = "[Assurance Atlas] " + type + (entry ? ": " + entry : "");
     const body = [
       "Type: " + type,
       entry ? "Entry: " + entry : null,
       src ? "Source: " + src : null,
       "", msg, "",
-      "(Sent from the contact form on aiassuranceatlas.org)"
+      "(Sent from the contact form on assuranceatlas.org)"
     ].filter((x) => x !== null).join("\n");
     $("aia-fallback-text").value = "To: " + TO + "\nSubject: " + subject + "\n\n" + body;
     $("aia-fallback").hidden = false;   // shown in case no mail program is set up

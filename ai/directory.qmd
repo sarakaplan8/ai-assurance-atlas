@@ -2,13 +2,15 @@
 title: "Directory"
 pagetitle: "AI certification schemes and certifiers"
 description: "Search AI certification schemes, credentials for individuals, AI audit laws, certification bodies and their accreditation status, and related firms."
+aliases:
+  - /directory.html
 include-in-header:
   - text: |
-      <link rel="canonical" href="https://aiassuranceatlas.org/directory.html">
+      <link rel="canonical" href="https://assuranceatlas.org/ai/directory.html">
 ---
 
 ```{r setup}
-source("R/site.R")
+source("../R/site.R")
 ```
 
 ```{r jsonld}
@@ -20,7 +22,7 @@ dataset_jsonld()
 :::
 
 ::: {.lede}
-Search by name, or pick a category to browse. See the [glossary](glossary.qmd) for more information on each entity, and see the [scope & method](about.qmd) for what is and isn't included.
+Search by name, or pick a category to browse. See the [glossary](glossary.qmd) for more information on each entity, and see the [scope & method](../about.qmd) for what is and isn't included.
 :::
 
 [Snapshot as of `r fmt_date(ASOF)`]{.byline}
